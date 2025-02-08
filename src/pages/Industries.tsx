@@ -7,22 +7,26 @@ const Industries = () => {
     {
       icon: Building,
       title: "Banking & Finance",
-      description: "Digital solutions for modern banking and financial services."
+      description: "Digital solutions for modern banking and financial services.",
+      gradient: "from-[#FDE1D3] to-[#FEF7CD]"
     },
     {
       icon: Briefcase,
       title: "Insurance",
-      description: "Technology solutions for the insurance sector."
+      description: "Technology solutions for the insurance sector.",
+      gradient: "from-[#E5DEFF] to-[#D3E4FD]"
     },
     {
       icon: Bus,
       title: "Transportation",
-      description: "Smart solutions for transportation and logistics."
+      description: "Smart solutions for transportation and logistics.",
+      gradient: "from-[#F2FCE2] to-[#FEC6A1]"
     },
     {
       icon: Lightbulb,
       title: "Energy & Utilities",
-      description: "Digital transformation for energy and utility companies."
+      description: "Digital transformation for energy and utility companies.",
+      gradient: "from-[#FFDEE2] to-[#E5DEFF]"
     }
   ];
 
@@ -33,7 +37,7 @@ const Industries = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="text-4xl font-bold text-center mb-16"
+          className="text-4xl font-bold text-center mb-16 gradient-text"
         >
           Industries We Serve
         </motion.h1>
@@ -42,13 +46,13 @@ const Industries = () => {
             <motion.div
               key={industry.title}
               initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
+              whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="p-6 rounded-xl hover-card glass-card"
+              className={`p-8 rounded-xl bg-gradient-to-br ${industry.gradient} hover-card hover:shadow-xl transition-all duration-300`}
             >
               <industry.icon className="w-12 h-12 text-primary mb-4" />
-              <h3 className="text-xl font-semibold mb-3">{industry.title}</h3>
-              <p className="text-gray-600">{industry.description}</p>
+              <h3 className="text-xl font-semibold mb-3 text-gray-800">{industry.title}</h3>
+              <p className="text-gray-700">{industry.description}</p>
             </motion.div>
           ))}
         </div>
@@ -58,3 +62,4 @@ const Industries = () => {
 };
 
 export default Industries;
+
