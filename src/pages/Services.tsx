@@ -1,4 +1,3 @@
-
 import { motion } from 'framer-motion';
 import { Code, Database, Globe, Shield } from 'lucide-react';
 
@@ -8,25 +7,25 @@ const Services = () => {
       icon: Code,
       title: "Custom Software Development",
       description: "Tailored software solutions designed to meet your specific business needs and challenges.",
-      gradient: "from-[#FDE1D3] to-[#FFDEE2]"
+      gradient: "from-[#09649c20] to-[#09649c10]"
     },
     {
       icon: Database,
       title: "Data Analytics & AI",
       description: "Transform your data into actionable insights with our advanced analytics and AI solutions.",
-      gradient: "from-[#D3E4FD] to-[#E5DEFF]"
+      gradient: "from-[#09649c10] to-[#09649c20]"
     },
     {
       icon: Globe,
       title: "Digital Transformation",
       description: "Comprehensive digital transformation strategies to modernize your business operations.",
-      gradient: "from-[#F2FCE2] to-[#D3E4FD]"
+      gradient: "from-[#09649c20] to-[#09649c10]"
     },
     {
       icon: Shield,
       title: "Cybersecurity",
       description: "Protect your digital assets with our comprehensive security solutions and best practices.",
-      gradient: "from-[#E5DEFF] to-[#FFDEE2]"
+      gradient: "from-[#09649c10] to-[#09649c20]"
     }
   ];
 

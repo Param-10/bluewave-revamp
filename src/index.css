@@ -1,4 +1,3 @@
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -11,7 +10,7 @@
     --card-foreground: 222.2 84% 4.9%;
     --popover: 0 0% 100%;
     --popover-foreground: 222.2 84% 4.9%;
-    --primary: 199 85% 49%;
+    --primary: 203 89% 32%;
     --primary-foreground: 210 40% 98%;
     --secondary: 199 89% 57%;
     --secondary-foreground: 222.2 47.4% 11.2%;
@@ -23,7 +22,7 @@
     --destructive-foreground: 210 40% 98%;
     --border: 214.3 31.8% 91.4%;
     --input: 214.3 31.8% 91.4%;
-    --ring: 199 85% 49%;
+    --ring: 203 89% 32%;
     --radius: 0.75rem;
   }
 }
@@ -103,7 +102,7 @@
 }
 
 .gradient-text {
-  @apply bg-clip-text text-transparent bg-gradient-to-r from-[#1EAEDB] via-[#33C3F0] to-[#0FA0CE];
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-[#09649c] via-[#0d77b4] to-[#09649c];
 }
 
 .hover-gradient {
@@ -127,7 +126,7 @@
   background: linear-gradient(
     to right,
     transparent 0%,
-    rgba(255, 255, 255, 0.2) 50%,
+    rgba(9, 100, 156, 0.2) 50%,
     transparent 100%
   );
   transform: translateX(-100%);
@@ -140,15 +139,23 @@
 
 .gradient-border {
   background: linear-gradient(white, white) padding-box,
-              linear-gradient(to right, #1EAEDB, #0EA5E9) border-box;
+              linear-gradient(to right, #09649c, #09649c) border-box;
   border: 2px solid transparent;
 }
 
 .hero-gradient {
-  background: linear-gradient(90deg, hsla(186, 33%, 94%, 1) 0%, hsla(216, 41%, 79%, 1) 100%);
+  background: linear-gradient(
+    90deg,
+    hsla(203, 89%, 32%, 0.1) 0%,  /* #09649c with 10% opacity */
+    hsla(203, 89%, 32%, 0.4) 100%  /* #09649c with 40% opacity */
+  );
 }
 
 .service-card-gradient {
   background: linear-gradient(109.6deg, rgba(223,234,247,1) 11.2%, rgba(244,248,252,1) 91.1%);
+}
+
+.section-spacing {
+  padding: 6rem 0;
 }
 

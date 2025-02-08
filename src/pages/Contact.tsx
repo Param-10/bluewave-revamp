@@ -1,4 +1,3 @@
-
 import { motion } from 'framer-motion';
 import { Mail, Phone, MapPin } from 'lucide-react';
 
@@ -20,7 +19,7 @@ const Contact = () => {
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.5 }}
-                className="flex items-start space-x-4 p-6 rounded-xl bg-gradient-to-r from-[#D3E4FD] to-[#F1F0FB] hover-card"
+                className="flex items-start space-x-4 p-6 rounded-xl bg-gradient-to-r from-[#09649c20] to-[#09649c10] hover-card"
               >
                 <Mail className="w-6 h-6 text-primary mt-1" />
                 <div>
@@ -33,7 +32,7 @@ const Contact = () => {
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.5, delay: 0.1 }}
-                className="flex items-start space-x-4 p-6 rounded-xl bg-gradient-to-r from-[#FDE1D3] to-[#E5DEFF] hover-card"
+                className="flex items-start space-x-4 p-6 rounded-xl bg-gradient-to-r from-[#09649c10] to-[#09649c20] hover-card"
               >
                 <Phone className="w-6 h-6 text-primary mt-1" />
                 <div>

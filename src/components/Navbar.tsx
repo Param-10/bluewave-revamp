@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
@@ -34,8 +33,8 @@ const Navbar = () => {
                 to={item.path}
                 className={`transition-colors ${
                   isActive(item.path)
-                    ? 'text-primary font-semibold'
-                    : 'text-gray-600 hover:text-primary'
+                    ? 'text-[#09649c] font-semibold'
+                    : 'text-gray-600 hover:text-[#09649c]'
                 }`}
               >
                 {item.name}

@@ -1,10 +1,16 @@
-
 import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { ArrowRight, Code, BarChart3, Laptop2, MessageSquare, ArrowDown } from 'lucide-react';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { ArrowRight, Code, BarChart3, Laptop2, MessageSquare, ArrowDown, Globe, Rocket, Shield, Users } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 
 const Index = () => {
+  const { scrollYProgress } = useScroll();
+  const y1 = useTransform(scrollYProgress, [0, 1], ['0%', '50%']);
+  const y2 = useTransform(scrollYProgress, [0, 1], ['0%', '30%']);
+
   const [isHovered, setIsHovered] = useState<number | null>(null);
+
+  const navigate = useNavigate();
 
   const services = [
     {
@@ -30,91 +36,120 @@ const Index = () => {
   ];
 
   return (
-    <div className="min-h-screen pt-16">
-      <section className="relative h-[calc(100vh-4rem)] flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 z-0 hero-gradient opacity-50" />
-        <div className="container mx-auto px-4 z-10">
-          <div className="text-center">
-            <motion.h1 
-              initial={{ opacity: 0, y: -50 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, type: "spring", bounce: 0.4 }}
-              className="text-5xl md:text-7xl font-bold mb-6 gradient-text"
-            >
-              CoEfficient
-            </motion.h1>
-            <motion.p 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="text-xl md:text-2xl text-gray-600 mb-8"
-            >
-              Transforming Ideas into Digital Reality
-            </motion.p>
+    <div className="pt-16">
+      {/* Hero Section */}
+      <section className="min-h-screen flex items-center justify-center relative overflow-hidden pb-24">
+        <motion.div 
+          style={{ y: y1 }}
+          className="absolute inset-0 bg-gradient-to-b from-[#09649c10] to-[#09649c01] z-0"
+        />
+        
+        <div className="container mx-auto px-4 relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="text-center"
+          >
+            <h1 className="text-5xl md:text-7xl font-bold mb-6 gradient-text">
+              Transforming Business Through
+              <span className="block mt-4">Innovation</span>
+            </h1>
+            <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
+              End-to-end IT solutions partner for global enterprises and tech disruptors
+            </p>
             <motion.button
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              transition={{ duration: 0.4 }}
-              className="bg-gradient-to-r from-[#1EAEDB] to-[#0EA5E9] text-white px-8 py-3 rounded-full transition-all duration-300 flex items-center gap-2 mx-auto shadow-lg hover:shadow-[#1EAEDB]/20"
+              onClick={() => navigate('/contact')}
+              className="bg-[#09649c] text-white px-8 py-4 rounded-xl text-lg font-semibold hover:bg-[#085a8f] transition-colors duration-300"
             >
-              Get Started <ArrowRight className="w-5 h-5" />
+              Start Your Digital Journey
             </motion.button>
-          </div>
-        </div>
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1, duration: 1 }}
-          className="absolute bottom-8 left-1/2 transform -translate-x-1/2 cursor-pointer"
-        >
-          <motion.div
-            animate={{ y: [0, 10, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-          >
-            <ArrowDown className="w-6 h-6 text-[#1EAEDB]" />
           </motion.div>
-        </motion.div>
+        </div>
       </section>
 
-      <section className="py-20 bg-gradient-to-b from-[#D3E4FD]/50 to-white">
-        <div className="container mx-auto px-4">
-          <motion.h2 
+      {/* About Section */}
+      <section className="py-24 relative px-6">
+        <motion.div 
+          style={{ y: y2 }}
+          className="absolute inset-0 bg-gradient-to-r from-[#09649c05] to-[#09649c15]"
+        />
+        
+        <div className="container mx-auto">
+          <motion.div
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: 0.8 }}
+            className="text-center"
+          >
+            <div className="space-y-6">
+              <h2 className="text-4xl font-bold mb-6 gradient-text">
+                Pioneering Technology Solutions Since 2013
+              </h2>
+              <p className="text-gray-600 text-lg">
+                CoEfficient Software provides cutting-edge end-to-end IT solutions, 
+                partnering with global clients to conceptualize and realize 
+                technology-driven business transformations.
+              </p>
+              <div className="flex gap-4 mt-8 justify-center">
+                <Rocket className="w-12 h-12 text-[#09649c]" />
+                <Shield className="w-12 h-12 text-[#09649c]" />
+                <Globe className="w-12 h-12 text-[#09649c]" />
+                <Users className="w-12 h-12 text-[#09649c]" />
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Value Proposition Section - only 3 cards remain */}
+      <section className="py-24 bg-gradient-to-b from-white to-[#f8fafc] px-6">
+        <div className="container mx-auto">
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             className="text-4xl font-bold text-center mb-16 gradient-text"
           >
-            Our Services
+            Our Strategic Approach
           </motion.h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {services.map((service, index) => (
+          
+          <div className="grid md:grid-cols-3 gap-8">
+            {[
+              {
+                title: "Digital Transformation",
+                description: "Implementing future-ready technology strategies",
+                icon: <Globe className="w-8 h-8" />
+              },
+              {
+                title: "Innovation Partnership",
+                description: "Co-creating disruptive technology solutions",
+                icon: <Rocket className="w-8 h-8" />
+              },
+              {
+                title: "Secure Ecosystems",
+                description: "Building protected digital environments",
+                icon: <Shield className="w-8 h-8" />
+              }
+            ].map((item, index) => (
               <motion.div
-                key={service.title}
-                initial={{ opacity: 0, y: 50 }}
+                key={item.title}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                whileHover={{ y: -8 }}
-                className="p-6 rounded-xl service-card-gradient shadow-lg hover:shadow-xl transition-all duration-300 border border-[#D3E4FD] relative overflow-hidden group"
-                onMouseEnter={() => setIsHovered(index)}
-                onMouseLeave={() => setIsHovered(null)}
+                transition={{ delay: index * 0.2 }}
+                className="p-8 rounded-xl bg-white shadow-lg hover:shadow-xl transition-shadow duration-300"
               >
-                <div className="absolute inset-0 bg-gradient-to-r from-[#1EAEDB]/5 to-[#0EA5E9]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                <service.icon 
-                  className={`w-12 h-12 mb-4 text-[#1EAEDB] transition-all duration-300 ${
-                    isHovered === index ? 'scale-110 rotate-6' : ''
-                  }`}
-                />
-                <h3 className="text-xl font-semibold mb-3">{service.title}</h3>
-                <p className="text-gray-600">{service.description}</p>
+                <div className="text-[#09649c] mb-4">{item.icon}</div>
+                <h3 className="text-xl font-semibold mb-2">{item.title}</h3>
+                <p className="text-gray-600">{item.description}</p>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="py-20">
+      <section className="py-24">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
             <motion.h2 
@@ -137,7 +172,7 @@ const Index = () => {
         </div>
       </section>
 
-      <section className="py-20 bg-gradient-to-b from-white to-[#D3E4FD]/30">
+      <section className="py-12 bg-gradient-to-b from-white to-[#f8fafc]">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             <motion.h2
@@ -152,7 +187,11 @@ const Index = () => {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.2 }}
-              className="bg-white/80 backdrop-blur-sm rounded-xl shadow-xl p-8 hover:shadow-2xl transition-shadow duration-300 gradient-border"
+              className="bg-white/80 backdrop-blur-sm rounded-xl shadow-xl p-8 hover:shadow-2xl transition-shadow duration-300"
+              style={{
+                background: 'linear-gradient(white, white) padding-box, linear-gradient(to right, #09649c, #085a8f) border-box',
+                border: '2px solid transparent'
+              }}
             >
               <form className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -160,25 +199,26 @@ const Index = () => {
                     whileFocus={{ scale: 1.02 }}
                     type="text"
                     placeholder="Name"
-                    className="w-full px-4 py-3 rounded-lg border border-[#D3E4FD] focus:outline-none focus:ring-2 focus:ring-[#1EAEDB]/50 focus:border-transparent transition-all duration-300"
+                    className="w-full px-4 py-3 rounded-lg border border-[#09649c] focus:outline-none focus:ring-2 focus:ring-[#09649c]/50 focus:border-transparent transition-all duration-300"
                   />
                   <motion.input
                     whileFocus={{ scale: 1.02 }}
                     type="email"
                     placeholder="Email"
-                    className="w-full px-4 py-3 rounded-lg border border-[#D3E4FD] focus:outline-none focus:ring-2 focus:ring-[#1EAEDB]/50 focus:border-transparent transition-all duration-300"
+                    className="w-full px-4 py-3 rounded-lg border border-[#09649c] focus:outline-none focus:ring-2 focus:ring-[#09649c]/50 focus:border-transparent transition-all duration-300"
                   />
                 </div>
                 <motion.textarea
                   whileFocus={{ scale: 1.02 }}
                   placeholder="Message"
                   rows={4}
-                  className="w-full px-4 py-3 rounded-lg border border-[#D3E4FD] focus:outline-none focus:ring-2 focus:ring-[#1EAEDB]/50 focus:border-transparent transition-all duration-300"
+                  className="w-full px-4 py-3 rounded-lg border border-[#09649c] focus:outline-none focus:ring-2 focus:ring-[#09649c]/50 focus:border-transparent transition-all duration-300"
                 />
-                <motion.button 
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  className="w-full bg-gradient-to-r from-[#1EAEDB] to-[#0EA5E9] text-white py-3 rounded-lg hover:opacity-90 transition-all duration-300 shadow-lg hover:shadow-[#1EAEDB]/20"
+                <motion.button
+                  type="submit"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="w-full bg-[#09649c] text-white py-3 rounded-lg font-medium hover:bg-[#085a8f] transition-colors duration-300"
                 >
                   Send Message
                 </motion.button>
@@ -187,6 +227,15 @@ const Index = () => {
           </div>
         </div>
       </section>
+
+      {/* New Footer */}
+      <footer className="bg-[#09649c] text-white py-8 mt-12 px-6">
+        <div className="container mx-auto text-center">
+          <p className="text-sm opacity-90">
+            © {new Date().getFullYear()} CoEfficient Software. All rights reserved.
+          </p>
+        </div>
+      </footer>
     </div>
   );
 };
