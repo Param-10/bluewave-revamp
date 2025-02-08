@@ -103,7 +103,7 @@
 }
 
 .gradient-text {
-  @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-blue-500 to-secondary;
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-[#1EAEDB] via-[#33C3F0] to-[#0FA0CE];
 }
 
 .hover-gradient {
@@ -111,14 +111,13 @@
 }
 
 .hover-gradient::after {
-  @apply content-[''] absolute inset-0 bg-gradient-to-r from-primary/5 to-secondary/5 opacity-0 transition-opacity duration-300;
+  @apply content-[''] absolute inset-0 bg-gradient-to-r from-[#D3E4FD]/20 to-[#0EA5E9]/20 opacity-0 transition-opacity duration-300;
 }
 
 .hover-gradient:hover::after {
   @apply opacity-100;
 }
 
-/* Enhanced card effects */
 .card-shine {
   @apply relative overflow-hidden;
 }
@@ -139,10 +138,17 @@
   transform: translateX(100%);
 }
 
-/* Gradient borders */
 .gradient-border {
   background: linear-gradient(white, white) padding-box,
-              linear-gradient(to right, hsl(var(--primary)), hsl(var(--secondary))) border-box;
+              linear-gradient(to right, #1EAEDB, #0EA5E9) border-box;
   border: 2px solid transparent;
+}
+
+.hero-gradient {
+  background: linear-gradient(90deg, hsla(186, 33%, 94%, 1) 0%, hsla(216, 41%, 79%, 1) 100%);
+}
+
+.service-card-gradient {
+  background: linear-gradient(109.6deg, rgba(223,234,247,1) 11.2%, rgba(244,248,252,1) 91.1%);
 }
 
