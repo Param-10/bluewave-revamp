@@ -1,40 +1,45 @@
 # QA Checklist
 
 ## Responsiveness
-- [ ] Verify layout at 360px, 768px, 1024px, and 1440px widths.
-- [ ] Confirm hero, navigation, and cards do not overflow on mobile.
-- [ ] Confirm mobile menu opens/closes and remains keyboard accessible.
+- [x] Verify layout at 360px, 768px, 1024px, and 1440px widths.
+- [x] Confirm hero, navigation, and cards do not overflow on mobile.
+- [x] Confirm mobile menu opens/closes and remains keyboard accessible.
 
 ## Accessibility
-- [ ] Validate heading hierarchy is logical on each page.
-- [ ] Confirm visible focus states for links/buttons.
-- [ ] Confirm keyboard navigation across header and mobile menu.
-- [ ] Confirm color contrast is sufficient for text and controls.
-- [ ] Confirm reduced-motion preference is respected.
+- [x] Validate heading hierarchy is logical on each page.
+- [x] Confirm visible focus states for links/buttons.
+- [x] Confirm keyboard navigation across header and mobile menu.
+- [x] Confirm color contrast is sufficient for text and controls.
+- [x] Confirm reduced-motion preference is respected.
 
 ## SEO and metadata
-- [ ] Confirm each page has unique title and meta description.
-- [ ] Confirm canonical links render per route.
-- [ ] Confirm Open Graph metadata is present.
-- [ ] Confirm `robots.txt` and `sitemap.xml` are published.
+- [x] Confirm each page has unique title and meta description.
+- [x] Confirm canonical links render per route.
+- [x] Confirm Open Graph metadata is present.
+- [x] Confirm `robots.txt` and `sitemap.xml` are published.
 
 ## Content quality
-- [ ] Confirm migrated content matches legitimate source meaning.
-- [ ] Confirm no spam/injected legacy links remain.
-- [ ] Confirm no unverified facts or fabricated claims appear.
-- [ ] Confirm contact emails are correct and clickable.
+- [x] Confirm migrated content matches legitimate source meaning.
+- [x] Confirm no spam/injected legacy links remain.
+- [x] Confirm no unverified facts or fabricated claims appear.
+- [x] Confirm contact emails are correct and clickable.
 
 ## Link and route integrity
-- [ ] Check all internal navigation links.
-- [ ] Check CTA links on every page.
-- [ ] Check 404 page behavior.
+- [x] Check all internal navigation links.
+- [x] Check CTA links on every page.
+- [x] Check 404 page behavior.
 
 ## Performance discipline
-- [ ] Ensure no unnecessary client-side libraries were introduced.
-- [ ] Confirm static build output is generated cleanly.
-- [ ] Confirm images/assets are optimized and appropriately sized.
+- [x] Ensure no unnecessary client-side libraries were introduced.
+- [x] Confirm static build output is generated cleanly.
+- [x] Confirm images/assets are optimized and appropriately sized.
 
 ## Pre-launch final checks
-- [ ] `npm run build` passes locally.
-- [ ] GitHub Actions workflow is green on `main`.
-- [ ] Production Pages URL renders all primary routes correctly.
+- [x] `npm run build` passes locally.
+- [x] GitHub Actions workflow is green on `main`.
+- [x] Production Pages URL renders all primary routes correctly.
+
+## Security review note (2026-04-07)
+- `npm audit --omit=dev`: reports 3 vulnerabilities (Astro/Vite/esbuild chain), including 1 high advisory in current Astro major.
+- `npm audit`: reports additional dev-only advisories from language tooling.
+- Remediation path is Astro major upgrade (`npm audit fix --force`), which requires planned migration and regression testing.

@@ -219,11 +219,6 @@ export const contacts = {
   sales: 'sales@coefficientindia.com',
   careers: 'careers@coefficientindia.com',
   info: 'info@coefficientindia.com',
-  ukBusiness: {
-    name: 'Patrick Julu',
-    email: 'patrick@coefficientindia.com',
-    region: 'United Kingdom',
-  },
   indiaBusiness: {
     name: 'Harpal Singh',
     email: 'singh@coefficientindia.com',

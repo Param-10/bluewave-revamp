@@ -93,8 +93,8 @@
 - Experience ranges and role-level summaries available from source.
 
 ### Contact details
-- UK business contact: Patrick Julu (`patrick@coefficientindia.com`).
-- India business contact: Harpal Singh (`singh@coefficientindia.com`).
+- Source references included a UK business contact and an India business contact.
+- Live redesign intentionally keeps a single business contact card for Harpal Singh (`singh@coefficientindia.com`) and omits the UK contact block per stakeholder request.
 - General owner email appears in metadata: `info@coefficientindia.com`.
 - Product/sales and hiring emails appear on relevant pages.
 
