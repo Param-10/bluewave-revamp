@@ -1,0 +1,247 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import CTASection from '../components/CTASection.astro';
+import {
+  aboutNarrative,
+  heroHighlights,
+  industries,
+  processPillars,
+  products,
+  services,
+  siteMeta,
+} from '../data/company';
+import { withBase } from '../utils/urls';
+---
+
+<BaseLayout
+  title="Home"
+  description="CoEfficient Software delivers software development, systems integration, mobile engineering, and customer operations support for global clients."
+>
+  <section class="container pt-16 sm:pt-20">
+    <div class="relative overflow-hidden rounded-2xl border border-ink/20 bg-gradient-to-br from-[#0f1728] via-[#163056] to-[#0f5a8a] px-8 py-14 text-white shadow-card sm:px-12 sm:py-16">
+      <div class="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-sea/40 blur-3xl" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute -bottom-24 left-0 h-72 w-72 rounded-full bg-white/10 blur-3xl" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute left-1/3 top-1/2 h-56 w-56 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-300/20 blur-3xl" aria-hidden="true"></div>
+
+      <div class="relative z-10 grid gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:items-center">
+        <div class="max-w-3xl animate-rise">
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-white/90">Premium engineering partner from Mumbai</p>
+          <h1 class="mt-4 font-display text-5xl leading-[0.95] text-white sm:text-6xl lg:text-[5.2rem]">
+            Software delivery for organizations that need reliability, depth, and long-term alignment.
+          </h1>
+          <p class="mt-6 max-w-2xl text-lg leading-relaxed text-white/90">
+            {siteMeta.legalName} supports business-critical initiatives across software development, integration, and customer operations with a disciplined delivery approach.
+          </p>
+
+          <div class="mt-8 flex flex-wrap gap-3">
+            {
+              heroHighlights.map((item) => (
+                <span class="rounded-full border border-white/45 bg-white/20 px-4 py-2 text-sm font-semibold text-white shadow-soft">{item}</span>
+              ))
+            }
+          </div>
+
+          <div class="mt-10 flex flex-wrap gap-3">
+            <a href={withBase('/contact/')} class="inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-ink transition hover:bg-mist">
+              Start a conversation
+            </a>
+            <a
+              href={withBase('/services/')}
+              class="inline-flex items-center justify-center rounded-full border border-white/55 px-6 py-3 text-sm font-semibold text-white transition hover:border-white hover:bg-white/15"
+            >
+              Explore services
+            </a>
+          </div>
+        </div>
+
+        <div class="relative mx-auto w-full max-w-[460px] [perspective:1200px]">
+          <div class="relative lift-3d rounded-[2rem] border border-white/35 bg-gradient-to-br from-white/30 via-white/10 to-transparent p-5 shadow-[0_30px_80px_rgba(4,10,22,0.45)]">
+            <div class="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-cyan-200/30 blur-2xl" aria-hidden="true"></div>
+            <div class="absolute -left-8 bottom-6 h-28 w-28 rounded-full bg-blue-300/20 blur-2xl" aria-hidden="true"></div>
+
+            <div class="relative rounded-[1.5rem] border border-white/25 bg-[#102240]/88 p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.15)]">
+              <p class="text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-cyan-100/85">Delivery Blueprint</p>
+              <h2 class="mt-3 font-display text-4xl leading-none text-white">Engineering + Operations</h2>
+              <p class="mt-3 text-sm text-white/75">Structured build, scale, and reliability layers for business-critical programs.</p>
+
+              <div class="mt-6 grid gap-3">
+                <article class="rounded-xl border border-white/20 bg-white/10 p-4">
+                  <p class="text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-cyan-100/90">Build</p>
+                  <p class="mt-2 text-sm font-semibold text-white">Application and mobile delivery</p>
+                </article>
+                <article class="rounded-xl border border-white/20 bg-white/10 p-4">
+                  <p class="text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-cyan-100/90">Scale</p>
+                  <p class="mt-2 text-sm font-semibold text-white">Integration and support operations</p>
+                </article>
+                <article class="rounded-xl border border-white/20 bg-white/10 p-4">
+                  <p class="text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-cyan-100/90">Governance</p>
+                  <p class="mt-2 text-sm font-semibold text-white">Iterative quality checkpoints</p>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container mt-20">
+    <div class="rounded-2xl border border-ink/10 bg-white/95 p-8 shadow-soft sm:p-10 lg:grid lg:grid-cols-2 lg:gap-10">
+      <SectionHeading
+        eyebrow="Positioning"
+        title="Built for practical transformation, not template-level consulting"
+        intro="CoEfficient's legacy positioning emphasizes deep technical execution paired with business-level collaboration. The focus is on implementation quality, transparent communication, and dependable continuity."
+      />
+
+      <div class="mt-8 grid gap-4 lg:mt-0">
+        {
+          aboutNarrative.map((point) => (
+            <article class="rounded-xl border border-ink/10 bg-pearl/80 p-6 shadow-soft">
+              <p class="text-base leading-relaxed">{point}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="container mt-24">
+    <div class="rounded-2xl border border-ink/10 bg-white/95 p-8 shadow-soft sm:p-10">
+      <SectionHeading
+        eyebrow="Services"
+        title="End-to-end capabilities across engineering and operations"
+        intro="From custom application development to integration and customer operations support, our service lines are structured to support business-critical programs with clarity and pace."
+      />
+
+      <div class="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        {
+          services.map((service) => (
+            <article data-tilt-card class="lift-3d rounded-2xl border border-ink/10 bg-white p-6 shadow-soft transition hover:border-tide/35 hover:shadow-card">
+              <h3 class="font-display text-3xl leading-tight">{service.title}</h3>
+              <p class="mt-3 text-base leading-relaxed">{service.summary}</p>
+              <ul class="mt-4 space-y-2 text-sm text-slate/90">
+                {service.details.map((detail) => <li>• {detail}</li>)}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="container mt-24 grid gap-10 lg:grid-cols-[1.1fr_1fr]">
+    <SectionHeading
+      eyebrow="Products"
+      title="Focused solution lines"
+      intro="The legacy website lists three productized solution categories. These are presented with modern structure while preserving their original functional intent."
+    />
+
+    <div class="space-y-4">
+      {
+        products.map((product) => (
+          <article class="rounded-xl border border-ink/10 bg-white p-6 shadow-soft">
+            <h3 class="font-display text-2xl">{product.name}</h3>
+            <p class="mt-2 text-base">{product.summary}</p>
+          </article>
+        ))
+      }
+      <a
+        href={withBase('/products/')}
+        class="inline-flex items-center justify-center rounded-full border border-ink/20 px-5 py-2.5 text-sm font-semibold text-ink transition hover:border-ink/40 hover:bg-mist"
+      >
+        View product details
+      </a>
+    </div>
+  </section>
+
+  <section class="container mt-24 grid gap-10 lg:grid-cols-[1.1fr_1fr]">
+    <div>
+      <SectionHeading
+        eyebrow="Industries"
+        title="Cross-domain delivery exposure"
+        intro="CoEfficient has historically operated across multiple sectors including communications, healthcare, finance, and recruitment-related systems."
+      />
+      <a
+        href={withBase('/industries/')}
+        class="mt-8 inline-flex items-center justify-center rounded-full border border-ink/20 px-5 py-2.5 text-sm font-semibold text-ink transition hover:border-ink/40 hover:bg-mist"
+      >
+        See all verticals
+      </a>
+    </div>
+
+    <ul class="grid gap-3 sm:grid-cols-2">
+      {
+        industries.map((industry) => (
+          <li class="flex min-h-14 items-center rounded-2xl border border-tide/30 bg-white px-4 py-3 text-sm font-semibold text-ink shadow-soft">
+            {industry}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="container mt-24">
+    <div class="rounded-2xl border border-ink/15 bg-gradient-to-br from-[#0f1728] via-[#163056] to-[#0f5a8a] p-8 shadow-card sm:p-10">
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-white/80">Delivery Process</p>
+      <h2 class="mt-3 font-display text-4xl leading-tight text-white sm:text-5xl">Methodical execution with quality controls</h2>
+      <p class="mt-4 max-w-3xl text-lg leading-relaxed text-white/90">
+        Source material emphasizes iterative delivery, documentation rigor, and controlled quality and backup practices throughout engagement cycles.
+      </p>
+
+      <div class="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        {
+          processPillars.map((pillar) => (
+            <article data-tilt-card class="lift-3d rounded-2xl border border-white/25 bg-white/10 p-6 shadow-soft backdrop-blur-sm">
+              <h3 class="font-display text-2xl text-white">{pillar.title}</h3>
+              <p class="mt-2 text-base text-white/90">{pillar.summary}</p>
+            </article>
+          ))
+        }
+      </div>
+
+      <a
+        href={withBase('/process/')}
+        class="mt-8 inline-flex items-center justify-center rounded-full border border-white/60 px-5 py-2.5 text-sm font-semibold text-white transition hover:border-white hover:bg-white/15"
+      >
+        View process details
+      </a>
+    </div>
+  </section>
+
+  <CTASection
+    title="Planning a software initiative or operational support transition?"
+    text="Connect with CoEfficient to discuss your delivery scope, architecture goals, and support expectations."
+    primaryHref="/contact/"
+    primaryLabel="Contact CoEfficient"
+    secondaryHref="/careers/"
+    secondaryLabel="Explore careers"
+  />
+
+  <script>
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!reducedMotion) {
+      const tiltCards = document.querySelectorAll('[data-tilt-card]');
+      const maxTilt = 5;
+
+      tiltCards.forEach((card) => {
+        if (!(card instanceof HTMLElement)) return;
+
+        card.addEventListener('pointermove', (event) => {
+          const rect = card.getBoundingClientRect();
+          const px = (event.clientX - rect.left) / rect.width;
+          const py = (event.clientY - rect.top) / rect.height;
+          const rotateY = (px - 0.5) * maxTilt * 2;
+          const rotateX = (0.5 - py) * maxTilt * 2;
+          card.style.transform = `translateY(-4px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+        });
+
+        card.addEventListener('pointerleave', () => {
+          card.style.transform = '';
+        });
+      });
+
+    }
+  </script>
+</BaseLayout>

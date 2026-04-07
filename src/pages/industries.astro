@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import CTASection from '../components/CTASection.astro';
+import { industries, industryDescriptions } from '../data/company';
+---
+
+<BaseLayout
+  title="Industries"
+  description="CoEfficient industry exposure spans communications, finance, healthcare, retail, pharmaceutical, CRM, HR, sales, and recruitment domains."
+>
+  <section class="container pt-16 sm:pt-20">
+    <SectionHeading
+      eyebrow="Industries"
+      title="Domain exposure across regulated and customer-facing environments"
+      intro="CoEfficient source content references work in multiple sectors where reliability, data handling, and delivery continuity matter."
+    />
+  </section>
+
+  <section class="container mt-12">
+    <ul class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      {
+        industries.map((industry) => (
+          <li class="rounded-2xl border border-ink/10 bg-white p-6 shadow-soft">
+            <h2 class="font-display text-3xl leading-tight">{industry}</h2>
+            <p class="mt-2 text-sm leading-relaxed text-slate/90">
+              {industryDescriptions[industry] ?? 'Delivery support aligned to business context, process requirements, and implementation timelines.'}
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="container mt-20">
+    <article class="rounded-2xl border border-ink/10 bg-white p-8 shadow-soft">
+      <h2 class="font-display text-4xl">How vertical context is used in delivery</h2>
+      <ul class="mt-6 grid gap-3 text-sm text-slate/90 sm:grid-cols-2">
+        <li class="rounded-lg bg-pearl px-4 py-3">Process and compliance expectations are mapped early.</li>
+        <li class="rounded-lg bg-pearl px-4 py-3">Integration requirements are scoped before implementation scale-up.</li>
+        <li class="rounded-lg bg-pearl px-4 py-3">Communication rhythm is aligned to stakeholder and operational cadence.</li>
+        <li class="rounded-lg bg-pearl px-4 py-3">Delivery checkpoints are structured to support visibility and controlled change.</li>
+      </ul>
+    </article>
+  </section>
+
+  <CTASection
+    title="Looking for delivery support in your sector?"
+    text="Share your domain context and project objectives to discuss a suitable engagement approach."
+    primaryHref="/contact/"
+    primaryLabel="Talk to CoEfficient"
+    secondaryHref="/services/"
+    secondaryLabel="View services"
+  />
+</BaseLayout>

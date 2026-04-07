@@ -1,69 +1,55 @@
-# Welcome to your Lovable project
+# BlueWave / CoEfficient Website Revamp
 
-## Project info
+A static, premium redesign of the CoEfficient company website built for GitHub Pages deployment.
 
-**URL**: https://lovable.dev/projects/4777b09a-91a0-4f4a-b6bc-8c7d0c9e2569
+## Project overview
+- Rebuilt from scratch with Astro + TypeScript + Tailwind CSS.
+- Legacy public content migrated from `https://coefficientindia.com/`.
+- Spam/injected legacy artifacts removed.
+- Architecture designed for maintainability with centralized content data.
 
-## How can I edit this code?
-
-There are several ways of editing your application.
-
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/4777b09a-91a0-4f4a-b6bc-8c7d0c9e2569) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
-```
-
-**Edit a file directly in GitHub**
-
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with .
-
-- Vite
+## Stack
+- Astro
 - TypeScript
-- React
-- shadcn-ui
 - Tailwind CSS
+- Minimal client-side JavaScript (mobile nav toggle only)
+- GitHub Actions for GitHub Pages deployment
 
-## How can I deploy this project?
+## Local setup
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+2. Start development server:
+   ```bash
+   npm run dev
+   ```
+3. Open local app:
+   - default Astro dev URL: `http://localhost:4321/`
 
-Simply open [Lovable](https://lovable.dev/projects/4777b09a-91a0-4f4a-b6bc-8c7d0c9e2569) and click on Share -> Publish.
+## Development commands
+- Start dev server: `npm run dev`
+- Build static output: `npm run build`
+- Preview production build: `npm run preview`
 
-## I want to use a custom domain - is that possible?
+## Build output
+- Static output directory: `dist/`
 
-We don't support custom domains (yet). If you want to deploy your project under your own domain then we recommend using Netlify. Visit our docs for more details: [Custom domains](https://docs.lovable.dev/tips-tricks/custom-domain/)
+## GitHub Pages notes
+- Production base path is set to `/bluewave-revamp` in production mode.
+- Workflow file: `.github/workflows/deploy.yml`
+- Automatic deploy trigger: push to `main`
+
+## Documentation index
+- Content inventory: `docs/content-inventory.md`
+- Information architecture: `docs/information-architecture.md`
+- Design system: `docs/design-system.md`
+- Content strategy: `docs/content-strategy.md`
+- Project architecture: `docs/architecture.md`
+- Deployment guide: `docs/deployment.md`
+- QA checklist: `docs/qa-checklist.md`
+
+## Content governance summary
+- Use current public site as factual source unless content is spam, corrupted, duplicated, or irrelevant.
+- Do not add unverified claims, clients, awards, metrics, or case studies.
+- Keep unresolved factual questions as TODO items in docs only.

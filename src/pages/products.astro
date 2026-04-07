@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import CTASection from '../components/CTASection.astro';
+import { products } from '../data/company';
+---
+
+<BaseLayout
+  title="Products"
+  description="CoEfficient product lines include timesheet management, lead management, and corporate messaging and collaboration systems."
+>
+  <section class="container pt-16 sm:pt-20">
+    <SectionHeading
+      eyebrow="Products and Solutions"
+      title="Focused systems designed around operational control and collaboration"
+      intro="The legacy source highlights three product lines. This page preserves those solution categories in a clear, modern format."
+    />
+  </section>
+
+  <section class="container mt-12 grid gap-6 lg:grid-cols-3">
+    {
+      products.map((product) => (
+        <article class="rounded-2xl border border-ink/10 bg-white p-7 shadow-soft transition hover:-translate-y-1 hover:shadow-card">
+          <h2 class="font-display text-3xl leading-tight">{product.name}</h2>
+          <p class="mt-4 text-base leading-relaxed">{product.summary}</p>
+          <a
+            href={`mailto:${product.contactEmail}`}
+            class="mt-8 inline-flex items-center justify-center rounded-full border border-ink/20 px-5 py-2.5 text-sm font-semibold text-ink transition hover:border-ink/40 hover:bg-mist"
+          >
+            Request details
+          </a>
+        </article>
+      ))
+    }
+  </section>
+
+  <section class="container mt-20">
+    <article class="rounded-2xl border border-ink/10 bg-white p-8 shadow-soft">
+      <h2 class="font-display text-4xl">Solution engagement model</h2>
+      <p class="mt-4 max-w-4xl text-lg leading-relaxed">
+        Product references on the source website are concise by design. Engagements typically begin with a scope conversation covering operating model, integration needs, and implementation constraints.
+      </p>
+    </article>
+  </section>
+
+  <CTASection
+    title="Need a detailed walkthrough of product fit?"
+    text="Reach out with your current workflow, expected integrations, and rollout timeline."
+    primaryHref="mailto:sales@coefficientindia.com"
+    primaryLabel="Email product team"
+    secondaryHref="/contact/"
+    secondaryLabel="Open contact page"
+  />
+</BaseLayout>

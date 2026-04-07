@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import CTASection from '../components/CTASection.astro';
+import { aboutNarrative, siteMeta } from '../data/company';
+---
+
+<BaseLayout
+  title="About"
+  description="Learn about CoEfficient Software Systems Pvt Ltd and its delivery philosophy."
+>
+  <section class="container pt-16 sm:pt-20">
+    <SectionHeading
+      eyebrow="About CoEfficient"
+      title="A software development and consulting partner with a practical execution focus"
+      intro="CoEfficient's source profile highlights technology consulting and software delivery for global clients, with operations rooted in Mumbai, India."
+    />
+  </section>
+
+  <section class="container mt-12 grid gap-5 lg:grid-cols-3">
+    {
+      aboutNarrative.map((point) => (
+        <article class="rounded-2xl border border-ink/10 bg-white p-7 shadow-soft">
+          <p class="text-lg leading-relaxed">{point}</p>
+        </article>
+      ))
+    }
+  </section>
+
+  <section class="container mt-20 grid gap-8 lg:grid-cols-2">
+    <article class="rounded-2xl border border-ink/10 bg-white p-8 shadow-soft">
+      <h2 class="font-display text-4xl">Operating principles</h2>
+      <ul class="mt-6 space-y-3 text-sm text-slate/90">
+        <li class="rounded-lg bg-pearl px-4 py-3">Business-level communication before detailed implementation commitments.</li>
+        <li class="rounded-lg bg-pearl px-4 py-3">Transparent project structures designed to reduce execution ambiguity.</li>
+        <li class="rounded-lg bg-pearl px-4 py-3">Iterative planning and delivery to absorb evolving requirements.</li>
+        <li class="rounded-lg bg-pearl px-4 py-3">Source-stated emphasis on IPR protection and controlled access.</li>
+      </ul>
+    </article>
+
+    <article class="rounded-2xl border border-ink/10 bg-white p-8 shadow-soft">
+      <h2 class="font-display text-4xl">Company details</h2>
+      <dl class="mt-6 space-y-4 text-sm text-slate/95">
+        <div class="rounded-lg bg-pearl px-4 py-3">
+          <dt class="font-semibold uppercase tracking-[0.13em] text-tide">Legal name</dt>
+          <dd class="mt-1">{siteMeta.legalName}</dd>
+        </div>
+        <div class="rounded-lg bg-pearl px-4 py-3">
+          <dt class="font-semibold uppercase tracking-[0.13em] text-tide">Established</dt>
+          <dd class="mt-1">{siteMeta.foundedYear}</dd>
+        </div>
+        <div class="rounded-lg bg-pearl px-4 py-3">
+          <dt class="font-semibold uppercase tracking-[0.13em] text-tide">Primary location</dt>
+          <dd class="mt-1">{siteMeta.city}</dd>
+        </div>
+      </dl>
+    </article>
+  </section>
+
+  <CTASection
+    title="Need to evaluate team fit and delivery model?"
+    text="Share your current architecture context and expected engagement shape."
+    primaryHref="/contact/"
+    primaryLabel="Contact CoEfficient"
+    secondaryHref="/services/"
+    secondaryLabel="Review services"
+  />
+</BaseLayout>

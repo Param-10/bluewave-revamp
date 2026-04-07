@@ -1,0 +1,42 @@
+---
+import { withBase } from '../utils/urls';
+
+interface Props {
+  title: string;
+  text: string;
+  primaryHref: string;
+  primaryLabel: string;
+  secondaryHref?: string;
+  secondaryLabel?: string;
+}
+
+const { title, text, primaryHref, primaryLabel, secondaryHref, secondaryLabel } = Astro.props;
+---
+
+<section class="container my-20">
+  <div class="relative overflow-hidden rounded-2xl border border-ink/10 bg-gradient-to-br from-ink to-slate px-8 py-12 text-white shadow-card sm:px-10">
+    <div class="pointer-events-none absolute -right-16 -top-16 h-52 w-52 rounded-full bg-sea/35 blur-3xl" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -bottom-20 left-16 h-56 w-56 rounded-full bg-white/10 blur-3xl" aria-hidden="true"></div>
+
+    <div class="relative z-10 max-w-3xl">
+      <h2 class="font-display text-4xl leading-tight text-white sm:text-5xl">{title}</h2>
+      <p class="mt-4 text-lg text-white/85">{text}</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href={withBase(primaryHref)} class="inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-ink transition hover:bg-mist">
+          {primaryLabel}
+        </a>
+        {
+          secondaryHref &&
+            secondaryLabel && (
+              <a
+                href={withBase(secondaryHref)}
+                class="inline-flex items-center justify-center rounded-full border border-white/45 px-6 py-3 text-sm font-semibold text-white transition hover:border-white hover:bg-white/10"
+              >
+                {secondaryLabel}
+              </a>
+            )
+        }
+      </div>
+    </div>
+  </div>
+</section>

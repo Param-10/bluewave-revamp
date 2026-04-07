@@ -1,0 +1,51 @@
+---
+import { navItems, contacts, siteMeta } from '../data/company';
+import { withBase } from '../utils/urls';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-20 border-t border-ink/10 bg-ink text-white">
+  <div class="container grid gap-8 py-10 md:grid-cols-[1.2fr_1fr_1fr]">
+    <div>
+      <p class="font-display text-3xl leading-none text-white">{siteMeta.company}</p>
+      <p class="mt-3 max-w-md text-sm text-white/75">
+        Software development and IT consulting for engineering, integration, and customer operations.
+      </p>
+      <p class="mt-4 text-xs text-white/60">Established {siteMeta.foundedYear} · {siteMeta.city}</p>
+    </div>
+
+    <div>
+      <h2 class="text-xs font-semibold uppercase tracking-[0.16em] text-white/60">Site</h2>
+      <ul class="mt-3 space-y-1.5 text-sm">
+        {
+          [...navItems, { label: 'Process', href: '/process/' }].map((item) => (
+            <li>
+              <a href={withBase(item.href)} class="text-white/80 transition hover:text-white">
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="text-xs font-semibold uppercase tracking-[0.16em] text-white/60">Contact</h2>
+      <ul class="mt-3 space-y-2 text-sm text-white/80">
+        <li>
+          Sales: <a class="underline decoration-white/30 underline-offset-4 transition hover:decoration-white" href={`mailto:${contacts.sales}`}>{contacts.sales}</a>
+        </li>
+        <li>
+          Careers: <a class="underline decoration-white/30 underline-offset-4 transition hover:decoration-white" href={`mailto:${contacts.careers}`}>{contacts.careers}</a>
+        </li>
+        <li>
+          General: <a class="underline decoration-white/30 underline-offset-4 transition hover:decoration-white" href={`mailto:${contacts.info}`}>{contacts.info}</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-white/10 py-4">
+    <p class="container text-xs text-white/55">© {year} {siteMeta.legalName}. All rights reserved.</p>
+  </div>
+</footer>

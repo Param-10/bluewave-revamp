@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#0f1628" />
+  <circle cx="972" cy="84" r="300" fill="#1f91b94d" />
+  <circle cx="176" cy="548" r="300" fill="#124e7d59" />
+  <rect x="120" y="120" width="960" height="390" rx="24" fill="#131d34" stroke="#5ac7ea55" />
+  <text x="170" y="270" fill="#ffffff" font-family="Source Sans 3, Arial, sans-serif" font-size="36" letter-spacing="2">COEFFICIENT SOFTWARE</text>
+  <text x="170" y="350" fill="#dceef6" font-family="Cormorant Garamond, Georgia, serif" font-size="76" font-weight="600">Software Development</text>
+  <text x="170" y="418" fill="#dceef6" font-family="Cormorant Garamond, Georgia, serif" font-size="76" font-weight="600">and IT Consulting</text>
+</svg>

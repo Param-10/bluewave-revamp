@@ -1,0 +1,96 @@
+---
+import { navItems, siteMeta } from '../data/company';
+import { withBase } from '../utils/urls';
+
+const normalizePath = (path: string) => path.replace(/\/+$/, '') || '/';
+const basePath = normalizePath(import.meta.env.BASE_URL || '/');
+const stripBase = (path: string) => {
+  const normalized = normalizePath(path);
+  if (basePath !== '/' && normalized.startsWith(basePath)) {
+    const stripped = normalized.slice(basePath.length) || '/';
+    return normalizePath(stripped);
+  }
+  return normalized;
+};
+const currentPath = stripBase(Astro.url.pathname);
+---
+
+<header class="sticky top-0 z-50 border-b border-ink/15 bg-white/95 backdrop-blur-xl">
+  <div class="container flex min-h-20 items-center justify-between gap-4">
+    <a
+      href={withBase('/')}
+      class="group inline-flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sea focus-visible:ring-offset-2"
+      aria-label={`${siteMeta.company} home`}
+    >
+      <span class="flex flex-col leading-tight">
+        <span class="font-display text-2xl font-semibold text-ink">{siteMeta.company}</span>
+        <span class="text-xs uppercase tracking-[0.22em] text-ink/70">Software and Consulting</span>
+      </span>
+    </a>
+
+    <nav aria-label="Primary" class="hidden items-center gap-1 lg:flex">
+      {
+        navItems.map((item) => {
+          const isActive = normalizePath(item.href) === currentPath;
+          return (
+            <a
+              href={withBase(item.href)}
+              class={`rounded-full px-4 py-2 text-sm font-semibold transition ${
+                isActive ? 'bg-ink text-white' : 'text-ink hover:bg-ink/5 hover:text-ink'
+              }`}
+              aria-current={isActive ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          );
+        })
+      }
+    </nav>
+
+    <button
+      type="button"
+      class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-ink/20 text-ink transition hover:border-ink/40 hover:bg-mist lg:hidden"
+      data-menu-toggle
+      aria-controls="mobile-nav"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+      </svg>
+    </button>
+  </div>
+
+  <div id="mobile-nav" class="border-t border-ink/10 bg-white px-6 py-4 lg:hidden" data-mobile-nav hidden>
+    <nav aria-label="Mobile" class="flex flex-col gap-2">
+      {
+        navItems.map((item) => {
+          const isActive = normalizePath(item.href) === currentPath;
+          return (
+            <a
+              href={withBase(item.href)}
+              class={`rounded-lg px-4 py-2 text-sm font-semibold transition ${
+                isActive ? 'bg-ink text-white' : 'text-ink hover:bg-ink/5 hover:text-ink'
+              }`}
+            >
+              {item.label}
+            </a>
+          );
+        })
+      }
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector('[data-menu-toggle]');
+  const mobileNav = document.querySelector('[data-mobile-nav]');
+
+  if (toggle instanceof HTMLButtonElement && mobileNav instanceof HTMLElement) {
+    toggle.addEventListener('click', () => {
+      const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!isOpen));
+      mobileNav.hidden = isOpen;
+    });
+  }
+</script>

@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import CTASection from '../components/CTASection.astro';
+import { services } from '../data/company';
+import { withBase } from '../utils/urls';
+---
+
+<BaseLayout
+  title="Services"
+  description="Software engineering, mobile development, web modernization, integration, and BPO services from CoEfficient."
+>
+  <section class="container pt-16 sm:pt-20">
+    <SectionHeading
+      eyebrow="Services"
+      title="Technology delivery and customer operations support in one coordinated model"
+      intro="CoEfficient's service portfolio combines software engineering, integration, modernization, and operational support to help teams execute with fewer handoff gaps."
+    />
+  </section>
+
+  <section class="container mt-12 grid gap-6">
+    {
+      services.map((service, index) => (
+        <article class="rounded-2xl border border-ink/10 bg-white p-7 shadow-soft">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 class="font-display text-4xl leading-tight">{service.title}</h2>
+            <span class="rounded-full bg-mist px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-tide">Service {index + 1}</span>
+          </div>
+          <p class="mt-4 text-lg leading-relaxed">{service.summary}</p>
+          <ul class="mt-5 grid gap-2 sm:grid-cols-2">
+            {service.details.map((detail) => <li class="rounded-lg bg-pearl px-4 py-3 text-sm font-semibold text-slate">{detail}</li>)}
+          </ul>
+        </article>
+      ))
+    }
+  </section>
+
+  <section class="container mt-20 grid gap-8 lg:grid-cols-2">
+    <article class="rounded-2xl border border-ink/10 bg-white p-7 shadow-soft">
+      <h2 class="font-display text-4xl">Delivery posture</h2>
+      <p class="mt-4 text-lg leading-relaxed">
+        Legacy source content emphasizes business-first communication, technical depth, and partnership-led execution rather than one-off implementation cycles.
+      </p>
+      <ul class="mt-5 space-y-2 text-sm text-slate/90">
+        <li>• Scope clarity before high-cost implementation work</li>
+        <li>• Cross-functional communication between business and engineering stakeholders</li>
+        <li>• Iterative adaptation for changing requirements and technology shifts</li>
+      </ul>
+    </article>
+
+    <article class="rounded-2xl border border-ink/10 bg-white p-7 shadow-soft">
+      <h2 class="font-display text-4xl">Best-practice backbone</h2>
+      <p class="mt-4 text-lg leading-relaxed">
+        Process content from the source site has been consolidated into a dedicated process framework covering iterative delivery, documentation, quality, and backups.
+      </p>
+      <a
+        href={withBase('/process/')}
+        class="mt-6 inline-flex items-center justify-center rounded-full border border-ink/20 px-5 py-2.5 text-sm font-semibold text-ink transition hover:border-ink/40 hover:bg-mist"
+      >
+        Review process page
+      </a>
+    </article>
+  </section>
+
+  <CTASection
+    title="Need an execution partner for your next phase?"
+    text="Share your target architecture and operating constraints. We can align a practical service path for build, integration, and support."
+    primaryHref="/contact/"
+    primaryLabel="Discuss requirements"
+    secondaryHref="/products/"
+    secondaryLabel="See products"
+  />
+</BaseLayout>
