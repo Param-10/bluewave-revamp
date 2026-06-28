@@ -683,8 +683,6 @@ p {
   height: min(720px, 78vh);
   z-index: 0;
   overflow: hidden;
-  border-bottom-left-radius: 3rem;
-  border-bottom-right-radius: 3rem;
   opacity: 1;
   mask-image: linear-gradient(#000 0%, #000 62%, transparent 100%);
   pointer-events: none;
