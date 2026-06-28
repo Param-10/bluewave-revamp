@@ -9,7 +9,7 @@ Maintain and extend a premium static company website for CoEfficient with high v
 - Use Astro + TypeScript + Tailwind CSS.
 - Keep the site static (no backend/CMS/auth/dashboard features).
 - Keep client-side JavaScript minimal and purposeful.
-- Preserve GitHub Pages compatibility.
+- Preserve GitHub Pages and Vercel compatibility.
 
 ## Core conventions
 - Centralize editable copy in `src/data/company.ts`.
@@ -29,16 +29,19 @@ Maintain and extend a premium static company website for CoEfficient with high v
 - Remove spam/injected/irrelevant legacy artifacts.
 - Do not invent new facts (clients, awards, metrics, offices, case studies).
 - If uncertain, put TODO markers in documentation files, not in live UI copy.
+- Keep user-facing website copy clean, concise, and punchy. Avoid bloating UI copy for AI search crawlers.
 
 ## SEO and accessibility rules
 - Each page must include a unique title and meta description via layout props.
 - Keep canonical URLs and Open Graph metadata intact.
 - Preserve focus-visible styles and contrast-safe UI components.
 - Include meaningful link text and alt text when adding non-decorative images.
+- Generate dynamic JSON-LD structured data (Organization & WebSite schemas) inside the head of `src/layouts/BaseLayout.astro` for search engines and entity recognition.
+- Maintain `public/llms.txt` and `public/llms-full.txt` as a machine-readable directory and copy index for AI search engines (GEO/AEO).
 
 ## Deployment rules
 - Keep workflow in `.github/workflows/deploy.yml` functional.
-- Keep production base path behavior intact (`/bluewave-revamp` in production).
+- Keep production base path behavior intact: `/` when deploying on Vercel (`process.env.VERCEL === '1'`) and `/bluewave-revamp` when deploying to GitHub Pages/locally.
 - Update `public/sitemap.xml` and `public/robots.txt` when routes change.
 
 ## Change management
