@@ -19,19 +19,53 @@ const { title, text, primaryHref, primaryLabel, secondaryHref, secondaryLabel } 
       <p class="section-kicker">Next step</p>
       <h2 class="mt-4 text-4xl font-medium leading-tight sm:text-5xl">{title}</h2>
       <p class="body-large mt-5">{text}</p>
-      <div class="mt-8 flex flex-wrap gap-3">
-        <a href={withBase(primaryHref)} class="btn btn-primary">
-          {primaryLabel}
-        </a>
+      <div class="mt-8 flex flex-wrap gap-3 items-center">
+        <div class="flex flex-wrap gap-2 items-center">
+          <a href={withBase(primaryHref)} class="btn btn-primary">
+            {primaryLabel}
+          </a>
+          {
+            primaryHref.startsWith('mailto:') && (
+              <button 
+                class="copy-btn btn btn-secondary flex items-center gap-1.5 px-3 py-1.5 h-[2.9rem] flex-shrink-0"
+                data-copy={primaryHref.replace('mailto:', '').split('?')[0]}
+                aria-label="Copy email address"
+              >
+                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                </svg>
+                <span class="copy-text text-xs font-semibold">Copy</span>
+              </button>
+            )
+          }
+        </div>
         {
           secondaryHref &&
             secondaryLabel && (
-              <a
-                href={withBase(secondaryHref)}
-                class="btn btn-secondary"
-              >
-                {secondaryLabel}
-              </a>
+              <div class="flex flex-wrap gap-2 items-center">
+                <a
+                  href={withBase(secondaryHref)}
+                  class="btn btn-secondary"
+                >
+                  {secondaryLabel}
+                </a>
+                {
+                  secondaryHref.startsWith('mailto:') && (
+                    <button 
+                      class="copy-btn btn btn-secondary flex items-center gap-1.5 px-3 py-1.5 h-[2.9rem] flex-shrink-0"
+                      data-copy={secondaryHref.replace('mailto:', '').split('?')[0]}
+                      aria-label="Copy email address"
+                    >
+                      <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                        <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                      </svg>
+                      <span class="copy-text text-xs font-semibold">Copy</span>
+                    </button>
+                  )
+                }
+              </div>
             )
         }
       </div>

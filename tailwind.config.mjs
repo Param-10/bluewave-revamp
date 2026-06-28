@@ -25,7 +25,7 @@ export default {
         charcoal: '#252522',
         graphite: '#3e3d38',
         stone: '#68645d',
-        smoke: '#8a857b',
+        smoke: '#68645d',
         hairline: '#ddd6ca',
         wave: '#4b8797',
         'wave-deep': '#356d7c',

@@ -10,14 +10,14 @@
   --surface-glass-strong: rgba(255, 253, 248, 0.56);
   --text-primary: #171715;
   --text-secondary: #68645d;
-  --text-muted: #8a857b;
+  --text-muted: #68645d;
   --line-soft: rgba(78, 74, 66, 0.11);
   --line-bright: rgba(255, 255, 255, 0.74);
   --wave: #4b8797;
   --wave-deep: #356d7c;
   --tide: #477d73;
   --indigo: #5b678f;
-  --glass-blur: blur(32px) saturate(1.46);
+  --glass-blur: blur(22px) saturate(1.24);
 }
 
 html {
@@ -87,7 +87,7 @@ p {
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
-  contain: paint;
+  contain: layout paint;
   background: #f3f0e8;
 }
 
@@ -104,6 +104,7 @@ p {
   position: absolute;
   inset: 0;
   pointer-events: none;
+  contain: paint;
 }
 
 .atmospheric-base {
@@ -150,7 +151,7 @@ p {
 
 .atmospheric-liquid {
   border-radius: 44% 56% 61% 39%;
-  filter: blur(34px) saturate(1.28);
+  filter: blur(26px) saturate(1.18);
   opacity: calc(0.38 + var(--atmosphere-strength) * 0.22);
   mix-blend-mode: multiply;
   transform: translate3d(0, 0, 0);
@@ -207,7 +208,7 @@ p {
   height: 52vh;
   transform: rotate(-8deg);
   opacity: calc(0.38 + var(--atmosphere-strength) * 0.2);
-  filter: blur(26px);
+  filter: blur(20px);
   background:
     linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.62) 35%, rgba(75, 135, 151, 0.22) 52%, transparent 100%),
     radial-gradient(ellipse at 36% 50%, rgba(75, 135, 151, 0.34), transparent 52%),
@@ -222,7 +223,7 @@ p {
   height: 36vh;
   min-height: 280px;
   opacity: calc(0.34 + var(--atmosphere-strength) * 0.18);
-  filter: blur(22px);
+  filter: blur(18px);
   transform: rotate(-6deg);
   background:
     linear-gradient(90deg, transparent 4%, rgba(57, 121, 137, 0.32) 24%, rgba(255, 255, 255, 0.58) 48%, rgba(79, 92, 143, 0.2) 70%, transparent 96%),
@@ -257,6 +258,20 @@ p {
   height: 100%;
   opacity: 0.88;
   mix-blend-mode: multiply;
+  transition: opacity 180ms ease;
+}
+
+.atmospheric-background.is-scrolling .atmospheric-base,
+.atmospheric-background.is-scrolling .atmospheric-liquid,
+.atmospheric-background.is-scrolling .atmosphere-ribbon,
+.atmospheric-background.is-scrolling .atmosphere-current,
+.atmospheric-background.is-scrolling .atmosphere-rings,
+.atmospheric-background.is-scrolling .atmosphere-hex {
+  animation-play-state: paused;
+}
+
+.atmospheric-background.is-scrolling .atmospheric-particles {
+  opacity: 0.58;
 }
 
 .cursor-glow {
@@ -386,6 +401,7 @@ p {
   align-items: center;
   justify-content: center;
   gap: 0.42rem;
+  contain: paint;
   border: 1px solid rgba(78, 74, 66, 0.12);
   border-radius: 999px;
   background:
@@ -612,8 +628,8 @@ p {
 
 .mobile-menu-button {
   display: inline-flex;
-  width: 2.18rem;
-  height: 2.18rem;
+  width: 2.75rem;
+  height: 2.75rem;
   align-items: center;
   justify-content: center;
   border: 1px solid rgba(78, 74, 66, 0.1);
@@ -633,6 +649,7 @@ p {
   right: 0.75rem;
   top: 4.2rem;
   pointer-events: auto;
+  contain: paint;
   border-radius: 1.45rem;
   border: 1px solid rgba(78, 74, 66, 0.12);
   background: rgba(255, 253, 248, 0.76);
@@ -783,12 +800,14 @@ p {
 .glass-shell,
 .liquid-panel,
 .glass-card,
+.glass-card-static,
 .liquid-cta {
   --glass-x: 50%;
   --glass-y: 50%;
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  contain: paint;
   border: 1px solid rgba(78, 74, 66, 0.12);
   background:
     radial-gradient(circle at var(--glass-x) var(--glass-y), rgba(255, 255, 255, 0.72), transparent 30%),
@@ -805,6 +824,7 @@ p {
 .glass-shell::before,
 .liquid-panel::before,
 .glass-card::before,
+.glass-card-static::before,
 .liquid-cta::before {
   content: '';
   position: absolute;
@@ -821,6 +841,7 @@ p {
 .glass-shell::after,
 .liquid-panel::after,
 .glass-card::after,
+.glass-card-static::after,
 .liquid-cta::after {
   content: '';
   position: absolute;
@@ -837,6 +858,7 @@ p {
 .glass-shell > *,
 .liquid-panel > *,
 .glass-card > *,
+.glass-card-static > *,
 .liquid-cta > * {
   position: relative;
   z-index: 1;
@@ -851,6 +873,16 @@ p {
 .glass-card:hover {
   transform: translateY(-3px);
   border-color: rgba(53, 109, 124, 0.22);
+}
+
+.glass-card-static {
+  border-radius: 1.35rem;
+  padding: clamp(1.2rem, 2vw, 1.7rem);
+  transition: border-color 220ms ease, background 220ms ease;
+}
+
+.glass-card-static:hover {
+  transform: none !important;
 }
 
 .liquid-panel {
@@ -983,6 +1015,7 @@ p {
   .glass-shell,
   .liquid-panel,
   .glass-card,
+  .glass-card-static,
   .liquid-cta,
   .status-pill,
   .tech-chip {
@@ -1039,6 +1072,7 @@ p {
   }
 
   .glass-card,
+  .glass-card-static,
   .liquid-panel,
   .liquid-cta {
     border-radius: 1.25rem;

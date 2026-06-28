@@ -1,11 +1,12 @@
 ---
 import { contacts, siteMeta } from '../data/company';
+import { withBase } from '../utils/urls';
 
 const year = new Date().getFullYear();
 ---
 
 <footer class="mt-20 border-t border-hairline/70 bg-ivory/75 backdrop-blur-xl">
-  <div class="container grid gap-8 py-10 md:grid-cols-[minmax(0,1.05fr)_minmax(320px,0.72fr)] md:items-start lg:gap-14">
+  <div class="container grid gap-8 py-10 md:grid-cols-[minmax(0,1.05fr)_160px_minmax(320px,0.72fr)] md:items-start lg:gap-14">
     <div class="max-w-xl">
       <p class="text-3xl font-semibold leading-none text-ink">{siteMeta.company}</p>
       <p class="mt-3 max-w-sm text-sm leading-relaxed text-stone">
@@ -16,17 +17,77 @@ const year = new Date().getFullYear();
       </p>
     </div>
 
+    <div>
+      <h2 class="font-system text-xs font-bold uppercase tracking-wide text-smoke">Explore</h2>
+      <ul class="mt-4 grid gap-2.5 text-sm text-stone">
+        <li>
+          <a href={withBase('/')} class="transition hover:text-ink">Home</a>
+        </li>
+        <li>
+          <a href={withBase('/services/')} class="transition hover:text-ink">Services</a>
+        </li>
+        <li>
+          <a href={withBase('/products/')} class="transition hover:text-ink">Products</a>
+        </li>
+        <li>
+          <a href={withBase('/industries/')} class="transition hover:text-ink">Industries</a>
+        </li>
+        <li>
+          <a href={withBase('/process/')} class="transition hover:text-ink">Our Process</a>
+        </li>
+        <li>
+          <a href={withBase('/about/')} class="transition hover:text-ink">About</a>
+        </li>
+        <li>
+          <a href={withBase('/careers/')} class="transition hover:text-ink">Careers</a>
+        </li>
+      </ul>
+    </div>
+
     <div class="rounded-2xl border border-white/60 bg-white/30 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,.72)] backdrop-blur-xl">
       <h2 class="font-system text-xs font-bold uppercase tracking-wide text-smoke">Contact</h2>
       <ul class="mt-4 grid gap-2.5 text-sm text-stone">
-        <li class="flex flex-wrap gap-x-2 gap-y-1">
-          Sales: <a class="font-semibold underline decoration-wave/30 underline-offset-4 transition hover:text-ink hover:decoration-wave" href={`mailto:${contacts.sales}`}>{contacts.sales}</a>
+        <li class="flex items-center gap-2 justify-between">
+          <span class="truncate">Sales: <a class="font-semibold underline decoration-wave/30 underline-offset-4 transition hover:text-ink hover:decoration-wave" href={`mailto:${contacts.sales}?subject=Inquiry regarding CoEfficient Services`}>{contacts.sales}</a></span>
+          <button 
+            class="copy-btn inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-xs font-semibold border border-line-soft bg-surface-glass hover:bg-surface-glass-strong transition-all duration-200 text-stone hover:text-ink flex-shrink-0"
+            data-copy={contacts.sales}
+            aria-label="Copy email address"
+          >
+            <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+              <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+            </svg>
+            <span class="copy-text text-[10px] uppercase tracking-wider">Copy</span>
+          </button>
         </li>
-        <li class="flex flex-wrap gap-x-2 gap-y-1">
-          Careers: <a class="font-semibold underline decoration-wave/30 underline-offset-4 transition hover:text-ink hover:decoration-wave" href={`mailto:${contacts.careers}`}>{contacts.careers}</a>
+        <li class="flex items-center gap-2 justify-between">
+          <span class="truncate">Careers: <a class="font-semibold underline decoration-wave/30 underline-offset-4 transition hover:text-ink hover:decoration-wave" href={`mailto:${contacts.careers}?subject=Inquiry regarding Career Opportunities`}>{contacts.careers}</a></span>
+          <button 
+            class="copy-btn inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-xs font-semibold border border-line-soft bg-surface-glass hover:bg-surface-glass-strong transition-all duration-200 text-stone hover:text-ink flex-shrink-0"
+            data-copy={contacts.careers}
+            aria-label="Copy email address"
+          >
+            <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+              <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+            </svg>
+            <span class="copy-text text-[10px] uppercase tracking-wider">Copy</span>
+          </button>
         </li>
-        <li class="flex flex-wrap gap-x-2 gap-y-1">
-          General: <a class="font-semibold underline decoration-wave/30 underline-offset-4 transition hover:text-ink hover:decoration-wave" href={`mailto:${contacts.info}`}>{contacts.info}</a>
+        <li class="flex items-center gap-2 justify-between">
+          <span class="truncate">General: <a class="font-semibold underline decoration-wave/30 underline-offset-4 transition hover:text-ink hover:decoration-wave" href={`mailto:${contacts.info}?subject=General Inquiry`}>{contacts.info}</a></span>
+          <button 
+            class="copy-btn inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-xs font-semibold border border-line-soft bg-surface-glass hover:bg-surface-glass-strong transition-all duration-200 text-stone hover:text-ink flex-shrink-0"
+            data-copy={contacts.info}
+            aria-label="Copy email address"
+          >
+            <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+              <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+            </svg>
+            <span class="copy-text text-[10px] uppercase tracking-wider">Copy</span>
+          </button>
         </li>
       </ul>
     </div>

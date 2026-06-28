@@ -19,7 +19,7 @@ import { processPillars, technicalCapabilityGroups, testingMethods } from '../da
   <section class="container mt-14 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
     {
       processPillars.map((pillar, index) => (
-        <article class="glass-card" data-liquid-glass>
+        <article class="glass-card-static">
           <span class="index-token">{String(index + 1).padStart(2, '0')}</span>
           <h2 class="mt-5 text-3xl font-medium leading-tight">{pillar.title}</h2>
           <p class="mt-3 text-base leading-relaxed text-stone">{pillar.summary}</p>
@@ -37,7 +37,7 @@ import { processPillars, technicalCapabilityGroups, testingMethods } from '../da
       </p>
     </article>
 
-    <article class="glass-card" data-liquid-glass>
+    <article class="glass-card-static">
       <p class="section-kicker">Testing methods</p>
       <ul class="mt-7 flex flex-wrap gap-2.5 text-sm">
         {testingMethods.map((method) => <li class="tech-chip">{method}</li>)}
@@ -56,7 +56,7 @@ import { processPillars, technicalCapabilityGroups, testingMethods } from '../da
       <div class="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
         {
           technicalCapabilityGroups.map((group) => (
-            <article class="glass-card" data-liquid-glass>
+            <article class="glass-card-static">
               <p class="font-system text-xs font-semibold uppercase tracking-[0.1em] text-wave-deep">Category</p>
               <h3 class="mt-3 text-2xl font-medium leading-tight">{group.title}</h3>
               <ul class="mt-5 flex flex-wrap gap-2 text-sm text-stone">

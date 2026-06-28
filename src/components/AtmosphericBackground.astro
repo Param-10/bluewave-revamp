@@ -10,14 +10,12 @@
   <div class="atmosphere-hex"></div>
   <canvas class="atmospheric-particles" data-atmospheric-particles></canvas>
   <div class="cursor-glow"></div>
-  <div class="ripple-layer" data-ripple-layer></div>
   <div class="atmospheric-noise"></div>
 </div>
 
 <script>
   const atmosphereRoot = document.querySelector('[data-atmospheric-background]');
   const particleCanvas = document.querySelector('[data-atmospheric-particles]');
-  const rippleLayer = document.querySelector('[data-ripple-layer]');
   const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   const coarsePointerQuery = window.matchMedia('(pointer: coarse)');
 
@@ -26,7 +24,12 @@
     particleCanvas instanceof HTMLCanvasElement
   ) {
     const context = particleCanvas.getContext('2d', { alpha: true });
-    const maxDpr = 2;
+    const connectionDistance = 112;
+    const connectionDistanceSq = connectionDistance * connectionDistance;
+    const pointerDistance = 168;
+    const pointerDistanceSq = pointerDistance * pointerDistance;
+    const scrollUpdateMs = 56;
+    const scrollIdleMs = 220;
     let width = 0;
     let height = 0;
     let dpr = 1;
@@ -52,6 +55,12 @@
     };
     let pointerFrame = 0;
     let scrollStrength = 1;
+    let isScrolling = false;
+    let resizeFrame = 0;
+    let lastScrollWrite = 0;
+    let scrollWriteFrame = 0;
+    let scrollWriteTimer = 0;
+    let scrollIdleTimer = 0;
 
     const clamp = (value: number, min: number, max: number) =>
       Math.min(max, Math.max(min, value));
@@ -59,9 +68,41 @@
     const isReduced = () => reducedMotionQuery.matches;
     const isCoarse = () => coarsePointerQuery.matches;
 
+    const getAdaptiveDpr = () => {
+      const baseDpr = window.devicePixelRatio || 1;
+      return isCoarse() ? Math.min(baseDpr, 1) : Math.min(baseDpr, 1.5);
+    };
+
     const syncScrollStrength = () => {
       scrollStrength = clamp(1 - window.scrollY / (window.innerHeight * 1.45), 0.48, 1);
       atmosphereRoot.style.setProperty('--atmosphere-strength', scrollStrength.toFixed(3));
+    };
+
+    const applyScrollStrength = () => {
+      scrollWriteFrame = 0;
+      lastScrollWrite = performance.now();
+      syncScrollStrength();
+    };
+
+    const scheduleScrollStrength = () => {
+      const elapsed = performance.now() - lastScrollWrite;
+      const delay = Math.max(0, scrollUpdateMs - elapsed);
+
+      if (delay === 0) {
+        if (!scrollWriteFrame) {
+          scrollWriteFrame = window.requestAnimationFrame(applyScrollStrength);
+        }
+        return;
+      }
+
+      if (!scrollWriteTimer) {
+        scrollWriteTimer = window.setTimeout(() => {
+          scrollWriteTimer = 0;
+          if (!scrollWriteFrame) {
+            scrollWriteFrame = window.requestAnimationFrame(applyScrollStrength);
+          }
+        }, delay);
+      }
     };
 
     const particleTarget = () => {
@@ -101,13 +142,21 @@
     const resizeCanvas = () => {
       width = window.innerWidth;
       height = window.innerHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
+      dpr = getAdaptiveDpr();
       particleCanvas.width = Math.floor(width * dpr);
       particleCanvas.height = Math.floor(height * dpr);
       particleCanvas.style.width = `${width}px`;
       particleCanvas.style.height = `${height}px`;
       resetParticles();
       syncScrollStrength();
+    };
+
+    const scheduleResize = () => {
+      if (resizeFrame) return;
+      resizeFrame = window.requestAnimationFrame(() => {
+        resizeFrame = 0;
+        resizeCanvas();
+      });
     };
 
     const schedulePointerUpdate = (x: number, y: number) => {
@@ -125,6 +174,71 @@
       });
     };
 
+    const buildParticleGrid = () => {
+      const grid = new Map<string, number[]>();
+
+      particles.forEach((particle, index) => {
+        const cellX = Math.floor(particle.x / connectionDistance);
+        const cellY = Math.floor(particle.y / connectionDistance);
+        const key = `${cellX}:${cellY}`;
+        const bucket = grid.get(key);
+
+        if (bucket) {
+          bucket.push(index);
+        } else {
+          grid.set(key, [index]);
+        }
+      });
+
+      return grid;
+    };
+
+    const drawParticleConnections = () => {
+      if (!context || isCoarse() || isReduced() || isScrolling || particles.length < 2) return;
+
+      const grid = buildParticleGrid();
+      context.lineWidth = 1;
+
+      particles.forEach((particle, index) => {
+        const cellX = Math.floor(particle.x / connectionDistance);
+        const cellY = Math.floor(particle.y / connectionDistance);
+        let drawn = 0;
+
+        neighborScan:
+        for (let offsetX = -1; offsetX <= 1; offsetX += 1) {
+          for (let offsetY = -1; offsetY <= 1; offsetY += 1) {
+            const bucket = grid.get(`${cellX + offsetX}:${cellY + offsetY}`);
+            if (!bucket) continue;
+
+            for (const otherIndex of bucket) {
+              if (otherIndex <= index) continue;
+
+              const other = particles[otherIndex];
+              if (!other) continue;
+
+              const dx = other.x - particle.x;
+              const dy = other.y - particle.y;
+              const distSq = dx * dx + dy * dy;
+              if (distSq > connectionDistanceSq) continue;
+
+              const distance = Math.sqrt(distSq);
+              const alpha = (1 - distance / connectionDistance) * 0.07 * scrollStrength;
+              if (alpha <= 0.004) continue;
+
+              context.strokeStyle = `rgba(53, 109, 124, ${alpha})`;
+              context.beginPath();
+              context.moveTo(particle.x, particle.y);
+              context.lineTo(other.x, other.y);
+              context.stroke();
+
+              drawn += 1;
+              if (drawn >= 2) break neighborScan;
+            }
+          }
+        }
+      });
+    };
+
     const drawParticles = () => {
       if (!context || isReduced()) return;
 
@@ -132,43 +246,23 @@
       context.save();
       context.scale(dpr, dpr);
       context.globalCompositeOperation = 'source-over';
-
-      if (!isCoarse()) {
-        for (let i = 0; i < particles.length; i += 1) {
-          const particle = particles[i];
-          if (!particle) continue;
-          for (let j = i + 1; j < particles.length; j += 1) {
-            const other = particles[j];
-            if (!other) continue;
-            const dx = other.x - particle.x;
-            const dy = other.y - particle.y;
-            const distance = Math.hypot(dx, dy);
-            if (distance > 112) continue;
-            const alpha = (1 - distance / 112) * 0.08 * scrollStrength;
-            context.strokeStyle = `rgba(53, 109, 124, ${alpha})`;
-            context.lineWidth = 1;
-            context.beginPath();
-            context.moveTo(particle.x, particle.y);
-            context.lineTo(other.x, other.y);
-            context.stroke();
-          }
-        }
-      }
+      drawParticleConnections();
 
       particles.forEach((particle) => {
         const dx = pointer.x - particle.x;
         const dy = pointer.y - particle.y;
-        const distance = Math.hypot(dx, dy);
+        const distSq = dx * dx + dy * dy;
         let glow = 0;
 
-        if (pointer.active && !isCoarse() && distance > 0 && distance < 168) {
-          const force = (168 - distance) / 168;
+        if (pointer.active && !isCoarse() && !isScrolling && distSq > 0 && distSq < pointerDistanceSq) {
+          const distance = Math.sqrt(distSq);
+          const force = (pointerDistance - distance) / pointerDistance;
           particle.vx += (dx / distance) * force * 0.022;
           particle.vy += (dy / distance) * force * 0.022;
           glow = force;
         }
 
-        particle.phase += 0.006;
+        particle.phase += isScrolling ? 0.003 : 0.006;
         particle.vx += Math.cos(particle.phase) * 0.0014;
         particle.vy += Math.sin(particle.phase) * 0.0012;
         particle.vx *= 0.988;
@@ -181,10 +275,9 @@
         if (particle.y < -12) particle.y = height + 12;
         if (particle.y > height + 12) particle.y = -12;
 
-        const alpha = clamp((particle.alpha + glow * 0.44) * scrollStrength, 0.08, 0.78);
+        const scrollingAlpha = isScrolling ? 0.72 : 1;
+        const alpha = clamp((particle.alpha + glow * 0.44) * scrollStrength * scrollingAlpha, 0.06, 0.78);
         const radius = particle.radius + glow * 1.2;
-        context.shadowColor = `rgba(${particle.color}, ${0.26 + glow * 0.42})`;
-        context.shadowBlur = 12 + glow * 18;
         context.fillStyle = `rgba(${particle.color}, ${alpha})`;
         context.beginPath();
         context.arc(particle.x, particle.y, radius, 0, Math.PI * 2);
@@ -197,6 +290,25 @@
     const animate = () => {
       drawParticles();
       animationFrame = window.requestAnimationFrame(animate);
+    };
+
+    const handleScroll = () => {
+      if (!isScrolling) {
+        isScrolling = true;
+        atmosphereRoot.classList.add('is-scrolling');
+      }
+
+      scheduleScrollStrength();
+
+      if (scrollIdleTimer) {
+        window.clearTimeout(scrollIdleTimer);
+      }
+
+      scrollIdleTimer = window.setTimeout(() => {
+        isScrolling = false;
+        atmosphereRoot.classList.remove('is-scrolling');
+        scheduleScrollStrength();
+      }, scrollIdleMs);
     };
 
     const stopAnimation = () => {
@@ -214,16 +326,6 @@
       }
     };
 
-    const addRipple = (event: PointerEvent) => {
-      if (isReduced() || isCoarse() || !(rippleLayer instanceof HTMLElement)) return;
-      const ripple = document.createElement('span');
-      ripple.className = 'atmospheric-ripple';
-      ripple.style.left = `${event.clientX}px`;
-      ripple.style.top = `${event.clientY}px`;
-      rippleLayer.append(ripple);
-      window.setTimeout(() => ripple.remove(), 900);
-    };
-
     const handleVisibility = () => {
       if (document.hidden) {
         stopAnimation();
@@ -237,13 +339,18 @@
       schedulePointerUpdate(event.clientX, event.clientY);
     }, { passive: true });
 
-    window.addEventListener('pointerdown', addRipple, { passive: true });
-    window.addEventListener('resize', resizeCanvas);
-    window.addEventListener('scroll', syncScrollStrength, { passive: true });
+    window.addEventListener('resize', scheduleResize);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     document.addEventListener('visibilitychange', handleVisibility);
-    reducedMotionQuery.addEventListener('change', startAnimation);
+    reducedMotionQuery.addEventListener('change', () => {
+      if (isReduced()) {
+        isScrolling = false;
+        atmosphereRoot.classList.remove('is-scrolling');
+      }
+      startAnimation();
+    });
     coarsePointerQuery.addEventListener('change', () => {
-      resetParticles();
+      resizeCanvas();
       startAnimation();
     });
 

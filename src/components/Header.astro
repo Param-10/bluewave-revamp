@@ -62,6 +62,7 @@ const currentPath = stripBase(Astro.url.pathname);
   <div
     id="mobile-nav"
     class="mobile-nav-panel lg:hidden"
+    style="max-height: calc(100vh - 6rem); overflow-y: auto;"
     data-mobile-nav
     hidden
   >
@@ -98,10 +99,70 @@ const currentPath = stripBase(Astro.url.pathname);
   const dockItems = dockNav ? Array.from(dockNav.querySelectorAll('[data-dock-item]')) : [];
 
   if (toggle instanceof HTMLButtonElement && mobileNav instanceof HTMLElement) {
+    const closeMobileMenu = () => {
+      toggle.setAttribute('aria-expanded', 'false');
+      mobileNav.hidden = true;
+    };
+
+    const getFocusableElements = () => {
+      const elements: HTMLElement[] = [toggle];
+      const focusableSelector = 'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])';
+      const innerFocusables = Array.from(mobileNav.querySelectorAll(focusableSelector)) as HTMLElement[];
+      elements.push(...innerFocusables);
+      return elements;
+    };
+
     toggle.addEventListener('click', () => {
       const isOpen = toggle.getAttribute('aria-expanded') === 'true';
       toggle.setAttribute('aria-expanded', String(!isOpen));
       mobileNav.hidden = isOpen;
+    });
+
+    document.addEventListener('keydown', (event) => {
+      const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+      if (!isOpen) return;
+
+      if (event.key === 'Escape') {
+        closeMobileMenu();
+        toggle.focus();
+        return;
+      }
+
+      if (event.key === 'Tab') {
+        const focusables = getFocusableElements();
+        if (focusables.length === 0) return;
+
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+
+        if (event.shiftKey) {
+          if (document.activeElement === first) {
+            last.focus();
+            event.preventDefault();
+          }
+        } else {
+          if (document.activeElement === last) {
+            first.focus();
+            event.preventDefault();
+          }
+        }
+      }
+    });
+
+    document.addEventListener('click', (event) => {
+      const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+      if (!isOpen) return;
+
+      const target = event.target as Node;
+      const headerWrapper = document.querySelector('.floating-nav-wrapper');
+      const mobilePanel = document.querySelector('#mobile-nav');
+
+      const clickInsideHeader = headerWrapper?.contains(target);
+      const clickInsidePanel = mobilePanel?.contains(target);
+
+      if (!clickInsideHeader && !clickInsidePanel) {
+        closeMobileMenu();
+      }
     });
   }
 
@@ -110,6 +171,7 @@ const currentPath = stripBase(Astro.url.pathname);
     const desktopQuery = window.matchMedia('(min-width: 1024px)');
     const finePointerQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
     const baseWidths = new WeakMap<HTMLElement, number>();
+    const cachedBounds = new WeakMap<HTMLElement, { left: number; width: number }>();
     let frame = 0;
     let pointerX = Number.POSITIVE_INFINITY;
 
@@ -123,7 +185,19 @@ const currentPath = stripBase(Astro.url.pathname);
       dockItems.forEach((item) => {
         if (!(item instanceof HTMLElement)) return;
         item.style.removeProperty('--dock-width');
-        baseWidths.set(item, item.offsetWidth);
+        item.style.removeProperty('--dock-scale');
+        item.style.removeProperty('--dock-y');
+        item.style.removeProperty('--dock-opacity');
+      });
+
+      dockItems.forEach((item) => {
+        if (!(item instanceof HTMLElement)) return;
+        const rect = item.getBoundingClientRect();
+        cachedBounds.set(item, {
+          left: rect.left,
+          width: rect.width
+        });
+        baseWidths.set(item, rect.width);
       });
     };
 
@@ -150,9 +224,11 @@ const currentPath = stripBase(Astro.url.pathname);
 
       dockItems.forEach((item) => {
         if (!(item instanceof HTMLElement)) return;
-        const rect = item.getBoundingClientRect();
-        const baseWidth = baseWidths.get(item) ?? rect.width;
-        const distance = x - rect.left - rect.width / 2;
+        const bounds = cachedBounds.get(item);
+        if (!bounds) return;
+
+        const baseWidth = baseWidths.get(item) ?? bounds.width;
+        const distance = x - bounds.left - bounds.width / 2;
         const influence = Math.max(0, 1 - Math.abs(distance) / 170);
         const eased = influence * influence * (3 - 2 * influence);
         const width = baseWidth + eased * 12;
@@ -191,8 +267,10 @@ const currentPath = stripBase(Astro.url.pathname);
     dockItems.forEach((item) => {
       if (!(item instanceof HTMLElement)) return;
       item.addEventListener('focus', () => {
-        const rect = item.getBoundingClientRect();
-        scheduleDockRender(rect.left + rect.width / 2);
+        const bounds = cachedBounds.get(item);
+        if (bounds) {
+          scheduleDockRender(bounds.left + bounds.width / 2);
+        }
       });
       item.addEventListener('blur', resetDockItems);
     });

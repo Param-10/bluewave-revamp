@@ -18,7 +18,7 @@ import { aboutNarrative, siteMeta } from '../data/company';
   <section class="container mt-14 grid gap-5 lg:grid-cols-3">
     {
       aboutNarrative.map((point, index) => (
-        <article class="glass-card" data-liquid-glass>
+        <article class="glass-card-static">
           <span class="index-token">{String(index + 1).padStart(2, '0')}</span>
           <p class="body-large mt-5">{point}</p>
         </article>
@@ -38,7 +38,7 @@ import { aboutNarrative, siteMeta } from '../data/company';
       </ul>
     </article>
 
-    <article class="glass-card" data-liquid-glass>
+    <article class="glass-card-static">
       <p class="section-kicker">Company details</p>
       <dl class="mt-6 grid gap-5 text-sm text-stone">
         <div>

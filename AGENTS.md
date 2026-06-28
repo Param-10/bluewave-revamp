@@ -19,7 +19,7 @@ Maintain and extend a premium static company website for CoEfficient with high v
 
 ## Design system rules
 - Maintain premium, restrained, corporate visual tone.
-- Keep typography pairing intentional (`Cormorant Garamond` + `Source Sans 3`).
+- Keep typography pairing intentional (`DM Sans` + `Geist Sans`).
 - Use existing color tokens in Tailwind config and avoid arbitrary one-off colors unless justified.
 - Use subtle motion only; respect `prefers-reduced-motion`.
 - Ensure all new sections are responsive across mobile/tablet/desktop.

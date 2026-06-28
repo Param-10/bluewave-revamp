@@ -124,22 +124,96 @@ if (schemaWebSite) {
 
     <script>
       const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
-      const glassTargets = document.querySelectorAll('[data-liquid-glass]');
+      const glassTargets = Array.from(document.querySelectorAll('[data-liquid-glass]')).filter(
+        (target): target is HTMLElement => target instanceof HTMLElement,
+      );
+      type GlassState = {
+        target: HTMLElement;
+        rect: DOMRect | null;
+        frame: number;
+        x: number;
+        y: number;
+      };
+      const glassStates: GlassState[] = [];
 
       glassTargets.forEach((target) => {
-        if (!(target instanceof HTMLElement)) return;
+        const state: GlassState = {
+          target,
+          rect: null,
+          frame: 0,
+          x: 50,
+          y: 50,
+        };
+        glassStates.push(state);
+
+        const readBounds = () => {
+          state.rect = target.getBoundingClientRect();
+          return state.rect;
+        };
+
+        target.addEventListener('pointerenter', () => {
+          readBounds();
+        }, { passive: true });
 
         target.addEventListener('pointermove', (event) => {
-          const rect = target.getBoundingClientRect();
-          const x = ((event.clientX - rect.left) / rect.width) * 100;
-          const y = ((event.clientY - rect.top) / rect.height) * 100;
-          target.style.setProperty('--glass-x', `${clamp(x, 0, 100).toFixed(2)}%`);
-          target.style.setProperty('--glass-y', `${clamp(y, 0, 100).toFixed(2)}%`);
-        });
+          const rect = state.rect ?? readBounds();
+          if (!rect.width || !rect.height) return;
+
+          state.x = ((event.clientX - rect.left) / rect.width) * 100;
+          state.y = ((event.clientY - rect.top) / rect.height) * 100;
+
+          if (state.frame) return;
+
+          state.frame = window.requestAnimationFrame(() => {
+            state.frame = 0;
+            target.style.setProperty('--glass-x', `${clamp(state.x, 0, 100).toFixed(2)}%`);
+            target.style.setProperty('--glass-y', `${clamp(state.y, 0, 100).toFixed(2)}%`);
+          });
+        }, { passive: true });
 
         target.addEventListener('pointerleave', () => {
+          if (state.frame) {
+            window.cancelAnimationFrame(state.frame);
+            state.frame = 0;
+          }
+          state.rect = null;
           target.style.removeProperty('--glass-x');
           target.style.removeProperty('--glass-y');
+        });
+      });
+
+      const invalidateGlassBounds = () => {
+        glassStates.forEach((state) => {
+          state.rect = null;
+        });
+      };
+
+      window.addEventListener('resize', invalidateGlassBounds, { passive: true });
+      window.addEventListener('scroll', invalidateGlassBounds, { passive: true });
+
+      // Clipboard copy utility
+      document.querySelectorAll('.copy-btn').forEach((btn) => {
+        if (!(btn instanceof HTMLElement)) return;
+        btn.addEventListener('click', async (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const text = btn.getAttribute('data-copy');
+          if (!text) return;
+          try {
+            await navigator.clipboard.writeText(text);
+            const label = btn.querySelector('.copy-text');
+            if (label) {
+              const originalText = label.textContent;
+              label.textContent = 'Copied!';
+              btn.classList.add('!bg-wave/10', '!text-wave-deep', '!border-wave/20');
+              setTimeout(() => {
+                label.textContent = originalText;
+                btn.classList.remove('!bg-wave/10', '!text-wave-deep', '!border-wave/20');
+              }, 2000);
+            }
+          } catch (err) {
+            console.error('Failed to copy text: ', err);
+          }
         });
       });
     </script>

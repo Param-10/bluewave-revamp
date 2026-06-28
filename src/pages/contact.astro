@@ -20,6 +20,12 @@ const contactCards = [
     email: contacts.info,
   },
 ];
+
+const getSubjectForCard = (title: string) => {
+  if (title === 'Sales') return 'Inquiry regarding CoEfficient Services';
+  if (title === 'Careers') return 'Application for Career Opportunities';
+  return 'General Inquiry';
+};
 ---
 
 <BaseLayout
@@ -38,9 +44,22 @@ const contactCards = [
         <article class="glass-card" data-liquid-glass>
           <h2 class="text-3xl font-medium">{card.title}</h2>
           <p class="mt-3 text-base leading-relaxed text-stone">{card.text}</p>
-          <a href={`mailto:${card.email}`} class="btn btn-secondary mt-6 max-w-full">
-            <span class="break-all">{card.email}</span>
-          </a>
+          <div class="mt-6 flex flex-wrap gap-2 items-center max-w-full">
+            <a href={`mailto:${card.email}?subject=${getSubjectForCard(card.title)}`} class="btn btn-secondary flex-1 min-w-0 justify-center">
+              <span class="break-all text-xs sm:text-sm">{card.email}</span>
+            </a>
+            <button 
+              class="copy-btn inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold border border-line-soft bg-surface-glass hover:bg-surface-glass-strong transition-all duration-200 text-stone hover:text-ink h-[2.9rem] flex-shrink-0"
+              data-copy={card.email}
+              aria-label="Copy email address"
+            >
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+              </svg>
+              <span class="copy-text">Copy</span>
+            </button>
+          </div>
         </article>
       ))
     }
@@ -50,9 +69,22 @@ const contactCards = [
     <article class="liquid-panel" data-liquid-glass>
       <p class="section-kicker">Business contact</p>
       <h2 class="mt-4 text-4xl font-medium leading-tight">{contacts.indiaBusiness.name}</h2>
-      <a class="mt-5 inline-block break-all text-base font-semibold underline decoration-wave/30 underline-offset-4 hover:text-ink" href={`mailto:${contacts.indiaBusiness.email}`}>
-        {contacts.indiaBusiness.email}
-      </a>
+      <span class="mt-5 inline-flex flex-wrap items-center gap-2 max-w-full">
+        <a class="break-all text-base font-semibold underline decoration-wave/30 underline-offset-4 hover:text-ink" href={`mailto:${contacts.indiaBusiness.email}?subject=Business Inquiry`}>
+          {contacts.indiaBusiness.email}
+        </a>
+        <button 
+          class="copy-btn inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-xs font-semibold border border-line-soft bg-surface-glass hover:bg-surface-glass-strong transition-all duration-200 text-stone hover:text-ink"
+          data-copy={contacts.indiaBusiness.email}
+          aria-label="Copy email address"
+        >
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+            <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+          </svg>
+          <span class="copy-text text-[10px] uppercase tracking-wider">Copy</span>
+        </button>
+      </span>
       <p class="status-pill mt-6">Region: {contacts.indiaBusiness.region}</p>
     </article>
 
