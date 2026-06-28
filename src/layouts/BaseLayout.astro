@@ -27,6 +27,60 @@ const pageDescription = description ?? siteMeta.description;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = image ?? new URL(withBase('/og-image.svg'), Astro.site).toString();
 const faviconHref = `${withBase('/favicon.svg')}?v=20260407`;
+
+const isHome = canonical.pathname === withBase('/') || canonical.pathname === withBase('') || canonical.pathname === '/';
+const schemaOrg = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://coefficientindia.com/#organization",
+  "name": siteMeta.company,
+  "legalName": siteMeta.legalName,
+  "url": "https://coefficientindia.com/",
+  "logo": {
+    "@type": "ImageObject",
+    "url": "https://coefficientindia.com/favicon.svg"
+  },
+  "description": siteMeta.description,
+  "foundingDate": siteMeta.foundedYear,
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Mumbai",
+    "addressCountry": "IN"
+  },
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer service",
+    "email": "info@coefficientindia.com",
+    "availableLanguage": ["English"]
+  },
+  "sameAs": [
+    "https://github.com/Param-10/bluewave-revamp"
+  ],
+  "knowsAbout": [
+    "Software Development",
+    "Systems Integration",
+    "Mobile Application Engineering",
+    "BPO and Customer Operations Support",
+    "Legacy Modernization"
+  ]
+};
+
+const schemaWebSite = isHome ? {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://coefficientindia.com/#website",
+  "url": "https://coefficientindia.com/",
+  "name": siteMeta.company,
+  "description": siteMeta.description,
+  "publisher": {
+    "@id": "https://coefficientindia.com/#organization"
+  }
+} : null;
+
+const schemas = [schemaOrg];
+if (schemaWebSite) {
+  schemas.push(schemaWebSite as any);
+}
 ---
 
 <!doctype html>
@@ -50,6 +104,7 @@ const faviconHref = `${withBase('/favicon.svg')}?v=20260407`;
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={pageDescription} />
     <meta name="twitter:image" content={ogImage} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(schemas)} />
   </head>
   <body>
     <a

@@ -60,7 +60,7 @@ export const homepageContent = {
   hero: {
     title: 'Software, integration, and support for dependable operations.',
     body:
-      'CoEfficient builds and maintains business applications, mobile and web systems, integration workflows, and customer operations support for organizations that need practical technical execution.',
+      'CoEfficient Software Systems Pvt Ltd, established in 2013 in Mumbai, India, is a software development and technology consulting company. The company provides custom application engineering, systems integration, mobile application development, and customer operations support (BPO) for global organizations. CoEfficient specializes in building native Android and iOS mobile applications, developing enterprise distributed systems, implementing legacy modernization, and maintaining active business software. The firm also manages technical helpdesk, email/chat support, and back-office BPO workflows. Since its founding in 2013, CoEfficient has delivered technology solutions across practical business domains, including communications, retail, healthcare, pharma, recruitment, and financial markets such as equity and stocks. All engineering and BPO operations are managed from CoEfficient’s central office in Mumbai, ensuring secure client IP protection and structured delivery.',
     highlights: [
       'Application Development',
       'Systems Integration',
@@ -72,21 +72,21 @@ export const homepageContent = {
     eyebrow: 'Positioning',
     title: 'Built around implementation, integration, and support.',
     points: [
-      'Established in 2013 in Mumbai, India as a software development and consulting company.',
-      'Supports export-oriented and distributed technology delivery for organizations working across markets.',
-      'Combines application engineering, systems integration, maintenance, and customer operations support.',
+      'Established in 2013 in Mumbai, India, CoEfficient Software Systems Pvt Ltd operates as an independent technology partner focusing on practical software engineering and long-term consulting for enterprise systems.',
+      'The company supports export-oriented and distributed delivery models, enabling seamless collaboration for global organizations that manage operations across diverse international markets.',
+      'CoEfficient combines specialized application engineering, systems integration, ongoing maintenance, and responsive back-office customer operations support into a unified, high-integrity service offering.',
     ],
   },
   capabilities: {
     eyebrow: 'What CoEfficient does',
     title: 'Engineering, integration, and support across the software lifecycle.',
     intro:
-      'CoEfficient works across new builds, existing systems, mobile and web channels, and customer-facing support operations without separating strategy from implementation.',
+      'CoEfficient Software Systems Pvt Ltd delivers end-to-end technical execution across new custom builds, existing enterprise systems, mobile applications, web channels, and customer-facing BPO support. The team integrates strategy with hands-on development to ensure reliable, high-integrity operations for every client.',
     cards: [
       {
         title: 'Application Engineering',
         summary:
-          'Custom business applications, distributed systems, modernization, and product delivery aligned to real operating workflows.',
+          'CoEfficient builds secure custom business applications, distributed backend architectures, legacy system modernizations, and complete software products. Each build is closely aligned with real-world operating workflows, ensuring that enterprise applications, legacy upgrades, and product delivery milestones are achieved with strict quality controls and documentation.',
         details: [
           'Enterprise and distributed application development',
           'Legacy modernization and enhancement',
@@ -96,7 +96,7 @@ export const homepageContent = {
       {
         title: 'Mobile & Web Development',
         summary:
-          'Native and hybrid mobile apps, web experiences, SMS gateway work, payment integrations, and practical business utilities.',
+          'CoEfficient engineers native iOS and Android applications, hybrid mobile experiences, responsive business web platforms, SMS gateways, and secure payment integrations. The engineering team focuses on delivering clean user interfaces, optimized performance, and reliable third-party API connections.',
         details: [
           'Android and iOS application development',
           'Hybrid and HTML5 app delivery',
@@ -106,7 +106,7 @@ export const homepageContent = {
       {
         title: 'Systems Integration & Maintenance',
         summary:
-          'Connect existing applications, improve performance, extend capabilities, and reduce handoff gaps between systems.',
+          'CoEfficient integrates disparate corporate applications, improves database performance, extends legacy software capabilities, and eliminates operational handoff gaps between active business systems. Ongoing maintenance plans are structured to protect stability, monitor system health, and prevent downtime.',
         details: [
           'Cross-system integration',
           'Existing application improvement',
@@ -116,7 +116,7 @@ export const homepageContent = {
       {
         title: 'Customer Operations Support',
         summary:
-          'BPO, helpdesk, email/chat, and back-office workflows for customer responsiveness and service quality.',
+          'CoEfficient provides scalable business process outsourcing (BPO), technical helpdesk services, email and chat customer support, and back-office administrative workflows. These support operations are designed to improve service responsiveness, capture customer analytics, and handle routine processes with high reliability.',
         details: [
           'Customer support and helpdesk workflows',
           'Email/chat and back-office support',
@@ -129,7 +129,7 @@ export const homepageContent = {
     eyebrow: 'Products and domains',
     title: 'Productized systems and domain exposure.',
     intro:
-      'CoEfficient has experience across productized internal systems and practical business domains, summarized here without turning the homepage into a long catalog.',
+      'Over more than a decade of operations, CoEfficient has developed specialized internal products and gained deep exposure across various business domains. The company package-delivers solutions in communications, retail, and healthcare without requiring clients to build from scratch.',
     products: [
       {
         name: 'Centralized Timesheet Management System',
@@ -208,7 +208,7 @@ export const services: Service[] = [
   {
     title: 'Application Development',
     summary:
-      'Custom software engineering focused on real business outcomes, from first concept through ongoing delivery.',
+      'CoEfficient provides custom software engineering services focused on real business outcomes. The company handles the full development lifecycle from initial concept through ongoing implementation, focusing on custom corporate applications, systems modernization, and product delivery plans.',
     details: [
       'Distributed and enterprise application development',
       'Legacy modernization and enhancement',
@@ -218,7 +218,7 @@ export const services: Service[] = [
   {
     title: 'Mobile App Development',
     summary:
-      'Dedicated Android and iOS engineering for native and hybrid experiences that support real-world workflows.',
+      'CoEfficient delivers dedicated Android and iOS application engineering, building native and hybrid mobile experiences that support real-world corporate workflows. The engineering team specializes in SMS gateway implementation, payment integrations, and responsive custom mobile solutions.',
     details: [
       'Native Android and iOS application development',
       'Hybrid app development',
@@ -228,7 +228,7 @@ export const services: Service[] = [
   {
     title: 'Web Experience and Maintenance',
     summary:
-      'Website planning, redesign, and maintenance services built for clarity, performance, and long-term relevance.',
+      'CoEfficient offers professional website planning, redesign, and maintenance services built for clarity, speed, and long-term relevance. The team supports new designs, layouts, copy updates, and release maintenance to keep web channels fresh, fast, and fully secure.',
     details: [
       'New web design and build delivery',
       'Website redesign and modernization',
@@ -238,7 +238,7 @@ export const services: Service[] = [
   {
     title: 'Integration and Maintenance',
     summary:
-      'Practical integration of existing systems with dependable maintenance for continuity and performance.',
+      'CoEfficient specializes in the practical integration of existing business systems, helping corporate clients connect applications and reduce data gaps. Ongoing maintenance plans are structured to monitor system stability, optimize performance, and extend capabilities over time.',
     details: [
       'Cross-system integration architecture',
       'Application updates and capability extensions',
@@ -248,7 +248,7 @@ export const services: Service[] = [
   {
     title: 'BPO and Customer Operations',
     summary:
-      'Customer support and back-office operations designed to improve responsiveness and service quality.',
+      'CoEfficient manages scalable business process outsourcing (BPO) and customer operations, including technical helpdesks, lead qualification, and customer analytics. Back-office administrative workflows and support operations are designed to improve service quality, response times, and communication.',
     details: [
       'Customer support and technical helpdesk operations',
       'Telemarketing, lead qualification, and customer analytics support',
@@ -358,9 +358,9 @@ export const clients = [
 ];
 
 export const aboutNarrative = [
-  'CoEfficient Software Systems Pvt Ltd was established in 2013 as a software development and consulting company with a delivery base in Mumbai, India.',
-  'The company positions itself as an export-oriented technology services organization supporting offshore and distributed delivery engagements.',
-  'Its legacy messaging emphasizes practical partnership, transparent project communication, and business-aligned engineering execution.',
+  'CoEfficient Software Systems Pvt Ltd was established in 2013 as a software development and consulting company. Based in Mumbai, India, the company delivers engineering solutions for global clients, building custom corporate applications and maintaining legacy systems with high-integrity execution.',
+  'The company positions itself as an export-oriented technology services organization. CoEfficient supports distributed technology delivery, allowing clients to manage remote development teams and BPO support operations with minimal handoff gaps and clear performance tracking.',
+  'CoEfficient emphasizes practical partnership, transparent project communication, and business-aligned engineering execution. The firm prioritizes intellectual property rights (IPR) protection, structured process controls, iterative delivery cycles, and comprehensive testing methodologies for every client project.',
 ];
 
 export const contacts = {

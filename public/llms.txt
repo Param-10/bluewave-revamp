@@ -1,0 +1,26 @@
+# CoEfficient Software
+
+> Custom software engineering, systems integration, and customer operations support for global organizations since 2013, based in Mumbai, India.
+
+## Services
+
+- [Services](https://coefficientindia.com/services/): Overview of custom development, integration, web, and support services.
+- [Application Development](https://coefficientindia.com/services/#application-development): Enterprise and custom app development, legacy modernization.
+- [Mobile Engineering](https://coefficientindia.com/services/#mobile-app-development): Native iOS/Android and hybrid mobile apps, gateway integrations.
+- [Systems Integration](https://coefficientindia.com/services/#integration-and-maintenance): Connecting active systems and maintenance support.
+- [Customer Operations](https://coefficientindia.com/services/#bpo-and-customer-operations): Technical support, BPO, back-office assistance.
+
+## Products
+
+- [Products](https://coefficientindia.com/products/): Productized internal systems for operations and sales.
+- [Timesheet System](https://coefficientindia.com/products/#timesheet-management): Centralized time reporting and invoicing workflows.
+- [Lead Management](https://coefficientindia.com/products/#lead-management): Lead tracking and sales support tools.
+- [Corporate Messaging](https://coefficientindia.com/products/#messaging-collaboration): Unified voice, video, and text collaboration systems.
+
+## Company
+
+- [About](https://coefficientindia.com/about/): Core values, history, Mumbai base, and client IPR protection policies.
+- [Process](https://coefficientindia.com/process/): Delivery discipline including iterative lifecycle and comprehensive testing.
+- [Industries](https://coefficientindia.com/industries/): Experience in communications, finance, retail, healthcare, and pharma.
+- [Careers](https://coefficientindia.com/careers/): Role listings and job application channels.
+- [Contact](https://coefficientindia.com/contact/): Communication channels and inquiry routing.
