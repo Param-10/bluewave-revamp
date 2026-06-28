@@ -60,7 +60,7 @@ export const homepageContent = {
   hero: {
     title: 'Software, integration, and support for dependable operations.',
     body:
-      'CoEfficient Software Systems Pvt Ltd, established in 2013 in Mumbai, India, is a software development and technology consulting company. The company provides custom application engineering, systems integration, mobile application development, and customer operations support (BPO) for global organizations. CoEfficient specializes in building native Android and iOS mobile applications, developing enterprise distributed systems, implementing legacy modernization, and maintaining active business software. The firm also manages technical helpdesk, email/chat support, and back-office BPO workflows. Since its founding in 2013, CoEfficient has delivered technology solutions across practical business domains, including communications, retail, healthcare, pharma, recruitment, and financial markets such as equity and stocks. All engineering and BPO operations are managed from CoEfficient’s central office in Mumbai, ensuring secure client IP protection and structured delivery.',
+      'CoEfficient builds and maintains business applications, mobile and web systems, integration workflows, and customer operations support for organizations that need practical technical execution.',
     highlights: [
       'Application Development',
       'Systems Integration',
