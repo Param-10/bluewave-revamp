@@ -1,9 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
-  <rect width="1200" height="630" fill="#0f1628" />
-  <circle cx="972" cy="84" r="300" fill="#1f91b94d" />
-  <circle cx="176" cy="548" r="300" fill="#124e7d59" />
-  <rect x="120" y="120" width="960" height="390" rx="24" fill="#131d34" stroke="#5ac7ea55" />
-  <text x="170" y="270" fill="#ffffff" font-family="Source Sans 3, Arial, sans-serif" font-size="36" letter-spacing="2">COEFFICIENT SOFTWARE</text>
-  <text x="170" y="350" fill="#dceef6" font-family="Cormorant Garamond, Georgia, serif" font-size="76" font-weight="600">Software Development</text>
-  <text x="170" y="418" fill="#dceef6" font-family="Cormorant Garamond, Georgia, serif" font-size="76" font-weight="600">and IT Consulting</text>
+  <rect width="1200" height="630" fill="#fbfaf6" />
+  <circle cx="980" cy="104" r="330" fill="#b8d8df" opacity="0.65" />
+  <circle cx="170" cy="548" r="300" fill="#477d73" opacity="0.18" />
+  <rect x="118" y="116" width="964" height="398" rx="42" fill="#fffdfa" fill-opacity="0.62" stroke="#ddd6ca" />
+  <circle cx="184" cy="184" r="26" fill="#4b8797" />
+  <text x="226" y="196" fill="#171715" font-family="DM Sans, Arial, sans-serif" font-size="34" font-weight="700">CoEfficient</text>
+  <text x="170" y="318" fill="#171715" font-family="DM Sans, Arial, sans-serif" font-size="72" font-weight="500">Software development</text>
+  <text x="170" y="398" fill="#171715" font-family="DM Sans, Arial, sans-serif" font-size="72" font-weight="500">and IT consulting</text>
+  <text x="172" y="462" fill="#356d7c" font-family="Geist Sans, Arial, sans-serif" font-size="26" font-weight="600">Mumbai delivery base · Engineering · Integration · Operations</text>
 </svg>

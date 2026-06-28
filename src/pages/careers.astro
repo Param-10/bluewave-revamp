@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import SectionHeading from '../components/SectionHeading.astro';
 import CTASection from '../components/CTASection.astro';
+import PageHeader from '../components/PageHeader.astro';
 import { careerRoles, contacts } from '../data/company';
 ---
 
@@ -9,31 +9,31 @@ import { careerRoles, contacts } from '../data/company';
   title="Careers"
   description="Explore career opportunities listed by CoEfficient and connect with the hiring team."
 >
-  <section class="container pt-16 sm:pt-20">
-    <SectionHeading
-      eyebrow="Careers"
-      title="Build meaningful software and support solutions with CoEfficient"
-      intro="The source website highlights opportunities across mobile, .NET, database, support, and fresher tracks."
-    />
+  <PageHeader
+    eyebrow="Careers"
+    title="Build meaningful software and support solutions with CoEfficient."
+    intro="The source website highlights opportunities across mobile, .NET, database, support, and fresher tracks."
+  />
 
-    <div class="mt-8 rounded-2xl border border-ink/10 bg-white p-7 shadow-soft">
-      <p class="text-lg leading-relaxed">
+  <section class="container mt-14">
+    <div class="liquid-panel" data-liquid-glass>
+      <p class="body-large">
         To apply or request role confirmation, email
-        <a class="font-semibold underline decoration-tide/50 underline-offset-4" href={`mailto:${contacts.careers}`}>{contacts.careers}</a>.
+        <a class="font-semibold underline decoration-wave/30 underline-offset-4 hover:text-ink" href={`mailto:${contacts.careers}`}>{contacts.careers}</a>.
       </p>
-      <p class="mt-3 text-sm text-slate/90">
+      <p class="mt-3 text-sm leading-relaxed text-stone">
         Role list below is migrated from current public source content. Current opening status should be confirmed directly with the hiring team.
       </p>
     </div>
   </section>
 
-  <section class="container mt-12 grid gap-5 md:grid-cols-2">
+  <section class="container mt-10 grid gap-5 md:grid-cols-2">
     {
       careerRoles.map((role) => (
-        <article class="rounded-2xl border border-ink/10 bg-white p-7 shadow-soft transition hover:-translate-y-1 hover:shadow-card">
-          <h2 class="font-display text-3xl leading-tight">{role.title}</h2>
-          <p class="mt-2 inline-flex rounded-full bg-mist px-3 py-1 text-xs font-semibold uppercase tracking-[0.13em] text-tide">Experience: {role.experience}</p>
-          <p class="mt-4 text-base leading-relaxed">{role.summary}</p>
+        <article class="glass-card" data-liquid-glass>
+          <h2 class="text-3xl font-medium leading-tight">{role.title}</h2>
+          <p class="status-pill mt-5">Experience: {role.experience}</p>
+          <p class="mt-4 text-base leading-relaxed text-stone">{role.summary}</p>
         </article>
       ))
     }

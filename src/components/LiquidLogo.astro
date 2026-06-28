@@ -1,0 +1,23 @@
+---
+import { siteMeta } from '../data/company';
+import { withBase } from '../utils/urls';
+
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+---
+
+<a
+  href={withBase('/')}
+  class:list={['brand-lockup group', compact && 'brand-lockup-compact']}
+  aria-label={`${siteMeta.company} home`}
+>
+  <span class="brand-mark" aria-hidden="true">
+    <img src={withBase('/favicon.svg')} alt="" width="32" height="32" loading="eager" decoding="async" />
+  </span>
+  <span class="brand-name">
+    {siteMeta.company}
+  </span>
+</a>

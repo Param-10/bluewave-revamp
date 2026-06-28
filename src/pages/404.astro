@@ -4,14 +4,16 @@ import { withBase } from '../utils/urls';
 ---
 
 <BaseLayout title="Page Not Found" description="The page you requested could not be found.">
-  <section class="container flex min-h-[60vh] flex-col items-start justify-center py-20">
-    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-tide">404</p>
-    <h1 class="mt-4 font-display text-6xl leading-none sm:text-7xl">Page not found</h1>
-    <p class="mt-5 max-w-xl text-lg leading-relaxed text-slate/90">
-      The requested page is not available. Use the main navigation to continue browsing the CoEfficient website.
-    </p>
-    <a href={withBase('/')} class="mt-8 inline-flex items-center justify-center rounded-full bg-ink px-6 py-3 text-sm font-semibold text-white transition hover:bg-slate">
-      Return home
-    </a>
+  <section class="container flex min-h-[72vh] flex-col items-start justify-center py-24">
+    <div class="liquid-panel max-w-2xl" data-liquid-glass>
+      <p class="section-kicker">404</p>
+      <h1 class="mt-5 text-5xl font-medium leading-none sm:text-7xl">Page not found</h1>
+      <p class="body-large mt-6">
+        The requested page is not available. Use the main navigation to continue browsing the CoEfficient website.
+      </p>
+      <a href={withBase('/')} class="btn btn-primary mt-8">
+        Return home
+      </a>
+    </div>
   </section>
 </BaseLayout>

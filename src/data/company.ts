@@ -56,6 +56,154 @@ export const heroHighlights = [
   'BPO and Customer Operations',
 ];
 
+export const homepageContent = {
+  hero: {
+    title: 'Software, integration, and support for dependable operations.',
+    body:
+      'CoEfficient builds and maintains business applications, mobile and web systems, integration workflows, and customer operations support for organizations that need practical technical execution.',
+    highlights: [
+      'Application Development',
+      'Systems Integration',
+      'Mobile Engineering',
+      'Customer Operations Support',
+    ],
+  },
+  positioning: {
+    eyebrow: 'Positioning',
+    title: 'Built around implementation, integration, and support.',
+    points: [
+      'Established in 2013 in Mumbai, India as a software development and consulting company.',
+      'Supports export-oriented and distributed technology delivery for organizations working across markets.',
+      'Combines application engineering, systems integration, maintenance, and customer operations support.',
+    ],
+  },
+  capabilities: {
+    eyebrow: 'What CoEfficient does',
+    title: 'Engineering, integration, and support across the software lifecycle.',
+    intro:
+      'CoEfficient works across new builds, existing systems, mobile and web channels, and customer-facing support operations without separating strategy from implementation.',
+    cards: [
+      {
+        title: 'Application Engineering',
+        summary:
+          'Custom business applications, distributed systems, modernization, and product delivery aligned to real operating workflows.',
+        details: [
+          'Enterprise and distributed application development',
+          'Legacy modernization and enhancement',
+          'Product delivery from planning through implementation',
+        ],
+      },
+      {
+        title: 'Mobile & Web Development',
+        summary:
+          'Native and hybrid mobile apps, web experiences, SMS gateway work, payment integrations, and practical business utilities.',
+        details: [
+          'Android and iOS application development',
+          'Hybrid and HTML5 app delivery',
+          'SMS gateway and payment integration',
+        ],
+      },
+      {
+        title: 'Systems Integration & Maintenance',
+        summary:
+          'Connect existing applications, improve performance, extend capabilities, and reduce handoff gaps between systems.',
+        details: [
+          'Cross-system integration',
+          'Existing application improvement',
+          'Maintenance for active business systems',
+        ],
+      },
+      {
+        title: 'Customer Operations Support',
+        summary:
+          'BPO, helpdesk, email/chat, and back-office workflows for customer responsiveness and service quality.',
+        details: [
+          'Customer support and helpdesk workflows',
+          'Email/chat and back-office support',
+          'Lead qualification and customer analytics support',
+        ],
+      },
+    ],
+  },
+  productsAndDomains: {
+    eyebrow: 'Products and domains',
+    title: 'Productized systems and domain exposure.',
+    intro:
+      'CoEfficient has experience across productized internal systems and practical business domains, summarized here without turning the homepage into a long catalog.',
+    products: [
+      {
+        name: 'Centralized Timesheet Management System',
+        summary:
+          'Time reporting and invoicing workflows for organizations that need a single operational view.',
+      },
+      {
+        name: 'Lead Management System',
+        summary: 'Lead tracking and follow-through support for sales teams.',
+      },
+      {
+        name: 'Corporate Messaging & Collaboration System',
+        summary:
+          'Internal communication support with voice, video, and text collaboration.',
+      },
+    ],
+    domainsHeading: 'Domain exposure across practical business contexts.',
+    domains: [
+      'Communications',
+      'Finance / Equity & Stocks',
+      'Retail',
+      'Healthcare',
+      'Bio-Medicine',
+      'Pharmaceutical',
+      'CRM',
+      'Human Resource',
+      'Recruitment',
+      'Office / Business Utilities',
+    ],
+  },
+  discipline: {
+    eyebrow: 'Working model',
+    title: 'Delivery discipline built into the work.',
+    intro:
+      'Planning, build, testing, and handoff practices are treated as part of the work, not as afterthoughts.',
+    items: [
+      {
+        title: 'Iterative delivery',
+        summary:
+          'Work is structured in cycles so scope, decisions, and progress stay visible.',
+      },
+      {
+        title: 'Documentation discipline',
+        summary:
+          'Requirements, decisions, handoff notes, and technical structures are captured as part of the work.',
+      },
+      {
+        title: 'Quality and testing',
+        summary:
+          'Functional, regression, performance, and security-minded testing are treated as part of implementation.',
+      },
+      {
+        title: 'Configuration and backup',
+        summary:
+          'Versioning and backups support recovery, maintenance, and controlled change.',
+      },
+      {
+        title: 'Maintenance and IP handoff',
+        summary:
+          'Maintenance expectations, project assets, and client IP are handled with closeout and transfer in mind.',
+      },
+    ],
+  },
+  cta: {
+    title: 'Planning a software build, integration effort, or support transition?',
+    text:
+      'Talk to CoEfficient about the scope, systems, and operating support needed to move from plan to production.',
+    primaryHref: '/contact/',
+    primaryLabel: 'Contact CoEfficient',
+    secondaryHref: '/services/',
+    secondaryLabel: 'View services',
+  },
+} as const;
+
 export const services: Service[] = [
   {
     title: 'Application Development',

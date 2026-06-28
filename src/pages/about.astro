@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import SectionHeading from '../components/SectionHeading.astro';
 import CTASection from '../components/CTASection.astro';
+import PageHeader from '../components/PageHeader.astro';
 import { aboutNarrative, siteMeta } from '../data/company';
 ---
 
@@ -9,49 +9,49 @@ import { aboutNarrative, siteMeta } from '../data/company';
   title="About"
   description="Learn about CoEfficient Software Systems Pvt Ltd and its delivery philosophy."
 >
-  <section class="container pt-16 sm:pt-20">
-    <SectionHeading
-      eyebrow="About CoEfficient"
-      title="A software development and consulting partner with a practical execution focus"
-      intro="CoEfficient's source profile highlights technology consulting and software delivery for global clients, with operations rooted in Mumbai, India."
-    />
-  </section>
+  <PageHeader
+    eyebrow="About CoEfficient"
+    title="A software development and consulting partner with a practical execution focus."
+    intro="CoEfficient's source profile highlights technology consulting and software delivery for global clients, with operations rooted in Mumbai, India."
+  />
 
-  <section class="container mt-12 grid gap-5 lg:grid-cols-3">
+  <section class="container mt-14 grid gap-5 lg:grid-cols-3">
     {
-      aboutNarrative.map((point) => (
-        <article class="rounded-2xl border border-ink/10 bg-white p-7 shadow-soft">
-          <p class="text-lg leading-relaxed">{point}</p>
+      aboutNarrative.map((point, index) => (
+        <article class="glass-card" data-liquid-glass>
+          <span class="index-token">{String(index + 1).padStart(2, '0')}</span>
+          <p class="body-large mt-5">{point}</p>
         </article>
       ))
     }
   </section>
 
-  <section class="container mt-20 grid gap-8 lg:grid-cols-2">
-    <article class="rounded-2xl border border-ink/10 bg-white p-8 shadow-soft">
-      <h2 class="font-display text-4xl">Operating principles</h2>
-      <ul class="mt-6 space-y-3 text-sm text-slate/90">
-        <li class="rounded-lg bg-pearl px-4 py-3">Business-level communication before detailed implementation commitments.</li>
-        <li class="rounded-lg bg-pearl px-4 py-3">Transparent project structures designed to reduce execution ambiguity.</li>
-        <li class="rounded-lg bg-pearl px-4 py-3">Iterative planning and delivery to absorb evolving requirements.</li>
-        <li class="rounded-lg bg-pearl px-4 py-3">Source-stated emphasis on IPR protection and controlled access.</li>
+  <section class="container section-space grid gap-5 lg:grid-cols-[1.12fr_0.88fr]">
+    <article class="liquid-panel" data-liquid-glass>
+      <p class="section-kicker">Operating principles</p>
+      <h2 class="mt-4 text-4xl font-medium leading-tight">Clear communication, documented control, and protected delivery handoff.</h2>
+      <ul class="mt-8 grid gap-4 text-sm leading-relaxed text-stone sm:grid-cols-2">
+        <li class="feature-rail-item"><span class="status-dot mt-2 !h-1.5 !w-1.5"></span><span>Business-level communication before detailed implementation commitments.</span></li>
+        <li class="feature-rail-item"><span class="status-dot mt-2 !h-1.5 !w-1.5"></span><span>Transparent project structures designed to reduce execution ambiguity.</span></li>
+        <li class="feature-rail-item"><span class="status-dot mt-2 !h-1.5 !w-1.5"></span><span>Iterative planning and delivery to absorb evolving requirements.</span></li>
+        <li class="feature-rail-item"><span class="status-dot mt-2 !h-1.5 !w-1.5"></span><span>Source-stated emphasis on IPR protection and controlled access.</span></li>
       </ul>
     </article>
 
-    <article class="rounded-2xl border border-ink/10 bg-white p-8 shadow-soft">
-      <h2 class="font-display text-4xl">Company details</h2>
-      <dl class="mt-6 space-y-4 text-sm text-slate/95">
-        <div class="rounded-lg bg-pearl px-4 py-3">
-          <dt class="font-semibold uppercase tracking-[0.13em] text-tide">Legal name</dt>
-          <dd class="mt-1">{siteMeta.legalName}</dd>
+    <article class="glass-card" data-liquid-glass>
+      <p class="section-kicker">Company details</p>
+      <dl class="mt-6 grid gap-5 text-sm text-stone">
+        <div>
+          <dt class="font-system text-xs font-bold uppercase tracking-wide text-smoke">Legal name</dt>
+          <dd class="mt-1 text-xl font-semibold text-ink">{siteMeta.legalName}</dd>
         </div>
-        <div class="rounded-lg bg-pearl px-4 py-3">
-          <dt class="font-semibold uppercase tracking-[0.13em] text-tide">Established</dt>
-          <dd class="mt-1">{siteMeta.foundedYear}</dd>
+        <div>
+          <dt class="font-system text-xs font-bold uppercase tracking-wide text-smoke">Established</dt>
+          <dd class="mt-1 text-xl font-semibold text-ink">{siteMeta.foundedYear}</dd>
         </div>
-        <div class="rounded-lg bg-pearl px-4 py-3">
-          <dt class="font-semibold uppercase tracking-[0.13em] text-tide">Primary location</dt>
-          <dd class="mt-1">{siteMeta.city}</dd>
+        <div>
+          <dt class="font-system text-xs font-bold uppercase tracking-wide text-smoke">Primary location</dt>
+          <dd class="mt-1 text-xl font-semibold text-ink">{siteMeta.city}</dd>
         </div>
       </dl>
     </article>

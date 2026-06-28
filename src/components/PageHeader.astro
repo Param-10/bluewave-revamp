@@ -1,0 +1,21 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  intro: string;
+}
+
+const { eyebrow, title, intro } = Astro.props;
+---
+
+<section class="page-hero">
+  <div class="container">
+    <div class="grid gap-8 lg:grid-cols-[0.95fr_0.75fr] lg:items-end">
+      <div>
+        <p class="section-kicker">{eyebrow}</p>
+        <h1 class="page-title mt-5">{title}</h1>
+      </div>
+      <p class="body-large max-w-2xl lg:pb-2">{intro}</p>
+    </div>
+  </div>
+</section>

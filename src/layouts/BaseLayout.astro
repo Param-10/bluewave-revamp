@@ -1,8 +1,18 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import AtmosphericBackground from '../components/AtmosphericBackground.astro';
 import { siteMeta } from '../data/company';
 import { withBase } from '../utils/urls';
+
+import '@fontsource/dm-sans/300.css';
+import '@fontsource/dm-sans/400.css';
+import '@fontsource/dm-sans/500.css';
+import '@fontsource/dm-sans/600.css';
+import '@fontsource/geist-sans/400.css';
+import '@fontsource/geist-sans/500.css';
+import '@fontsource/geist-sans/600.css';
+
 import '../styles/global.css';
 
 interface Props {
@@ -27,7 +37,7 @@ const faviconHref = `${withBase('/favicon.svg')}?v=20260407`;
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
     <link rel="canonical" href={canonical.toString()} />
-    <meta name="theme-color" content="#101727" />
+    <meta name="theme-color" content="#fbfaf6" />
     <link rel="icon" type="image/svg+xml" href={faviconHref} />
 
     <meta property="og:type" content="website" />
@@ -40,33 +50,17 @@ const faviconHref = `${withBase('/favicon.svg')}?v=20260407`;
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={pageDescription} />
     <meta name="twitter:image" content={ogImage} />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
   </head>
   <body>
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:text-ink"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-ivory"
     >
       Skip to content
     </a>
 
-    <div class="site-bg" aria-hidden="true"></div>
-    <div class="ambient-orbit" aria-hidden="true">
-      <span class="ambient-island ambient-island-a" data-ambient-layer data-speed="0.035" data-fade-mode="out" data-fade-start="0" data-fade-end="560"></span>
-      <span class="ambient-island ambient-island-b" data-ambient-layer data-speed="-0.025" data-fade-mode="out" data-fade-start="120" data-fade-end="760"></span>
-      <span class="ambient-island ambient-island-c" data-ambient-layer data-speed="0.05" data-fade-mode="in" data-fade-start="240" data-fade-end="980"></span>
-      <span class="ambient-island ambient-island-d" data-ambient-layer data-speed="-0.018" data-fade-mode="in" data-fade-start="500" data-fade-end="1300"></span>
-      <span class="ambient-island ambient-island-e" data-ambient-layer data-speed="0.028" data-fade-mode="out" data-fade-start="0" data-fade-end="420"></span>
-    </div>
-    <div class="scroll-progress" aria-hidden="true">
-      <span data-scroll-progress></span>
-    </div>
+    <AtmosphericBackground />
+
     <Header />
     <main id="main-content">
       <slot />
@@ -74,86 +68,25 @@ const faviconHref = `${withBase('/favicon.svg')}?v=20260407`;
     <Footer />
 
     <script>
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      if (!reducedMotion) {
-        const sections = Array.from(document.querySelectorAll('main > section'));
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('reveal-in');
-                observer.unobserve(entry.target);
-              }
-            });
-          },
-          { threshold: 0.13, rootMargin: '0px 0px -8% 0px' },
-        );
-
-        sections.forEach((section, index) => {
-          if (!(section instanceof HTMLElement)) return;
-          section.classList.add('reveal-target');
-          section.style.transitionDelay = `${Math.min(index * 40, 180)}ms`;
-          if (index === 0) {
-            section.classList.add('reveal-in');
-            return;
-          }
-          observer.observe(section);
-        });
-
-        const cards = document.querySelectorAll('main article');
-        cards.forEach((card) => {
-          if (!(card instanceof HTMLElement)) return;
-          if (card.hasAttribute('data-tilt-card')) return;
-          card.classList.add('motion-card');
-        });
-      }
-
-      const scrollProgress = document.querySelector('[data-scroll-progress]');
-      const ambientLayers = document.querySelectorAll('[data-ambient-layer]');
-
       const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
+      const glassTargets = document.querySelectorAll('[data-liquid-glass]');
 
-      const updateMotion = () => {
-        const scrollY = window.scrollY || 0;
-        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        const progress = clamp(scrollY / maxScroll, 0, 1);
+      glassTargets.forEach((target) => {
+        if (!(target instanceof HTMLElement)) return;
 
-        if (scrollProgress instanceof HTMLElement) {
-          scrollProgress.style.transform = `scaleX(${progress.toFixed(4)})`;
-        }
-
-        ambientLayers.forEach((layer) => {
-          if (!(layer instanceof HTMLElement)) return;
-
-          const speed = Number(layer.dataset.speed || 0);
-          const fadeMode = layer.dataset.fadeMode || 'out';
-          const fadeStart = Number(layer.dataset.fadeStart || 0);
-          const fadeEnd = Number(layer.dataset.fadeEnd || 800);
-          const fadeSpan = Math.max(1, fadeEnd - fadeStart);
-
-          const driftY = scrollY * speed;
-          layer.style.transform = `translate3d(0, ${driftY.toFixed(2)}px, 0)`;
-
-          const t = clamp((scrollY - fadeStart) / fadeSpan, 0, 1);
-          const opacity = fadeMode === 'in' ? t : 1 - t;
-          layer.style.opacity = String(clamp(opacity, 0.08, 0.38));
+        target.addEventListener('pointermove', (event) => {
+          const rect = target.getBoundingClientRect();
+          const x = ((event.clientX - rect.left) / rect.width) * 100;
+          const y = ((event.clientY - rect.top) / rect.height) * 100;
+          target.style.setProperty('--glass-x', `${clamp(x, 0, 100).toFixed(2)}%`);
+          target.style.setProperty('--glass-y', `${clamp(y, 0, 100).toFixed(2)}%`);
         });
-      };
 
-      let ticking = false;
-      const onScroll = () => {
-        if (ticking) return;
-        ticking = true;
-        window.requestAnimationFrame(() => {
-          updateMotion();
-          ticking = false;
+        target.addEventListener('pointerleave', () => {
+          target.style.removeProperty('--glass-x');
+          target.style.removeProperty('--glass-y');
         });
-      };
-
-      updateMotion();
-      window.addEventListener('scroll', onScroll, { passive: true });
-      window.addEventListener('resize', onScroll);
+      });
     </script>
   </body>
 </html>

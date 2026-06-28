@@ -13,16 +13,14 @@ interface Props {
 const { title, text, primaryHref, primaryLabel, secondaryHref, secondaryLabel } = Astro.props;
 ---
 
-<section class="container my-20">
-  <div class="relative overflow-hidden rounded-2xl border border-ink/10 bg-gradient-to-br from-ink to-slate px-8 py-12 text-white shadow-card sm:px-10">
-    <div class="pointer-events-none absolute -right-16 -top-16 h-52 w-52 rounded-full bg-sea/35 blur-3xl" aria-hidden="true"></div>
-    <div class="pointer-events-none absolute -bottom-20 left-16 h-56 w-56 rounded-full bg-white/10 blur-3xl" aria-hidden="true"></div>
-
-    <div class="relative z-10 max-w-3xl">
-      <h2 class="font-display text-4xl leading-tight text-white sm:text-5xl">{title}</h2>
-      <p class="mt-4 text-lg text-white/85">{text}</p>
+<section class="container my-24 sm:my-28">
+  <div class="liquid-cta" data-liquid-glass>
+    <div class="max-w-3xl">
+      <p class="section-kicker">Next step</p>
+      <h2 class="mt-4 text-4xl font-medium leading-tight sm:text-5xl">{title}</h2>
+      <p class="body-large mt-5">{text}</p>
       <div class="mt-8 flex flex-wrap gap-3">
-        <a href={withBase(primaryHref)} class="inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-ink transition hover:bg-mist">
+        <a href={withBase(primaryHref)} class="btn btn-primary">
           {primaryLabel}
         </a>
         {
@@ -30,7 +28,7 @@ const { title, text, primaryHref, primaryLabel, secondaryHref, secondaryLabel } 
             secondaryLabel && (
               <a
                 href={withBase(secondaryHref)}
-                class="inline-flex items-center justify-center rounded-full border border-white/45 px-6 py-3 text-sm font-semibold text-white transition hover:border-white hover:bg-white/10"
+                class="btn btn-secondary"
               >
                 {secondaryLabel}
               </a>

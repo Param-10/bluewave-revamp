@@ -5,6 +5,8 @@ node_modules/
 .dist/
 dist/
 .astro/
+.codex-screenshots/
+artifacts/
 
 # misc
 .DS_Store
