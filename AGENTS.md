@@ -9,7 +9,7 @@ Maintain and extend a premium static company website for CoEfficient with high v
 - Use Astro + TypeScript + Tailwind CSS.
 - Keep the site static (no backend/CMS/auth/dashboard features).
 - Keep client-side JavaScript minimal and purposeful.
-- Preserve GitHub Pages and Vercel compatibility.
+- Preserve Vercel static hosting compatibility.
 
 ## Core conventions
 - Centralize editable copy in `src/data/company.ts`.
@@ -40,8 +40,9 @@ Maintain and extend a premium static company website for CoEfficient with high v
 - Maintain `public/llms.txt` and `public/llms-full.txt` as a machine-readable directory and copy index for AI search engines (GEO/AEO).
 
 ## Deployment rules
-- Keep workflow in `.github/workflows/deploy.yml` functional.
-- Keep production base path behavior intact: `/` when deploying on Vercel (`process.env.VERCEL === '1'`) and `/bluewave-revamp` when deploying to GitHub Pages/locally.
+- Primary deployment is Vercel at `https://bluewave-revamp.vercel.app/`.
+- Do not add a GitHub Pages deployment workflow unless explicitly requested.
+- Keep production base path behavior intact for Vercel: `/` when `process.env.VERCEL === '1'`.
 - Update `public/sitemap.xml` and `public/robots.txt` when routes change.
 
 ## Change management

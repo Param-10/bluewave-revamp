@@ -1,41 +1,42 @@
-# Deployment Guide (GitHub Pages)
+# Deployment Guide (Vercel)
 
 ## Deployment model
-- Host: GitHub Pages
-- CI/CD: GitHub Actions
-- Workflow file: `.github/workflows/deploy.yml`
+- Host: Vercel
+- Production URL: `https://bluewave-revamp.vercel.app/`
+- Output: static Astro build in `dist/`
+- GitHub Pages deployment is not used for this project.
 
-## Workflow behavior
-- Triggered on push to `main` and manual `workflow_dispatch`.
-- Build job:
-  - checks out repository
-  - sets up Node 20
-  - runs `npm ci`
-  - runs `npm run build`
-  - uploads `dist/` as Pages artifact
-- Deploy job:
-  - deploys artifact using `actions/deploy-pages@v4`
+## Build behavior
+- Vercel installs dependencies and runs the configured Astro build.
+- `astro.config.mjs` detects Vercel with `process.env.VERCEL === '1'`.
+- Vercel builds use:
+  - `site: https://bluewave-revamp.vercel.app`
+  - `base: /`
 
-## Required repository settings
-1. In GitHub repository settings, open **Pages**.
-2. Set source to **GitHub Actions**.
-3. Ensure Actions have permission to deploy Pages (default with workflow permissions in file).
+## Local verification before deployment
+1. Install dependencies if needed:
+   ```bash
+   npm install
+   ```
+2. Run the static build:
+   ```bash
+   npm run build
+   ```
+3. Run Astro diagnostics:
+   ```bash
+   npx astro check
+   ```
+4. Preview locally when a browser check is needed:
+   ```bash
+   npm run preview
+   ```
 
-## Base path and URL configuration
-- Astro config uses:
-  - `site: https://param-10.github.io`
-  - `base: /bluewave-revamp` in production mode
-- Resulting production URL pattern:
-  - `https://param-10.github.io/bluewave-revamp/`
-
-## Manual verification after deployment
-- Confirm homepage and all nav routes load under `/bluewave-revamp/`.
-- Confirm static assets resolve correctly.
-- Confirm `robots.txt` and `sitemap.xml` are reachable.
+## Public crawl files
+- `public/robots.txt` should reference `https://bluewave-revamp.vercel.app/sitemap.xml`.
+- `public/sitemap.xml` should use `https://bluewave-revamp.vercel.app/` route URLs.
+- Update both files if the production host or route list changes.
 
 ## If deployment fails
-- Check Actions logs for:
-  - dependency install errors
-  - build-time Astro errors
-  - Pages artifact upload/deploy permission issues
-- Re-run workflow after fixing the root issue.
+- Check the Vercel build log for dependency install errors, Astro diagnostics, or static asset path issues.
+- Confirm Vercel build environment sets `VERCEL=1`.
+- Re-run `npm run build` locally to separate project build failures from platform-specific failures.

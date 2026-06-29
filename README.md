@@ -1,6 +1,6 @@
 # BlueWave / CoEfficient Website Revamp
 
-A static, premium redesign of the CoEfficient company website built for GitHub Pages deployment.
+A static, premium redesign of the CoEfficient company website built for Vercel static hosting.
 
 ## Project overview
 - Rebuilt from scratch with Astro + TypeScript + Tailwind CSS.
@@ -12,8 +12,8 @@ A static, premium redesign of the CoEfficient company website built for GitHub P
 - Astro
 - TypeScript
 - Tailwind CSS
-- Minimal client-side JavaScript (mobile nav toggle only)
-- GitHub Actions for GitHub Pages deployment
+- Minimal client-side JavaScript for navigation, visual atmosphere, and focused interaction enhancements
+- Vercel static deployment
 
 ## Local setup
 1. Install dependencies:
@@ -35,10 +35,11 @@ A static, premium redesign of the CoEfficient company website built for GitHub P
 ## Build output
 - Static output directory: `dist/`
 
-## GitHub Pages notes
-- Production base path is set to `/bluewave-revamp` in production mode.
-- Workflow file: `.github/workflows/deploy.yml`
-- Automatic deploy trigger: push to `main`
+## Deployment notes
+- Primary deployment: `https://bluewave-revamp.vercel.app/`
+- Vercel builds use the root base path `/`.
+- GitHub Pages deployment is not used; there is no GitHub Pages Actions workflow.
+- `public/robots.txt` and `public/sitemap.xml` should point at the Vercel URL unless the production host changes.
 
 ## Documentation index
 - Content inventory: `docs/content-inventory.md`

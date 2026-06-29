@@ -36,7 +36,7 @@ export const siteMeta = {
   foundedYear: '2013',
   city: 'Mumbai, India',
   website: 'https://coefficientindia.com/',
-  githubPagesUrl: 'https://param-10.github.io/bluewave-revamp/',
+  deploymentUrl: 'https://bluewave-revamp.vercel.app/',
 };
 
 export const navItems: NavItem[] = [
