@@ -47,8 +47,9 @@
 - Typography and spacing system enforced through shared classes and section patterns.
 
 ## Motion and scroll behavior
-- `src/layouts/BaseLayout.astro` loads a pinned Locomotive Scroll 5 bundle as a progressive enhancement.
-- The scroll initializer adds in-view reveal attributes to shared page sections and glass panels at runtime.
+- `src/layouts/BaseLayout.astro` loads pinned Lenis and GSAP bundles as progressive enhancements.
+- The scroll model follows Locomotive Scroll 5's Lenis-based direction, but uses Lenis directly to avoid an extra wrapper layer.
+- `src/scripts/scrollExperience.ts` coordinates smooth scrolling, anchor offsets, and IntersectionObserver-triggered reveal timing.
 - Reduced-motion users keep native static scrolling with no reveal or parallax transforms.
 
 ## Build and output

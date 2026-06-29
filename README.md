@@ -13,7 +13,7 @@ A static, premium redesign of the CoEfficient company website built for Vercel s
 - TypeScript
 - Tailwind CSS
 - Minimal client-side JavaScript for navigation, visual atmosphere, and focused interaction enhancements
-- Locomotive Scroll 5 progressive scrolling enhancement loaded from a pinned CDN bundle
+- Lenis + GSAP progressive scrolling and reveal enhancement loaded from pinned CDN bundles
 - Vercel static deployment
 
 ## Local setup
