@@ -34,9 +34,11 @@ const easeOutExpo = (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t));
 const getScrollWindow = () => window as ScrollWindow;
 
 const getRevealTargets = () =>
-  Array.from(document.querySelectorAll('.page-hero .grid, .liquid-panel, .liquid-cta')).filter(
-    (target): target is HTMLElement => target instanceof HTMLElement,
-  );
+  Array.from(
+    document.querySelectorAll(
+      '.page-hero .grid, .liquid-panel:not([data-no-reveal]), .liquid-cta:not([data-no-reveal])'
+    )
+  ).filter((target): target is HTMLElement => target instanceof HTMLElement);
 
 const clearInlineMotion = (gsap: GsapInstance | undefined) => {
   const targets = getRevealTargets();
