@@ -46,6 +46,11 @@
 - Global visual atmosphere through layered background gradients and restrained shadows.
 - Typography and spacing system enforced through shared classes and section patterns.
 
+## Motion and scroll behavior
+- `src/layouts/BaseLayout.astro` loads a pinned Locomotive Scroll 5 bundle as a progressive enhancement.
+- The scroll initializer adds in-view reveal attributes to shared page sections and glass panels at runtime.
+- Reduced-motion users keep native static scrolling with no reveal or parallax transforms.
+
 ## Build and output
 - Static output with Astro (`npm run build`).
 - Output directory: `dist/`.

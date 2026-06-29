@@ -93,6 +93,8 @@ if (schemaWebSite) {
     <link rel="canonical" href={canonical.toString()} />
     <meta name="theme-color" content="#fbfaf6" />
     <link rel="icon" type="image/svg+xml" href={faviconHref} />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/locomotive-scroll@5.0.1/bundled/locomotive-scroll.css" />
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content={pageTitle} />
@@ -105,6 +107,7 @@ if (schemaWebSite) {
     <meta name="twitter:description" content={pageDescription} />
     <meta name="twitter:image" content={ogImage} />
     <script type="application/ld+json" is:inline set:html={JSON.stringify(schemas)} />
+    <script src="https://cdn.jsdelivr.net/npm/locomotive-scroll@5.0.1/bundled/locomotive-scroll.min.js" defer is:inline></script>
   </head>
   <body>
     <a
@@ -123,6 +126,150 @@ if (schemaWebSite) {
     <Footer />
 
     <script>
+      type LocomotiveScrollConstructor = new (options?: {
+        lenisOptions?: Record<string, unknown>;
+        triggerRootMargin?: string;
+        rafRootMargin?: string;
+        scrollCallback?: (values: { progress: number; velocity: number; direction: number }) => void;
+      }) => {
+        scrollTo: (target: number | string | HTMLElement, options?: Record<string, unknown>) => void;
+        resize: () => void;
+        destroy: () => void;
+      };
+
+      const initScrollExperience = () => {
+        const scrollWindow = window as Window & {
+          LocomotiveScroll?: LocomotiveScrollConstructor;
+          __coefficientScroll?: InstanceType<LocomotiveScrollConstructor>;
+        };
+        const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+        if (
+          reduceMotionQuery.matches ||
+          scrollWindow.__coefficientScroll ||
+          typeof scrollWindow.LocomotiveScroll !== 'function' ||
+          !('IntersectionObserver' in window)
+        ) {
+          return;
+        }
+
+        const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+        const enhancedItems = new WeakSet<HTMLElement>();
+        let sequence = 0;
+
+        const markForScroll = (
+          target: Element | null,
+          options: {
+            animate?: boolean;
+            progress?: boolean;
+            speed?: number;
+            offset?: string;
+            className?: string;
+          } = {},
+        ) => {
+          if (!(target instanceof HTMLElement) || enhancedItems.has(target)) return;
+
+          enhancedItems.add(target);
+          target.setAttribute('data-scroll', '');
+          target.setAttribute('data-scroll-offset', options.offset ?? '14%,8%');
+
+          if (options.progress) {
+            target.setAttribute('data-scroll-css-progress', '');
+            target.classList.add('scroll-progress-section');
+          }
+
+          if (typeof options.speed === 'number' && finePointer) {
+            target.setAttribute('data-scroll-speed', String(options.speed));
+            target.classList.add('scroll-parallax');
+            return;
+          }
+
+          if (options.animate !== false) {
+            target.classList.add('scroll-animate');
+            if (options.className) {
+              target.classList.add(options.className);
+            }
+            target.style.setProperty('--scroll-delay', `${Math.min(sequence * 38, 190)}ms`);
+            sequence += 1;
+          }
+        };
+
+        markForScroll(document.querySelector('.hero-liquid-field'), { speed: -0.08, animate: false });
+        markForScroll(document.querySelector('.hero-copy'), { animate: false, progress: true, offset: '0%,0%' });
+        document.querySelectorAll('.page-hero .grid').forEach((item) => {
+          markForScroll(item, { className: 'scroll-animate-hero', offset: '8%,0%' });
+        });
+        document.querySelectorAll('main > section:not(.hero-section):not(.page-hero)').forEach((section) => {
+          markForScroll(section, { animate: false, progress: true, offset: '20%,12%' });
+        });
+        document
+          .querySelectorAll('[data-liquid-glass], .glass-card-static, .feature-rail-item')
+          .forEach((item) => {
+            markForScroll(item, { offset: '16%,8%' });
+          });
+
+        document.documentElement.classList.add('locomotive-ready');
+
+        const scroll = new scrollWindow.LocomotiveScroll({
+          lenisOptions: {
+            lerp: finePointer ? 0.085 : 0.16,
+            duration: finePointer ? 1.08 : 0.72,
+            wheelMultiplier: 0.82,
+            touchMultiplier: 1,
+            syncTouch: false,
+            smoothWheel: finePointer,
+            anchors: false,
+          },
+          triggerRootMargin: '0px 0px -12% 0px',
+          rafRootMargin: '80% 80% 80% 80%',
+          scrollCallback: ({ progress, velocity, direction }) => {
+            document.documentElement.style.setProperty('--site-scroll-progress', progress.toFixed(4));
+            document.documentElement.style.setProperty(
+              '--site-scroll-velocity',
+              Math.min(Math.abs(velocity), 42).toFixed(2),
+            );
+            document.documentElement.dataset.scrollDirection = direction >= 0 ? 'down' : 'up';
+          },
+        });
+
+        scrollWindow.__coefficientScroll = scroll;
+
+        document.addEventListener('click', (event) => {
+          const targetElement = event.target instanceof Element ? event.target : null;
+          const link = targetElement?.closest('a[href^="#"]');
+          if (!(link instanceof HTMLAnchorElement)) return;
+
+          const hash = link.hash;
+          if (!hash || hash === '#') return;
+
+          const target = document.querySelector(hash);
+          if (!(target instanceof HTMLElement)) return;
+
+          event.preventDefault();
+          scroll.scrollTo(target, {
+            offset: -110,
+            duration: 0.9,
+            easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          });
+          window.history.pushState(null, '', hash);
+        });
+
+        window.addEventListener('pageshow', () => scroll.resize(), { passive: true });
+        window.addEventListener('resize', () => scroll.resize(), { passive: true });
+        reduceMotionQuery.addEventListener('change', (event) => {
+          if (!event.matches) return;
+          scroll.destroy();
+          scrollWindow.__coefficientScroll = undefined;
+          document.documentElement.classList.remove('locomotive-ready');
+        });
+      };
+
+      if (document.readyState === 'complete') {
+        initScrollExperience();
+      } else {
+        window.addEventListener('load', initScrollExperience, { once: true, passive: true });
+      }
+
       const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
       const glassTargets = Array.from(document.querySelectorAll('[data-liquid-glass]')).filter(
         (target): target is HTMLElement => target instanceof HTMLElement,

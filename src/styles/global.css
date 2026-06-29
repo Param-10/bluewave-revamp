@@ -18,11 +18,18 @@
   --tide: #477d73;
   --indigo: #5b678f;
   --glass-blur: blur(22px) saturate(1.24);
+  --site-scroll-progress: 0;
+  --site-scroll-velocity: 0;
 }
 
 html {
   @apply scroll-smooth;
   background: var(--surface-ivory);
+  overflow-x: clip;
+}
+
+html.lenis {
+  scroll-behavior: auto;
 }
 
 body {
@@ -54,6 +61,33 @@ footer {
 
 main {
   overflow: hidden;
+}
+
+html.locomotive-ready [data-scroll].scroll-animate {
+  opacity: 0;
+  transform: translate3d(0, 1.45rem, 0) scale(0.985);
+  transition:
+    opacity 720ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 760ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--scroll-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+html.locomotive-ready [data-scroll].scroll-animate-hero {
+  transform: translate3d(0, 1rem, 0);
+}
+
+html.locomotive-ready [data-scroll].scroll-animate.is-inview {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+html.locomotive-ready [data-scroll].scroll-parallax {
+  will-change: transform;
+}
+
+html.locomotive-ready .scroll-progress-section {
+  --progress: 0.5;
 }
 
 a {
@@ -1187,6 +1221,15 @@ p {
   .cursor-glow,
   .ripple-layer {
     opacity: 0 !important;
+  }
+
+  html.locomotive-ready [data-scroll].scroll-animate,
+  html.locomotive-ready [data-scroll].scroll-animate-hero,
+  html.locomotive-ready [data-scroll].scroll-parallax {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    will-change: auto !important;
   }
 
   *,
