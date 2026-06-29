@@ -125,41 +125,6 @@ export const homepageContent = {
       },
     ],
   },
-  productsAndDomains: {
-    eyebrow: 'Products and domains',
-    title: 'Productized systems and domain exposure.',
-    intro:
-      'CoEfficient has experience across productized internal systems and practical business domains, summarized here without turning the homepage into a long catalog.',
-    products: [
-      {
-        name: 'Centralized Timesheet Management System',
-        summary:
-          'Time reporting and invoicing workflows for organizations that need a single operational view.',
-      },
-      {
-        name: 'Lead Management System',
-        summary: 'Lead tracking and follow-through support for sales teams.',
-      },
-      {
-        name: 'Corporate Messaging & Collaboration System',
-        summary:
-          'Internal communication support with voice, video, and text collaboration.',
-      },
-    ],
-    domainsHeading: 'Domain exposure across practical business contexts.',
-    domains: [
-      'Communications',
-      'Finance / Equity & Stocks',
-      'Retail',
-      'Healthcare',
-      'Bio-Medicine',
-      'Pharmaceutical',
-      'CRM',
-      'Human Resource',
-      'Recruitment',
-      'Office / Business Utilities',
-    ],
-  },
   discipline: {
     eyebrow: 'Working model',
     title: 'Delivery discipline built into the work.',

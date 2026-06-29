@@ -673,7 +673,11 @@ p {
 }
 
 .section-space {
-  @apply mt-20 sm:mt-28 lg:mt-32;
+  @apply mt-16 sm:mt-20 lg:mt-24;
+}
+
+.home-positioning-section {
+  @apply mt-24 sm:mt-28 lg:mt-36;
 }
 
 .section-kicker {
@@ -699,8 +703,8 @@ p {
 
 .hero-section {
   position: relative;
-  padding-top: clamp(7rem, 9vw, 8.9rem);
-  padding-bottom: clamp(3.8rem, 6vw, 6.2rem);
+  padding-top: clamp(6.5rem, 7.2vw, 7.8rem);
+  padding-bottom: clamp(3rem, 4.8vw, 4.6rem);
 }
 
 .hero-liquid-field {
@@ -751,21 +755,23 @@ p {
 }
 
 .hero-title {
-  max-width: 12.8ch;
-  font-size: clamp(3.65rem, 6.7vw, 5.75rem);
+  max-width: 17.5ch;
+  margin-inline: auto;
+  font-size: clamp(3rem, 5.2vw, 4.65rem);
   font-weight: 400;
   letter-spacing: 0.005em;
-  line-height: 0.98;
+  line-height: 1;
   text-wrap: balance;
 }
 
 .hero-copy {
-  max-width: 48rem;
-  padding-block: clamp(0.8rem, 2.6vw, 2rem);
+  max-width: 60rem;
+  padding-block: clamp(0.4rem, 1.4vw, 1rem);
 }
 
 .hero-copy .body-large {
-  max-width: 43rem;
+  max-width: 52rem;
+  margin-inline: auto;
 }
 
 .hero-section .container,
@@ -791,14 +797,15 @@ p {
 
 .page-hero {
   position: relative;
-  padding-top: clamp(7.2rem, 10vw, 9rem);
+  padding-top: clamp(7rem, 9vw, 8.2rem);
 }
 
 .page-title {
-  max-width: 13ch;
-  font-size: clamp(2.65rem, 6vw, 4.65rem);
+  max-width: 15ch;
+  font-size: clamp(2.5rem, 5.2vw, 4.25rem);
   font-weight: 500;
   line-height: 1.04;
+  text-wrap: balance;
 }
 
 .body-large {
@@ -1002,6 +1009,16 @@ p {
   box-shadow: inset 0 0 0 1px rgba(78, 74, 66, 0.09);
 }
 
+.discipline-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.discipline-card {
+  display: grid;
+  gap: 1rem;
+}
+
 .split-band {
   position: relative;
   padding-block: clamp(4rem, 8vw, 6.5rem);
@@ -1051,6 +1068,32 @@ p {
     max-width: calc(100vw - 1.5rem);
     min-width: 0;
   }
+
+  .discipline-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .discipline-card {
+    grid-column: span 2;
+  }
+
+  .discipline-card:nth-last-child(2):nth-child(4) {
+    grid-column: 2 / span 2;
+  }
+
+  .discipline-card:last-child {
+    grid-column: 4 / span 2;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .discipline-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .discipline-card:last-child {
+    grid-column: 1 / -1;
+  }
 }
 
 @media (max-width: 760px) {
@@ -1067,18 +1110,26 @@ p {
   }
 
   .hero-section {
-    padding-top: 6.4rem;
-    padding-bottom: 3.4rem;
+    padding-top: 6.25rem;
+    padding-bottom: 3rem;
   }
 
   .hero-title {
-    max-width: 11ch;
-    font-size: clamp(2.55rem, 11vw, 3.2rem);
-    line-height: 1.01;
+    max-width: 12.5ch;
+    font-size: clamp(2.45rem, 10vw, 3.12rem);
+    line-height: 1.04;
   }
 
   .hero-section .body-large {
     max-width: 100%;
+  }
+
+  .hero-tags {
+    margin-top: 1.55rem;
+  }
+
+  .hero-actions {
+    margin-top: 1.6rem;
   }
 
   .hero-liquid-field {
@@ -1099,12 +1150,12 @@ p {
 
 @media (max-width: 420px) {
   .hero-section {
-    padding-top: 6.1rem;
+    padding-top: 6rem;
   }
 
   .hero-title {
-    max-width: 10.7ch;
-    font-size: clamp(2.42rem, 10.2vw, 3rem);
+    max-width: 12ch;
+    font-size: clamp(2.28rem, 9.6vw, 2.82rem);
     line-height: 1.04;
   }
 
