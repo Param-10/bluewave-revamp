@@ -703,8 +703,13 @@ p {
 
 .hero-section {
   position: relative;
-  padding-top: clamp(6.5rem, 7.2vw, 7.8rem);
-  padding-bottom: clamp(3rem, 4.8vw, 4.6rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-top: clamp(6.2rem, 7.2vw, 8rem);
+  padding-bottom: clamp(5rem, 6.2vw, 7.5rem);
 }
 
 .hero-liquid-field {
@@ -1110,8 +1115,8 @@ p {
   }
 
   .hero-section {
-    padding-top: 6.25rem;
-    padding-bottom: 3rem;
+    padding-top: 6.5rem;
+    padding-bottom: 2.8rem;
   }
 
   .hero-title {
@@ -1150,7 +1155,7 @@ p {
 
 @media (max-width: 420px) {
   .hero-section {
-    padding-top: 6rem;
+    padding-top: 6.2rem;
   }
 
   .hero-title {
