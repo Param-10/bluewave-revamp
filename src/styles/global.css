@@ -434,7 +434,7 @@ p {
   align-items: center;
   gap: 0.64rem;
   border-radius: 999px;
-  padding: 0.16rem 0.7rem 0.16rem 0.16rem;
+  padding: 0.16rem 0.38rem 0.16rem 0.16rem;
   text-decoration: none;
   transition: background 220ms ease, transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -806,8 +806,8 @@ p {
 }
 
 .page-title {
-  max-width: 15ch;
-  font-size: clamp(2.5rem, 5.2vw, 4.25rem);
+  max-width: 48ch;
+  font-size: clamp(2.2rem, 3.8vw, 3rem);
   font-weight: 500;
   line-height: 1.04;
   text-wrap: balance;
