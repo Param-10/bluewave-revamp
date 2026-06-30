@@ -22,7 +22,7 @@ import { withBase } from '../utils/urls';
         <article class="liquid-panel grid gap-7 lg:grid-cols-[0.74fr_1.26fr] lg:items-start" data-liquid-glass>
           <div>
             <span class="index-token">{String(index + 1).padStart(2, '0')}</span>
-            <h2 class="mt-5 text-3xl font-medium leading-tight sm:text-4xl">{service.title}</h2>
+            <h2 class="panel-title mt-5">{service.title}</h2>
             <p class="mt-4 text-base leading-relaxed text-stone sm:text-lg">{service.summary}</p>
           </div>
           <ul class="grid gap-3 sm:grid-cols-2">
@@ -40,7 +40,7 @@ import { withBase } from '../utils/urls';
   <section class="container section-space grid gap-5 lg:grid-cols-2">
     <article class="glass-card" data-liquid-glass>
       <p class="section-kicker">Delivery posture</p>
-      <h2 class="mt-4 text-4xl font-medium leading-tight">Business context before implementation scale.</h2>
+      <h2 class="panel-title mt-4">Business context before implementation scale.</h2>
       <p class="body-large mt-5">
         Legacy source content emphasizes business-first communication, technical depth, and partnership-led execution rather than one-off implementation cycles.
       </p>
@@ -48,7 +48,7 @@ import { withBase } from '../utils/urls';
 
     <article class="glass-card" data-liquid-glass>
       <p class="section-kicker">Best-practice backbone</p>
-      <h2 class="mt-4 text-4xl font-medium leading-tight">Process controls remain visible through delivery.</h2>
+      <h2 class="panel-title mt-4">Process controls remain visible through delivery.</h2>
       <p class="body-large mt-5">
         Process content from the source site has been consolidated into a dedicated process framework covering iterative delivery, documentation, quality, and backups.
       </p>

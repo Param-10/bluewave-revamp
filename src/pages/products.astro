@@ -20,23 +20,13 @@ import { products } from '../data/company';
       products.map((product, index) => (
         <article class="liquid-panel flex h-full flex-col" data-liquid-glass>
           <span class="index-token">{String(index + 1).padStart(2, '0')}</span>
-          <h2 class="mt-6 text-3xl font-medium leading-tight">{product.name}</h2>
+          <h2 class="card-title mt-6">{product.name}</h2>
           <p class="mt-4 text-base leading-relaxed text-stone">{product.summary}</p>
-          <div class="mt-8 flex gap-2 items-center">
-            <a href={`mailto:${product.contactEmail}?subject=Inquiry regarding ${product.name}`} class="btn btn-secondary flex-1 justify-center">
-              Request details
+          <div class="mt-auto pt-8">
+            <a href={`mailto:${product.contactEmail}?subject=Inquiry regarding ${product.name}`} class="btn btn-secondary btn-arrow-link inline-grid w-full place-items-center overflow-hidden">
+              <span class="btn-arrow-label">Request details</span>
+              <span class="btn-arrow-icon" aria-hidden="true">→</span>
             </a>
-            <button 
-              class="copy-btn inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold border border-line-soft bg-surface-glass hover:bg-surface-glass-strong transition-all duration-200 text-stone hover:text-ink h-[2.9rem] flex-shrink-0"
-              data-copy={product.contactEmail}
-              aria-label="Copy email address"
-            >
-              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
-                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
-              </svg>
-              <span class="copy-text">Copy</span>
-            </button>
           </div>
         </article>
       ))
@@ -46,7 +36,7 @@ import { products } from '../data/company';
   <section class="container section-space">
     <article class="glass-card" data-liquid-glass>
       <p class="section-kicker">Engagement model</p>
-      <h2 class="mt-4 max-w-4xl text-4xl font-medium leading-tight sm:text-5xl">
+      <h2 class="section-title mt-4">
         Solution fit starts with operating context.
       </h2>
       <p class="body-large mt-5 max-w-4xl">

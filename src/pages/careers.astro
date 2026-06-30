@@ -40,7 +40,7 @@ import { careerRoles, contacts } from '../data/company';
     {
       careerRoles.map((role) => (
         <article class="glass-card" data-liquid-glass>
-          <h2 class="text-3xl font-medium leading-tight">{role.title}</h2>
+          <h2 class="card-title">{role.title}</h2>
           <p class="status-pill mt-5">Experience: {role.experience}</p>
           <p class="mt-4 text-base leading-relaxed text-stone">{role.summary}</p>
         </article>

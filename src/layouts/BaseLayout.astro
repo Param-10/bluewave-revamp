@@ -139,54 +139,23 @@ if (schemaWebSite) {
         frame: number;
         x: number;
         y: number;
+        handlers: {
+          enter: () => void;
+          move: (e: PointerEvent) => void;
+          leave: () => void;
+        } | null;
       };
       const glassStates: GlassState[] = [];
 
-      glassTargets.forEach((target) => {
-        const state: GlassState = {
-          target,
-          rect: null,
-          frame: 0,
-          x: 50,
-          y: 50,
-        };
-        glassStates.push(state);
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-        const readBounds = () => {
-          state.rect = target.getBoundingClientRect();
-          return state.rect;
-        };
-
-        target.addEventListener('pointerenter', () => {
-          readBounds();
-        }, { passive: true });
-
-        target.addEventListener('pointermove', (event) => {
-          const rect = state.rect ?? readBounds();
-          if (!rect.width || !rect.height) return;
-
-          state.x = ((event.clientX - rect.left) / rect.width) * 100;
-          state.y = ((event.clientY - rect.top) / rect.height) * 100;
-
-          if (state.frame) return;
-
-          state.frame = window.requestAnimationFrame(() => {
-            state.frame = 0;
-            target.style.setProperty('--glass-x', `${clamp(state.x, 0, 100).toFixed(2)}%`);
-            target.style.setProperty('--glass-y', `${clamp(state.y, 0, 100).toFixed(2)}%`);
-          });
-        }, { passive: true });
-
-        target.addEventListener('pointerleave', () => {
-          if (state.frame) {
-            window.cancelAnimationFrame(state.frame);
-            state.frame = 0;
-          }
-          state.rect = null;
-          target.style.removeProperty('--glass-x');
-          target.style.removeProperty('--glass-y');
-        });
-      });
+      const updateHtmlMotionAttr = () => {
+        if (reducedMotion.matches) {
+          document.documentElement.setAttribute('data-reduced-motion', 'true');
+        } else {
+          document.documentElement.removeAttribute('data-reduced-motion');
+        }
+      };
 
       const invalidateGlassBounds = () => {
         glassStates.forEach((state) => {
@@ -194,8 +163,98 @@ if (schemaWebSite) {
         });
       };
 
-      window.addEventListener('resize', invalidateGlassBounds, { passive: true });
-      window.addEventListener('scroll', invalidateGlassBounds, { passive: true });
+      const setupGlassEffects = () => {
+        updateHtmlMotionAttr();
+
+        if (reducedMotion.matches) {
+          glassTargets.forEach((target) => {
+            target.style.setProperty('--glass-x', '50%');
+            target.style.setProperty('--glass-y', '50%');
+          });
+          return;
+        }
+
+        glassTargets.forEach((target) => {
+          const state: GlassState = {
+            target,
+            rect: null,
+            frame: 0,
+            x: 50,
+            y: 50,
+            handlers: null,
+          };
+
+          const readBounds = () => {
+            state.rect = target.getBoundingClientRect();
+            return state.rect;
+          };
+
+          const enter = () => {
+            readBounds();
+          };
+
+          const move = (event: PointerEvent) => {
+            const rect = state.rect ?? readBounds();
+            if (!rect.width || !rect.height) return;
+
+            state.x = ((event.clientX - rect.left) / rect.width) * 100;
+            state.y = ((event.clientY - rect.top) / rect.height) * 100;
+
+            if (state.frame) return;
+
+            state.frame = window.requestAnimationFrame(() => {
+              state.frame = 0;
+              target.style.setProperty('--glass-x', `${clamp(state.x, 0, 100).toFixed(2)}%`);
+              target.style.setProperty('--glass-y', `${clamp(state.y, 0, 100).toFixed(2)}%`);
+            });
+          };
+
+          const leave = () => {
+            if (state.frame) {
+              window.cancelAnimationFrame(state.frame);
+              state.frame = 0;
+            }
+            state.rect = null;
+            target.style.removeProperty('--glass-x');
+            target.style.removeProperty('--glass-y');
+          };
+
+          state.handlers = { enter, move, leave };
+          glassStates.push(state);
+
+          target.addEventListener('pointerenter', enter, { passive: true });
+          target.addEventListener('pointermove', move, { passive: true });
+          target.addEventListener('pointerleave', leave);
+        });
+
+        window.addEventListener('resize', invalidateGlassBounds, { passive: true });
+        window.addEventListener('scroll', invalidateGlassBounds, { passive: true });
+      };
+
+      const cleanupGlassEffects = () => {
+        glassStates.forEach((state) => {
+          if (state.frame) {
+            window.cancelAnimationFrame(state.frame);
+          }
+          if (state.handlers) {
+            state.target.removeEventListener('pointerenter', state.handlers.enter);
+            state.target.removeEventListener('pointermove', state.handlers.move);
+            state.target.removeEventListener('pointerleave', state.handlers.leave);
+          }
+          state.target.style.removeProperty('--glass-x');
+          state.target.style.removeProperty('--glass-y');
+        });
+        window.removeEventListener('resize', invalidateGlassBounds);
+        window.removeEventListener('scroll', invalidateGlassBounds);
+        glassStates.length = 0;
+      };
+
+      setupGlassEffects();
+
+      reducedMotion.addEventListener('change', () => {
+        cleanupGlassEffects();
+        setupGlassEffects();
+      });
 
       // Clipboard copy utility
       document.querySelectorAll('.copy-btn').forEach((btn) => {

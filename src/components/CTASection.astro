@@ -13,11 +13,11 @@ interface Props {
 const { title, text, primaryHref, primaryLabel, secondaryHref, secondaryLabel } = Astro.props;
 ---
 
-<section class="container my-16 sm:my-20 lg:my-24">
+<section class="container my-14 sm:my-16 lg:my-20">
   <div class="liquid-cta" data-liquid-glass>
     <div class="max-w-3xl">
       <p class="section-kicker">Next step</p>
-      <h2 class="mt-4 text-4xl font-medium leading-tight sm:text-5xl">{title}</h2>
+      <h2 class="section-title mt-4">{title}</h2>
       <p class="body-large mt-5">{text}</p>
       <div class="mt-8 flex flex-wrap gap-3 items-center">
         <div class="flex flex-wrap gap-2 items-center">

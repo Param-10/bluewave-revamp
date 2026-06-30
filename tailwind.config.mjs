@@ -11,6 +11,13 @@ export default {
           lg: '2rem',
           xl: '2.5rem',
         },
+        screens: {
+          sm: '640px',
+          md: '768px',
+          lg: '1024px',
+          xl: '1180px',
+          '2xl': '1180px',
+        },
       },
       maxWidth: {
         site: '1220px',

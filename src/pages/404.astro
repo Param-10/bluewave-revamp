@@ -4,16 +4,469 @@ import { withBase } from '../utils/urls';
 ---
 
 <BaseLayout title="Page Not Found" description="The page you requested could not be found.">
-  <section class="container flex min-h-[72vh] flex-col items-start justify-center py-24">
-    <div class="liquid-panel max-w-2xl" data-liquid-glass>
-      <p class="section-kicker">404</p>
-      <h1 class="mt-5 text-5xl font-medium leading-none sm:text-7xl">Page not found</h1>
-      <p class="body-large mt-6">
-        The requested page is not available. Use the main navigation to continue browsing the CoEfficient website.
-      </p>
-      <a href={withBase('/')} class="btn btn-primary mt-8">
-        Return home
-      </a>
+  <section class="container flex min-h-[75vh] flex-col items-center justify-center py-20">
+    <div class="route-repair-shell liquid-panel glass-card w-full max-w-5xl" data-liquid-glass>
+
+      <div class="route-repair-layout">
+        <!-- Left Column: Content & CTAs -->
+        <div class="route-repair-content">
+          <p class="section-kicker">404 &middot; Route missing</p>
+          <h1 class="section-title mt-4">This route didn&rsquo;t resolve.</h1>
+          <p class="body-large mt-5 text-stone">
+            The page you requested is not available. Repair the route below, or jump back to a working path.
+          </p>
+
+          <div class="mt-8 flex flex-col sm:flex-row gap-4">
+            <a href={withBase('/')} class="btn btn-primary" id="return-home-btn">
+              Return home
+            </a>
+            <a href={withBase('/services/')} class="btn btn-secondary glass-btn">
+              View services
+            </a>
+            <a href={withBase('/contact/')} class="btn btn-secondary glass-btn">
+              Contact CoEfficient
+            </a>
+          </div>
+
+          <div class="route-status-panel mt-10">
+            <h2 class="text-sm font-semibold uppercase tracking-widest text-wave-deep mb-2">Route repair</h2>
+            <div
+              id="game-status"
+              class="status-text text-sm text-stone min-h-[2.5rem]"
+              aria-live="polite"
+              role="status"
+            >
+              Connect 404 to Home.
+            </div>
+            <button id="reset-route-btn" class="mt-2 text-xs font-semibold underline decoration-wave/30 underline-offset-4 hover:text-ink text-stone transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-wave-deep">
+              Reset route
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Game Board -->
+        <div class="route-repair-board">
+          <div class="board-background"></div>
+          <svg class="route-svg" viewBox="0 0 350 400" preserveAspectRatio="xMidYMid meet" aria-label="Interactive route repair puzzle">
+
+            <!-- Base Lines (Faint) -->
+            <g class="route-lines-base">
+              <path d="M 60 350 L 120 280" />
+              <path d="M 120 280 L 220 230" />
+              <path d="M 220 230 L 140 160" />
+              <path d="M 140 160 L 240 100" />
+              <path d="M 240 100 L 175 40" />
+
+              <!-- Decoy lines -->
+              <path d="M 120 280 L 250 320" />
+              <path d="M 220 230 L 60 180" />
+              <path d="M 140 160 L 300 140" />
+            </g>
+
+            <!-- Active Lines (Revealed on progression) -->
+            <g class="route-lines-active">
+              <path id="line-1" d="M 60 350 L 120 280" stroke-dasharray="100" stroke-dashoffset="100" />
+              <path id="line-2" d="M 120 280 L 220 230" stroke-dasharray="120" stroke-dashoffset="120" />
+              <path id="line-3" d="M 220 230 L 140 160" stroke-dasharray="110" stroke-dashoffset="110" />
+              <path id="line-4" d="M 140 160 L 240 100" stroke-dasharray="120" stroke-dashoffset="120" />
+              <path id="line-5" d="M 240 100 L 175 40" stroke-dasharray="90" stroke-dashoffset="90" />
+            </g>
+
+            <!-- The Packet -->
+            <circle id="packet" class="route-packet" cx="60" cy="350" r="4" />
+
+            <!-- Nodes -->
+            <g class="route-nodes">
+              <!-- Start Node -->
+              <g class="node node-start completed" transform="translate(60, 350)">
+                <circle cx="0" cy="0" r="6" />
+                <text x="0" y="20">404</text>
+              </g>
+
+              <!-- Valid Nodes -->
+              <g class="node interactive" data-id="1" data-correct="true" role="button" tabindex="0" aria-label="Route node: Scope" transform="translate(120, 280)">
+                <circle cx="0" cy="0" r="6" />
+                <circle class="node-pulse" cx="0" cy="0" r="14" />
+                <text x="-15" y="-12" text-anchor="end">Scope</text>
+              </g>
+
+              <g class="node interactive" data-id="2" data-correct="true" role="button" tabindex="0" aria-label="Route node: Build" transform="translate(220, 230)">
+                <circle cx="0" cy="0" r="6" />
+                <circle class="node-pulse" cx="0" cy="0" r="14" />
+                <text x="15" y="4" text-anchor="start">Build</text>
+              </g>
+
+              <g class="node interactive" data-id="3" data-correct="true" role="button" tabindex="0" aria-label="Route node: Integrate" transform="translate(140, 160)">
+                <circle cx="0" cy="0" r="6" />
+                <circle class="node-pulse" cx="0" cy="0" r="14" />
+                <text x="-15" y="4" text-anchor="end">Integrate</text>
+              </g>
+
+              <g class="node interactive" data-id="4" data-correct="true" role="button" tabindex="0" aria-label="Route node: Support" transform="translate(240, 100)">
+                <circle cx="0" cy="0" r="6" />
+                <circle class="node-pulse" cx="0" cy="0" r="14" />
+                <text x="15" y="4" text-anchor="start">Support</text>
+              </g>
+
+              <g class="node interactive node-destination" data-id="5" data-correct="true" role="button" tabindex="0" aria-label="Route node: Home" transform="translate(175, 40)">
+                <circle cx="0" cy="0" r="8" />
+                <circle class="node-pulse" cx="0" cy="0" r="18" />
+                <text x="0" y="-18">Home</text>
+              </g>
+
+              <!-- Decoy Nodes -->
+              <g class="node interactive decoy" data-id="d1" data-correct="false" data-connected-to="1" role="button" tabindex="0" aria-label="Dead link node" transform="translate(250, 320)">
+                <circle cx="0" cy="0" r="5" />
+                <text x="12" y="4" text-anchor="start">Dead link</text>
+              </g>
+
+              <g class="node interactive decoy" data-id="d2" data-correct="false" data-connected-to="2" role="button" tabindex="0" aria-label="Missing file node" transform="translate(60, 180)">
+                <circle cx="0" cy="0" r="5" />
+                <text x="-12" y="4" text-anchor="end">Missing file</text>
+              </g>
+
+              <g class="node interactive decoy" data-id="d3" data-correct="false" data-connected-to="3" role="button" tabindex="0" aria-label="Old route node" transform="translate(300, 140)">
+                <circle cx="0" cy="0" r="5" />
+                <text x="12" y="4" text-anchor="start">Old route</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .route-repair-shell {
+    padding: clamp(2rem, 4vw, 3.5rem);
+    border-radius: 1.5rem;
+  }
+
+  .route-repair-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  @media (min-width: 1024px) {
+    .route-repair-layout {
+      grid-template-columns: 1fr 400px;
+      gap: 4rem;
+    }
+  }
+
+  .glass-btn {
+    border: 1px solid rgba(78, 74, 66, 0.15);
+    background: var(--surface-glass);
+  }
+  .glass-btn:hover {
+    background: var(--surface-glass-strong);
+    border-color: rgba(53, 109, 124, 0.22);
+  }
+
+  .route-repair-board {
+    position: relative;
+    width: 100%;
+    max-width: 375px;
+    margin: 0 auto;
+    aspect-ratio: 350 / 400;
+    border-radius: 1rem;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.1));
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.5), 0 10px 30px -10px rgba(38, 45, 44, 0.1);
+    overflow: hidden;
+  }
+
+  .board-background {
+    position: absolute;
+    inset: 0;
+    opacity: 0.15;
+    background-image: radial-gradient(var(--wave-deep) 1px, transparent 1px);
+    background-size: 20px 20px;
+    z-index: 0;
+  }
+
+  .route-svg {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    display: block;
+    user-select: none;
+  }
+
+  /* SVG Styling */
+  .route-lines-base path {
+    fill: none;
+    stroke: var(--line-soft);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-dasharray: 4 4;
+  }
+
+  .route-lines-active path {
+    fill: none;
+    stroke: var(--wave-base);
+    stroke-width: 3;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.6s ease-out;
+  }
+
+  .route-packet {
+    fill: var(--wave-deep);
+    filter: drop-shadow(0 0 6px var(--wave-base));
+    transition: cx 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), cy 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .node {
+    cursor: pointer;
+    outline: none;
+  }
+
+  .node circle:not(.node-pulse) {
+    fill: var(--surface-ivory);
+    stroke: var(--stone);
+    stroke-width: 2;
+    transition: all 0.3s ease;
+  }
+
+  .node text {
+    font-family: var(--font-system);
+    font-size: 11px;
+    font-weight: 600;
+    fill: var(--stone);
+    text-anchor: middle;
+    transition: fill 0.3s ease;
+    pointer-events: none;
+  }
+
+  /* Interaction States */
+  .node.interactive:hover circle:not(.node-pulse),
+  .node.interactive:focus-visible circle:not(.node-pulse) {
+    stroke: var(--wave-base);
+    stroke-width: 3;
+    transform: scale(1.1);
+  }
+
+  .node.interactive:focus-visible circle:not(.node-pulse) {
+    stroke: var(--wave-deep);
+  }
+
+  .node.completed circle:not(.node-pulse) {
+    fill: var(--wave-deep);
+    stroke: var(--wave-deep);
+  }
+
+  .node.completed text {
+    fill: var(--ink);
+  }
+
+  /* Node Pulsing */
+  .node-pulse {
+    fill: var(--wave-base);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .node.next-target .node-pulse {
+    animation: pulse 2s infinite cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  @keyframes pulse {
+    0% { transform: scale(0.5); opacity: 0.6; }
+    70% { transform: scale(1); opacity: 0; }
+    100% { transform: scale(1); opacity: 0; }
+  }
+
+  /* Shake Animation for Wrong Clicks */
+  .route-shake {
+    animation: shake 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+  }
+
+  @keyframes shake {
+    10%, 90% { transform: translate3d(-2px, 0, 0); }
+    20%, 80% { transform: translate3d(3px, 0, 0); }
+    30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+    40%, 60% { transform: translate3d(4px, 0, 0); }
+  }
+
+  /* Success State */
+  .route-success #return-home-btn {
+    animation: success-btn 2s ease infinite;
+    background: var(--wave-deep);
+    color: white;
+  }
+
+  @keyframes success-btn {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(75, 135, 151, 0); }
+    50% { box-shadow: 0 0 0 8px rgba(75, 135, 151, 0.2); }
+  }
+
+  .node-destination.completed circle:not(.node-pulse) {
+    fill: #2e7d32; /* Success green */
+    stroke: #2e7d32;
+    filter: drop-shadow(0 0 8px rgba(46, 125, 50, 0.4));
+  }
+
+  /* Reduced Motion */
+  @media (prefers-reduced-motion: reduce) {
+    .route-lines-active path,
+    .route-packet,
+    .node circle:not(.node-pulse) {
+      transition: none !important;
+    }
+    .node.next-target .node-pulse {
+      animation: none;
+      opacity: 0.2;
+      transform: scale(1);
+    }
+    .route-shake {
+      animation: none;
+    }
+    .route-success #return-home-btn {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  // Game Logic
+  const initRouteRepair = () => {
+    let currentState = 0; // 0 to 5
+    let isComplete = false;
+
+    const nodes = document.querySelectorAll('.node.interactive');
+    const packet = document.getElementById('packet');
+    const statusText = document.getElementById('game-status');
+    const resetBtn = document.getElementById('reset-route-btn');
+    const shell = document.querySelector('.route-repair-shell');
+
+    // Node coordinate map for packet movement
+    const coords: Record<string, { x: string; y: string }> = {
+      '0': { x: '60', y: '350' },
+      '1': { x: '120', y: '280' },
+      '2': { x: '220', y: '230' },
+      '3': { x: '140', y: '160' },
+      '4': { x: '240', y: '100' },
+      '5': { x: '175', y: '40' },
+    };
+
+    const updateVisuals = () => {
+      nodes.forEach(node => {
+        const id = node.getAttribute('data-id');
+        const isCorrect = node.getAttribute('data-correct') === 'true';
+        const connectedTo = node.getAttribute('data-connected-to');
+
+        // Reset classes
+        node.classList.remove('completed', 'next-target', 'route-shake');
+
+        if (isCorrect) {
+          const numId = parseInt(id || '0', 10);
+          if (numId <= currentState) {
+            node.classList.add('completed');
+          } else if (numId === currentState + 1) {
+            node.classList.add('next-target');
+          }
+        } else {
+          // Decoys are active if connected to current or previous state
+          if (connectedTo && parseInt(connectedTo, 10) <= currentState) {
+             node.classList.add('next-target');
+          }
+        }
+      });
+
+      // Update paths
+      for (let i = 1; i <= 5; i++) {
+        const path = document.getElementById(`line-${i}`) as SVGPathElement | null;
+        if (path) {
+          if (i <= currentState) {
+            path.style.strokeDashoffset = '0';
+          } else {
+            const dash = path.getAttribute('stroke-dasharray');
+            if (dash) path.style.strokeDashoffset = dash;
+          }
+        }
+      }
+
+      // Move packet
+      if (packet && coords[currentState]) {
+        packet.setAttribute('cx', coords[currentState].x);
+        packet.setAttribute('cy', coords[currentState].y);
+      }
+    };
+
+    const handleNodeClick = (node: Element) => {
+      if (isComplete) return;
+
+      const id = node.getAttribute('data-id');
+      const isCorrect = node.getAttribute('data-correct') === 'true';
+      const connectedTo = node.getAttribute('data-connected-to');
+
+      node.classList.remove('route-shake');
+
+      // Force reflow to restart animation if needed
+      void (node as HTMLElement).offsetWidth;
+
+      if (isCorrect) {
+        const numId = parseInt(id || '0', 10);
+        if (numId === currentState + 1) {
+          // Valid move
+          currentState = numId;
+
+          if (currentState === 5) {
+            isComplete = true;
+            if (statusText) statusText.textContent = 'Route restored. You’re back on a working path.';
+            if (shell) shell.classList.add('route-success');
+          } else {
+            if (statusText) statusText.textContent = `Node ${currentState} connected. Proceed to next node.`;
+          }
+          updateVisuals();
+        } else if (numId > currentState + 1) {
+          // Clicked too far ahead
+          node.classList.add('route-shake');
+          if (statusText) statusText.textContent = 'Broken route. Node not reachable yet.';
+        }
+      } else {
+        // Clicked a decoy
+        if (connectedTo && parseInt(connectedTo, 10) <= currentState) {
+          node.classList.add('route-shake');
+          if (statusText) statusText.textContent = 'Broken route. Try another node.';
+        } else {
+          node.classList.add('route-shake');
+        }
+      }
+    };
+
+    // Event Listeners
+    nodes.forEach(node => {
+      node.addEventListener('click', () => handleNodeClick(node));
+      node.addEventListener('keydown', (e) => {
+        const keyEvent = e as KeyboardEvent;
+        if (keyEvent.key === 'Enter' || keyEvent.key === ' ') {
+          e.preventDefault();
+          handleNodeClick(node);
+        }
+      });
+    });
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        currentState = 0;
+        isComplete = false;
+        if (statusText) statusText.textContent = 'Connect 404 to Home.';
+        if (shell) shell.classList.remove('route-success');
+        updateVisuals();
+      });
+    }
+
+    // Initial setup
+    updateVisuals();
+  };
+
+  // Run on page load and astro page transitions
+  initRouteRepair();
+  document.addEventListener('astro:page-load', initRouteRepair);
+</script>

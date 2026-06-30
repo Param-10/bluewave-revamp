@@ -24,10 +24,17 @@
     particleCanvas instanceof HTMLCanvasElement
   ) {
     const context = particleCanvas.getContext('2d', { alpha: true });
-    const connectionDistance = 112;
-    const connectionDistanceSq = connectionDistance * connectionDistance;
-    const pointerDistance = 168;
-    const pointerDistanceSq = pointerDistance * pointerDistance;
+
+    // Performance tuning variables
+    let performanceQuality: 'high' | 'medium' | 'low' = 'high';
+    let maxConnectionsPerParticle = 2;
+    let particleCountFactor = 1.0;
+
+    let connectionDistance = 112;
+    let connectionDistanceSq = connectionDistance * connectionDistance;
+    let pointerDistance = 168;
+    let pointerDistanceSq = pointerDistance * pointerDistance;
+
     const scrollUpdateMs = 56;
     const scrollIdleMs = 220;
     let width = 0;
@@ -62,6 +69,16 @@
     let scrollWriteTimer = 0;
     let scrollIdleTimer = 0;
 
+    // Visibility observer variables
+    let isElementVisible = true;
+
+    // Rolling FPS metrics
+    let lastFrameTime = 0;
+    const frameTimes: number[] = [];
+    const frameWindowSize = 60;
+    let frameSkipTick = 0;
+    let warmUpFrames = 180;
+
     const clamp = (value: number, min: number, max: number) =>
       Math.min(max, Math.max(min, value));
 
@@ -70,7 +87,11 @@
 
     const getAdaptiveDpr = () => {
       const baseDpr = window.devicePixelRatio || 1;
-      return isCoarse() ? Math.min(baseDpr, 1) : Math.min(baseDpr, 1.5);
+      let cap = 1.5;
+      if (performanceQuality === 'low') {
+        cap = 1.0;
+      }
+      return isCoarse() ? Math.min(baseDpr, 1) : Math.min(baseDpr, cap);
     };
 
     const syncScrollStrength = () => {
@@ -107,10 +128,10 @@
 
     const particleTarget = () => {
       const area = width * height;
-      if (isCoarse()) {
-        return Math.round(clamp(area / 26000, 28, 45));
-      }
-      return Math.round(clamp(area / 16000, 70, 95));
+      const baseCount = isCoarse()
+        ? Math.round(clamp(area / 26000, 28, 45))
+        : Math.round(clamp(area / 16000, 70, 95));
+      return Math.round(baseCount * particleCountFactor);
     };
 
     const createParticle = () => {
@@ -194,7 +215,16 @@
     };
 
     const drawParticleConnections = () => {
-      if (!context || isCoarse() || isReduced() || isScrolling || particles.length < 2) return;
+      if (
+        !context ||
+        isCoarse() ||
+        isReduced() ||
+        isScrolling ||
+        particles.length < 2 ||
+        maxConnectionsPerParticle <= 0
+      ) {
+        return;
+      }
 
       const grid = buildParticleGrid();
       context.lineWidth = 1;
@@ -232,7 +262,7 @@
               context.stroke();
 
               drawn += 1;
-              if (drawn >= 2) break neighborScan;
+              if (drawn >= maxConnectionsPerParticle) break neighborScan;
             }
           }
         }
@@ -287,7 +317,89 @@
       context.restore();
     };
 
-    const animate = () => {
+    const adjustQualityLevel = () => {
+      if (performanceQuality === 'high') {
+        particleCountFactor = 1.0;
+        maxConnectionsPerParticle = 2;
+        connectionDistance = 112;
+        pointerDistance = 168;
+      } else if (performanceQuality === 'medium') {
+        particleCountFactor = 0.7;
+        maxConnectionsPerParticle = 1;
+        connectionDistance = 90;
+        pointerDistance = 130;
+      } else if (performanceQuality === 'low') {
+        particleCountFactor = 0.45;
+        maxConnectionsPerParticle = 0; // Disable connection drawing completely
+        connectionDistance = 0;
+        pointerDistance = 100;
+      }
+      connectionDistanceSq = connectionDistance * connectionDistance;
+      pointerDistanceSq = pointerDistance * pointerDistance;
+
+      dpr = getAdaptiveDpr();
+      particleCanvas.width = Math.floor(width * dpr);
+      particleCanvas.height = Math.floor(height * dpr);
+
+      const targetLength = particleTarget();
+      if (particles.length > targetLength) {
+        particles = particles.slice(0, targetLength);
+      } else {
+        while (particles.length < targetLength) {
+          particles.push(createParticle());
+        }
+      }
+    };
+
+    const measureFps = (timestamp: number) => {
+      if (warmUpFrames > 0) {
+        warmUpFrames--;
+        lastFrameTime = timestamp;
+        return;
+      }
+      if (!lastFrameTime) {
+        lastFrameTime = timestamp;
+        return;
+      }
+      const delta = timestamp - lastFrameTime;
+      lastFrameTime = timestamp;
+
+      if (delta < 250) {
+        frameTimes.push(delta);
+        if (frameTimes.length > frameWindowSize) {
+          frameTimes.shift();
+        }
+      }
+
+      if (frameTimes.length === frameWindowSize) {
+        const avgFrameTime = frameTimes.reduce((a, b) => a + b, 0) / frameTimes.length;
+        const currentFps = 1000 / avgFrameTime;
+
+        let targetQuality: 'high' | 'medium' | 'low' = 'high';
+        if (currentFps < 35) {
+          targetQuality = 'low';
+        } else if (currentFps < 50) {
+          targetQuality = 'medium';
+        }
+
+        if (targetQuality !== performanceQuality) {
+          performanceQuality = targetQuality;
+          adjustQualityLevel();
+        }
+      }
+    };
+
+    const animate = (timestamp: number) => {
+      measureFps(timestamp);
+
+      if (performanceQuality === 'low') {
+        frameSkipTick++;
+        if (frameSkipTick % 2 !== 0) {
+          animationFrame = window.requestAnimationFrame(animate);
+          return;
+        }
+      }
+
       drawParticles();
       animationFrame = window.requestAnimationFrame(animate);
     };
@@ -317,22 +429,42 @@
         animationFrame = 0;
       }
       context?.clearRect(0, 0, particleCanvas.width, particleCanvas.height);
+      lastFrameTime = 0;
+      frameTimes.length = 0;
     };
 
     const startAnimation = () => {
       stopAnimation();
-      if (!isReduced()) {
+      const isPaused = isReduced() || document.hidden || !isElementVisible;
+      if (!isPaused) {
         animationFrame = window.requestAnimationFrame(animate);
       }
     };
 
-    const handleVisibility = () => {
-      if (document.hidden) {
+    const updateEffectsState = () => {
+      const isPaused = isReduced() || document.hidden || !isElementVisible;
+      if (isPaused) {
+        document.documentElement.setAttribute('data-effects-paused', 'true');
         stopAnimation();
       } else {
+        document.documentElement.removeAttribute('data-effects-paused');
         startAnimation();
       }
     };
+
+    const handleVisibility = () => {
+      updateEffectsState();
+    };
+
+    // IntersectionObserver to pause when the background moves out of range
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        isElementVisible = entry.isIntersecting;
+        updateEffectsState();
+      });
+    }, { threshold: 0 });
+
+    observer.observe(atmosphereRoot);
 
     window.addEventListener('pointermove', (event) => {
       if (isReduced() || isCoarse()) return;
@@ -342,19 +474,21 @@
     window.addEventListener('resize', scheduleResize);
     window.addEventListener('scroll', handleScroll, { passive: true });
     document.addEventListener('visibilitychange', handleVisibility);
+
     reducedMotionQuery.addEventListener('change', () => {
       if (isReduced()) {
         isScrolling = false;
         atmosphereRoot.classList.remove('is-scrolling');
       }
-      startAnimation();
+      updateEffectsState();
     });
+
     coarsePointerQuery.addEventListener('change', () => {
       resizeCanvas();
-      startAnimation();
+      updateEffectsState();
     });
 
     resizeCanvas();
-    startAnimation();
+    updateEffectsState();
   }
 </script>

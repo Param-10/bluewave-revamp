@@ -269,6 +269,78 @@ export const industryDescriptions: Record<string, string> = {
   Recruitment: 'Hiring workflow platforms, candidate process support, and scalable operational execution.',
 };
 
+export const industryPageContent = {
+  hero: {
+    eyebrow: 'Industries',
+    title: 'Industry contexts for software, integration, and support work.',
+    intro:
+      'CoEfficient has worked across practical business environments where systems need reliable workflows, data-aware handling, and clear support handoff.',
+  },
+  clusters: [
+    {
+      eyebrow: 'Customer systems',
+      title: 'Communication and customer systems',
+      summary:
+        'Customer-facing and communication-heavy environments need clear workflow visibility, reliable information flow, and support paths that do not get scattered across teams.',
+      industries: ['Communications', 'CRM', 'Sales Force', 'Recruitment'],
+      considerations: ['Workflow visibility', 'Customer data flow', 'Support handoff'],
+    },
+    {
+      eyebrow: 'Business operations',
+      title: 'Financial and business operations',
+      summary:
+        'Business process domains rely on accurate data movement, practical reporting, and systems that can be maintained as operating needs change.',
+      industries: ['Finance / Equity and Stocks', 'Retail', 'Human Resource'],
+      considerations: ['Data handling', 'Process clarity', 'Operational reporting'],
+    },
+    {
+      eyebrow: 'Life sciences',
+      title: 'Healthcare and life sciences',
+      summary:
+        'Health-oriented and process-sensitive contexts call for careful requirements, disciplined change, and stronger attention to information handling.',
+      industries: ['Healthcare', 'Bio-Medicine', 'Pharmaceutical'],
+      considerations: ['Sensitive information', 'Quality checks', 'Controlled change'],
+    },
+  ],
+  context: {
+    eyebrow: 'Domain context',
+    title: 'How domain context changes the work.',
+    intro:
+      'The sector does not need to become a long catalog. It mainly shapes the questions that should be answered before build, integration, or support work expands.',
+    points: [
+      {
+        title: 'Scope definition',
+        summary:
+          'Domain workflows clarify what needs to be built, integrated, maintained, or supported.',
+      },
+      {
+        title: 'Data handling',
+        summary:
+          'Sensitive information requires clear rules for access, storage, and transfer.',
+      },
+      {
+        title: 'Integration planning',
+        summary:
+          'Existing systems and handoff points are identified before implementation expands.',
+      },
+      {
+        title: 'Support readiness',
+        summary:
+          'Teams need documentation, checkpoints, and clear ownership after release.',
+      },
+    ],
+  },
+  cta: {
+    title: 'Need software support for a specific domain?',
+    text:
+      'Share the domain context, systems involved, and project objectives to discuss a suitable engagement approach.',
+    primaryHref: '/contact/',
+    primaryLabel: 'Talk to CoEfficient',
+    secondaryHref: '/services/',
+    secondaryLabel: 'View services',
+  },
+} as const;
+
 export const processPillars: ProcessPillar[] = [
   {
     title: 'Iterative Delivery',
@@ -322,11 +394,77 @@ export const clients = [
   'Blankx',
 ];
 
-export const aboutNarrative = [
-  'CoEfficient Software Systems Pvt Ltd was established in 2013 as a software development and consulting company with a delivery base in Mumbai, India.',
-  'The company positions itself as an export-oriented technology services organization supporting offshore and distributed delivery engagements.',
-  'Its legacy messaging emphasizes practical partnership, transparent project communication, and business-aligned engineering execution.',
-];
+export const aboutPageContent = {
+  hero: {
+    eyebrow: 'About CoEfficient',
+    title: 'A Mumbai-based software partner for build, integration, and support.',
+    intro:
+      'CoEfficient brings software consultancy, application development, integration, and project coordination together for clients that need offshore capability with clear scope, steady communication, and protected project assets.',
+  },
+  snapshot: [
+    {
+      label: 'Founded',
+      title: 'Established in Mumbai in 2013',
+      summary:
+        'Formed as an export-oriented software consultancy and application development company.',
+    },
+    {
+      label: 'Work model',
+      title: 'Built for distributed engagements',
+      summary:
+        'Designed for projects where scope, communication, and handoff need to stay coordinated across locations.',
+    },
+    {
+      label: 'Technical range',
+      title: 'Application and integration experience',
+      summary:
+        'Work has included application development, integration, communications systems, and reliability-sensitive software.',
+    },
+    {
+      label: 'Project protection',
+      title: 'Client assets handled with care',
+      summary:
+        'Data, intellectual property, technology, and source code are treated as protected assets throughout the engagement.',
+    },
+  ],
+  principles: {
+    eyebrow: 'Operating principles',
+    title: 'How engagements stay controlled.',
+    intro:
+      'The work is organized around clear access, documented decisions, and practical handoff discipline.',
+    items: [
+      {
+        title: 'Clear channels',
+        summary:
+          'Queries, decisions, and handoffs move through defined communication paths instead of scattered updates.',
+      },
+      {
+        title: 'Documented work',
+        summary:
+          'Requirements, changes, and implementation notes stay visible enough to reduce ambiguity during delivery.',
+      },
+      {
+        title: 'Protected assets',
+        summary:
+          'Client data, source code, and technical material are handled as project assets, not loose attachments.',
+      },
+      {
+        title: 'Practical execution',
+        summary:
+          'The focus stays on usable applications, maintainable integrations, and supportable systems.',
+      },
+    ],
+  },
+  cta: {
+    title: 'Need a software partner for build, integration, or support?',
+    text:
+      'Share the current scope, systems, and support expectations so CoEfficient can discuss the right engagement model.',
+    primaryHref: '/contact/',
+    primaryLabel: 'Contact CoEfficient',
+    secondaryHref: '/services/',
+    secondaryLabel: 'Review services',
+  },
+} as const;
 
 export const contacts = {
   sales: 'sales@coefficientindia.com',

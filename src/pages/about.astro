@@ -2,67 +2,164 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CTASection from '../components/CTASection.astro';
 import PageHeader from '../components/PageHeader.astro';
-import { aboutNarrative, siteMeta } from '../data/company';
+import { aboutPageContent } from '../data/company';
+
+const { hero, snapshot, principles, cta } = aboutPageContent;
 ---
 
 <BaseLayout
   title="About"
   description="Learn about CoEfficient Software Systems Pvt Ltd and its delivery philosophy."
 >
-  <PageHeader
-    eyebrow="About CoEfficient"
-    title="A software development and consulting partner with a practical execution focus."
-    intro="CoEfficient's source profile highlights technology consulting and software delivery for global clients, with operations rooted in Mumbai, India."
-  />
+  <PageHeader eyebrow={hero.eyebrow} title={hero.title} intro={hero.intro} />
 
-  <section class="container mt-14 grid gap-5 lg:grid-cols-3">
-    {
-      aboutNarrative.map((point, index) => (
-        <article class="glass-card-static">
-          <span class="index-token">{String(index + 1).padStart(2, '0')}</span>
-          <p class="body-large mt-5">{point}</p>
-        </article>
-      ))
-    }
+  <section class="container mt-12">
+    <div class="about-snapshot-grid">
+      {
+        snapshot.map((item) => (
+          <article class="glass-card about-snapshot-card" data-liquid-glass>
+            <span class="about-card-label">{item.label}</span>
+            <h2>{item.title}</h2>
+            <p>{item.summary}</p>
+          </article>
+        ))
+      }
+    </div>
   </section>
 
-  <section class="container section-space grid gap-5 lg:grid-cols-[1.12fr_0.88fr]">
-    <article class="liquid-panel" data-liquid-glass>
-      <p class="section-kicker">Operating principles</p>
-      <h2 class="mt-4 text-4xl font-medium leading-tight">Clear communication, documented control, and protected delivery handoff.</h2>
-      <ul class="mt-8 grid gap-4 text-sm leading-relaxed text-stone sm:grid-cols-2">
-        <li class="feature-rail-item"><span class="status-dot mt-2 !h-1.5 !w-1.5"></span><span>Business-level communication before detailed implementation commitments.</span></li>
-        <li class="feature-rail-item"><span class="status-dot mt-2 !h-1.5 !w-1.5"></span><span>Transparent project structures designed to reduce execution ambiguity.</span></li>
-        <li class="feature-rail-item"><span class="status-dot mt-2 !h-1.5 !w-1.5"></span><span>Iterative planning and delivery to absorb evolving requirements.</span></li>
-        <li class="feature-rail-item"><span class="status-dot mt-2 !h-1.5 !w-1.5"></span><span>Source-stated emphasis on IPR protection and controlled access.</span></li>
-      </ul>
-    </article>
-
-    <article class="glass-card-static">
-      <p class="section-kicker">Company details</p>
-      <dl class="mt-6 grid gap-5 text-sm text-stone">
-        <div>
-          <dt class="font-system text-xs font-bold uppercase tracking-wide text-smoke">Legal name</dt>
-          <dd class="mt-1 text-xl font-semibold text-ink">{siteMeta.legalName}</dd>
+  <section class="container section-space">
+    <div class="about-control-grid">
+      <article class="liquid-panel" data-liquid-glass data-no-reveal>
+        <p class="section-kicker">{principles.eyebrow}</p>
+        <h2 class="section-title mt-4">{principles.title}</h2>
+        <p class="body-large mt-5 max-w-2xl">{principles.intro}</p>
+        <div class="about-principle-list">
+          {
+            principles.items.map((item) => (
+              <article class="about-principle-row">
+                <span class="status-dot mt-2 !h-1.5 !w-1.5" />
+                <div>
+                  <h3>{item.title}</h3>
+                  <p>{item.summary}</p>
+                </div>
+              </article>
+            ))
+          }
         </div>
-        <div>
-          <dt class="font-system text-xs font-bold uppercase tracking-wide text-smoke">Established</dt>
-          <dd class="mt-1 text-xl font-semibold text-ink">{siteMeta.foundedYear}</dd>
-        </div>
-        <div>
-          <dt class="font-system text-xs font-bold uppercase tracking-wide text-smoke">Primary location</dt>
-          <dd class="mt-1 text-xl font-semibold text-ink">{siteMeta.city}</dd>
-        </div>
-      </dl>
-    </article>
+      </article>
+    </div>
   </section>
 
   <CTASection
-    title="Need to evaluate team fit and delivery model?"
-    text="Share your current architecture context and expected engagement shape."
-    primaryHref="/contact/"
-    primaryLabel="Contact CoEfficient"
-    secondaryHref="/services/"
-    secondaryLabel="Review services"
+    title={cta.title}
+    text={cta.text}
+    primaryHref={cta.primaryHref}
+    primaryLabel={cta.primaryLabel}
+    secondaryHref={cta.secondaryHref}
+    secondaryLabel={cta.secondaryLabel}
   />
 </BaseLayout>
+
+<style>
+  .about-snapshot-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .about-snapshot-card {
+    min-height: 12.5rem;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .about-card-label {
+    width: fit-content;
+    border-radius: 999px;
+    border: 1px solid rgba(75, 135, 151, 0.14);
+    background: rgba(255, 253, 248, 0.58);
+    color: var(--wave-deep);
+    font-family: "Geist Sans", ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1;
+    padding: 0.48rem 0.72rem;
+    text-transform: uppercase;
+  }
+
+  .about-snapshot-card h2 {
+    margin-top: 1.25rem;
+    color: var(--text-primary);
+    font-size: clamp(1.25rem, 1.65vw, 1.52rem);
+    font-weight: 560;
+    letter-spacing: -0.01em;
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+
+  .about-snapshot-card p {
+    margin-top: auto;
+    padding-top: 1.5rem;
+    color: var(--text-secondary);
+    font-size: 0.98rem;
+    line-height: 1.62;
+  }
+
+  .about-control-grid {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 58rem;
+    margin-inline: auto;
+  }
+
+  .about-principle-list {
+    display: grid;
+    gap: 0.9rem;
+    margin-top: 2rem;
+  }
+
+  .about-principle-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.9rem;
+    border-radius: 1.05rem;
+    border: 1px solid rgba(78, 74, 66, 0.1);
+    background: rgba(255, 253, 248, 0.38);
+    padding: 1rem;
+  }
+
+  .about-principle-row h3 {
+    color: var(--text-primary);
+    font-size: 1.02rem;
+    font-weight: 650;
+    line-height: 1.25;
+  }
+
+  .about-principle-row p {
+    margin-top: 0.3rem;
+    color: var(--text-secondary);
+    font-size: 0.96rem;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 1023px) {
+    .about-snapshot-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .about-snapshot-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .about-snapshot-card {
+      min-height: auto;
+    }
+
+    .about-snapshot-card p {
+      margin-top: 0;
+    }
+  }
+</style>

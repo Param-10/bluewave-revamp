@@ -12,6 +12,6 @@ const centered = align === 'center';
 
 <div class:list={[centered ? 'mx-auto max-w-3xl text-center' : 'max-w-3xl']}>
   {eyebrow && <p class="section-kicker">{eyebrow}</p>}
-  <h2 class="mt-4 text-4xl font-medium leading-tight sm:text-5xl">{title}</h2>
+  <h2 class="section-title mt-4">{title}</h2>
   {intro && <p class:list={['body-large mt-5 max-w-2xl', centered && 'mx-auto']}>{intro}</p>}
 </div>

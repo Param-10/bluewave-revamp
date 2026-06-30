@@ -2,56 +2,204 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CTASection from '../components/CTASection.astro';
 import PageHeader from '../components/PageHeader.astro';
-import { industries, industryDescriptions } from '../data/company';
+import { industryPageContent } from '../data/company';
+
+const { hero, clusters, context, cta } = industryPageContent;
 ---
 
 <BaseLayout
   title="Industries"
   description="CoEfficient industry exposure spans communications, finance, healthcare, retail, pharmaceutical, CRM, HR, sales, and recruitment domains."
 >
-  <PageHeader
-    eyebrow="Industries"
-    title="Domain exposure across regulated and customer-facing environments."
-    intro="CoEfficient source content references work in multiple sectors where reliability, data handling, and delivery continuity matter."
-  />
+  <PageHeader eyebrow={hero.eyebrow} title={hero.title} intro={hero.intro} />
 
-  <section class="container mt-14">
-    <ul class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+  <section class="container mt-12">
+    <div class="industry-cluster-grid">
       {
-        industries.map((industry) => (
-          <li class="glass-card-static">
-            <div class="flex items-center gap-3">
-              <span class="status-dot !h-1.5 !w-1.5"></span>
-              <h2 class="text-2xl font-medium leading-tight">{industry}</h2>
+        clusters.map((cluster) => (
+          <article class="glass-card industry-cluster-card" data-liquid-glass>
+            <div class="industry-cluster-copy">
+              <h2>{cluster.title}</h2>
+              <p>{cluster.summary}</p>
             </div>
-            <p class="mt-4 text-sm leading-relaxed text-stone">
-              {industryDescriptions[industry] ?? 'Delivery support aligned to business context, process requirements, and implementation timelines.'}
-            </p>
-          </li>
+
+            <div class="industry-cluster-meta">
+              <div class="industry-consideration-row" aria-label={`${cluster.title} delivery considerations`}>
+                {cluster.considerations.map((consideration) => (
+                  <span>
+                    <span class="status-dot !h-1.5 !w-1.5" />
+                    {consideration}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </article>
         ))
       }
-    </ul>
+    </div>
   </section>
 
   <section class="container section-space">
-    <article class="liquid-panel" data-liquid-glass>
-      <p class="section-kicker">Delivery use</p>
-      <h2 class="mt-4 max-w-4xl text-4xl font-medium leading-tight">Vertical context shapes scope, integration, communication, and change control.</h2>
-      <ul class="mt-8 grid gap-4 text-sm leading-relaxed text-stone sm:grid-cols-2">
-        <li class="feature-rail-item"><span class="status-dot mt-2 !h-1.5 !w-1.5"></span><span>Process and compliance expectations are mapped early.</span></li>
-        <li class="feature-rail-item"><span class="status-dot mt-2 !h-1.5 !w-1.5"></span><span>Integration requirements are scoped before implementation scale-up.</span></li>
-        <li class="feature-rail-item"><span class="status-dot mt-2 !h-1.5 !w-1.5"></span><span>Communication rhythm is aligned to stakeholder and operational cadence.</span></li>
-        <li class="feature-rail-item"><span class="status-dot mt-2 !h-1.5 !w-1.5"></span><span>Delivery checkpoints are structured to support visibility and controlled change.</span></li>
-      </ul>
+    <article class="liquid-panel industry-context-panel" data-liquid-glass>
+      <div class="industry-context-heading">
+        <p class="section-kicker">{context.eyebrow}</p>
+        <h2>{context.title}</h2>
+        <p>{context.intro}</p>
+      </div>
+
+      <div class="industry-context-grid">
+        {
+          context.points.map((point) => (
+            <article class="industry-context-item">
+              <h3>{point.title}</h3>
+              <p>{point.summary}</p>
+            </article>
+          ))
+        }
+      </div>
     </article>
   </section>
 
   <CTASection
-    title="Looking for delivery support in your sector?"
-    text="Share your domain context and project objectives to discuss a suitable engagement approach."
-    primaryHref="/contact/"
-    primaryLabel="Talk to CoEfficient"
-    secondaryHref="/services/"
-    secondaryLabel="View services"
+    title={cta.title}
+    text={cta.text}
+    primaryHref={cta.primaryHref}
+    primaryLabel={cta.primaryLabel}
+    secondaryHref={cta.secondaryHref}
+    secondaryLabel={cta.secondaryLabel}
   />
 </BaseLayout>
+
+<style>
+  .industry-cluster-grid {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .industry-cluster-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 2.25rem 2rem;
+  }
+
+  .industry-cluster-copy h2 {
+    color: var(--text-primary);
+    font-size: clamp(1.5rem, 1.85vw, 1.95rem);
+    font-weight: 520;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  .industry-cluster-copy p {
+    margin-top: 1rem;
+    color: var(--text-secondary);
+    font-size: clamp(0.92rem, 1vw, 1rem);
+    line-height: 1.6;
+  }
+
+  .industry-cluster-meta {
+    margin-top: auto;
+  }
+
+  .industry-consideration-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+  }
+
+  .industry-consideration-row span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--text-secondary);
+    font-size: 0.76rem;
+    font-weight: 620;
+    line-height: 1.25;
+  }
+
+  .industry-context-panel {
+    display: grid;
+    gap: clamp(1.5rem, 4vw, 3rem);
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .industry-context-heading h2 {
+    margin-top: 0.9rem;
+    max-width: 14ch;
+    color: var(--text-primary);
+    font-size: clamp(2rem, 2.75vw, 2.85rem);
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: 1.09;
+    text-wrap: balance;
+  }
+
+  .industry-context-heading p:not(.section-kicker) {
+    margin-top: 1rem;
+    max-width: 36rem;
+    color: var(--text-secondary);
+    font-size: clamp(0.98rem, 1.1vw, 1.06rem);
+    line-height: 1.62;
+  }
+
+  .industry-context-grid {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .industry-context-item {
+    min-height: 8rem;
+    border-radius: 1rem;
+    border: 1px solid rgba(78, 74, 66, 0.1);
+    background: rgba(255, 253, 248, 0.38);
+    padding: 1rem;
+  }
+
+  .industry-context-item h3 {
+    color: var(--text-primary);
+    font-size: 1rem;
+    font-weight: 680;
+    line-height: 1.2;
+  }
+
+  .industry-context-item p {
+    margin-top: 0.62rem;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  @media (max-width: 1023px) {
+    .industry-cluster-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .industry-context-panel {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .industry-cluster-grid {
+      gap: 1rem;
+    }
+
+    .industry-cluster-card {
+      padding: 1.75rem 1.5rem;
+    }
+
+    .industry-context-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .industry-context-item {
+      min-height: auto;
+    }
+  }
+</style>
