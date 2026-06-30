@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import CTASection from '../components/CTASection.astro';
 import PageHeader from '../components/PageHeader.astro';
 import { careerRoles, contacts } from '../data/company';
 ---
@@ -48,12 +47,4 @@ import { careerRoles, contacts } from '../data/company';
     }
   </section>
 
-  <CTASection
-    title="Interested in joining the team?"
-    text="Send your profile and preferred role area to begin the conversation."
-    primaryHref={`mailto:${contacts.careers}?subject=Application for Career Opportunities`}
-    primaryLabel="Email careers team"
-    secondaryHref="/about/"
-    secondaryLabel="Learn about CoEfficient"
-  />
 </BaseLayout>

@@ -1,472 +1,936 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { withBase } from '../utils/urls';
+
+type RouteNode = {
+  id: string;
+  label: string;
+  x: number;
+  y: number;
+  aria: string;
+  step?: number;
+  decoy?: boolean;
+};
+
+const routeNodes: RouteNode[] = [
+  { id: 'start', label: '404', x: 14, y: 72, step: 0, aria: 'Route start: 404' },
+  { id: 'scope', label: 'Scope', x: 27, y: 55, step: 1, aria: 'Advance route to Scope' },
+  { id: 'build', label: 'Build', x: 47, y: 72, step: 2, aria: 'Advance route to Build' },
+  { id: 'integrate', label: 'Integrate', x: 55, y: 45, step: 3, aria: 'Advance route to Integrate' },
+  { id: 'support', label: 'Support', x: 74, y: 48, step: 4, aria: 'Advance route to Support' },
+  { id: 'home', label: 'Home', x: 88, y: 24, step: 5, aria: 'Advance route to Home' },
+  { id: 'missing-file', label: 'Missing file', x: 22, y: 28, decoy: true, aria: 'Blocked route: Missing file' },
+  { id: 'dead-link', label: 'Dead link', x: 83, y: 75, decoy: true, aria: 'Blocked route: Dead link' },
+];
 ---
 
 <BaseLayout title="Page Not Found" description="The page you requested could not be found.">
-  <section class="container flex min-h-[75vh] flex-col items-center justify-center py-20">
-    <div class="route-repair-shell liquid-panel glass-card w-full max-w-5xl" data-liquid-glass>
-
-      <div class="route-repair-layout">
-        <!-- Left Column: Content & CTAs -->
-        <div class="route-repair-content">
-          <p class="section-kicker">404 &middot; Route missing</p>
-          <h1 class="section-title mt-4">This route didn&rsquo;t resolve.</h1>
-          <p class="body-large mt-5 text-stone">
-            The page you requested is not available. Repair the route below, or jump back to a working path.
-          </p>
-
-          <div class="mt-8 flex flex-col sm:flex-row gap-4">
-            <a href={withBase('/')} class="btn btn-primary" id="return-home-btn">
-              Return home
-            </a>
-            <a href={withBase('/services/')} class="btn btn-secondary glass-btn">
-              View services
-            </a>
-            <a href={withBase('/contact/')} class="btn btn-secondary glass-btn">
-              Contact CoEfficient
-            </a>
+  <section class="container not-found-section">
+    <div class="route-repair-shell liquid-panel" data-liquid-glass>
+      <section class="route-game-card" aria-labelledby="route-game-title">
+        <div class="route-game-header">
+          <div>
+            <p class="route-game-kicker">Route repair</p>
+            <h2 id="route-game-title">Drag the packet to the next handoff.</h2>
           </div>
-
-          <div class="route-status-panel mt-10">
-            <h2 class="text-sm font-semibold uppercase tracking-widest text-wave-deep mb-2">Route repair</h2>
-            <div
-              id="game-status"
-              class="status-text text-sm text-stone min-h-[2.5rem]"
-              aria-live="polite"
-              role="status"
-            >
-              Connect 404 to Home.
-            </div>
-            <button id="reset-route-btn" class="mt-2 text-xs font-semibold underline decoration-wave/30 underline-offset-4 hover:text-ink text-stone transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-wave-deep">
-              Reset route
-            </button>
-          </div>
+          <button class="route-reset" id="reset-route-btn" type="button">
+            Reset
+          </button>
         </div>
 
-        <!-- Right Column: Game Board -->
-        <div class="route-repair-board">
-          <div class="board-background"></div>
-          <svg class="route-svg" viewBox="0 0 350 400" preserveAspectRatio="xMidYMid meet" aria-label="Interactive route repair puzzle">
+        <p id="route-game-instruction" class="route-game-instruction">
+          Drag the packet to the next highlighted node, or select the highlighted node with the keyboard.
+        </p>
 
-            <!-- Base Lines (Faint) -->
-            <g class="route-lines-base">
-              <path d="M 60 350 L 120 280" />
-              <path d="M 120 280 L 220 230" />
-              <path d="M 220 230 L 140 160" />
-              <path d="M 140 160 L 240 100" />
-              <path d="M 240 100 L 175 40" />
-
-              <!-- Decoy lines -->
-              <path d="M 120 280 L 250 320" />
-              <path d="M 220 230 L 60 180" />
-              <path d="M 140 160 L 300 140" />
+        <div
+          class="route-map"
+          data-route-map
+          data-home-href={withBase('/')}
+          style="--packet-x: 14%; --packet-y: 72%;"
+          aria-describedby="route-game-instruction game-status"
+          aria-label="Route repair puzzle"
+        >
+          <svg class="route-trace" viewBox="0 0 100 90" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="routeTraceGradient" x1="0" x2="1" y1="1" y2="0">
+                <stop offset="0" stop-color="#356d7c" />
+                <stop offset="0.62" stop-color="#4b8797" />
+                <stop offset="1" stop-color="#5b678f" />
+              </linearGradient>
+            </defs>
+            <g class="route-future-lines">
+              <path d="M14 72 L27 55 L47 72 L55 45 L74 48 L88 24" />
             </g>
-
-            <!-- Active Lines (Revealed on progression) -->
-            <g class="route-lines-active">
-              <path id="line-1" d="M 60 350 L 120 280" stroke-dasharray="100" stroke-dashoffset="100" />
-              <path id="line-2" d="M 120 280 L 220 230" stroke-dasharray="120" stroke-dashoffset="120" />
-              <path id="line-3" d="M 220 230 L 140 160" stroke-dasharray="110" stroke-dashoffset="110" />
-              <path id="line-4" d="M 140 160 L 240 100" stroke-dasharray="120" stroke-dashoffset="120" />
-              <path id="line-5" d="M 240 100 L 175 40" stroke-dasharray="90" stroke-dashoffset="90" />
+            <g class="route-decoy-lines">
+              <path d="M27 55 L22 28" />
+              <path d="M74 48 L83 75" />
             </g>
-
-            <!-- The Packet -->
-            <circle id="packet" class="route-packet" cx="60" cy="350" r="4" />
-
-            <!-- Nodes -->
-            <g class="route-nodes">
-              <!-- Start Node -->
-              <g class="node node-start completed" transform="translate(60, 350)">
-                <circle cx="0" cy="0" r="6" />
-                <text x="0" y="20">404</text>
-              </g>
-
-              <!-- Valid Nodes -->
-              <g class="node interactive" data-id="1" data-correct="true" role="button" tabindex="0" aria-label="Route node: Scope" transform="translate(120, 280)">
-                <circle cx="0" cy="0" r="6" />
-                <circle class="node-pulse" cx="0" cy="0" r="14" />
-                <text x="-15" y="-12" text-anchor="end">Scope</text>
-              </g>
-
-              <g class="node interactive" data-id="2" data-correct="true" role="button" tabindex="0" aria-label="Route node: Build" transform="translate(220, 230)">
-                <circle cx="0" cy="0" r="6" />
-                <circle class="node-pulse" cx="0" cy="0" r="14" />
-                <text x="15" y="4" text-anchor="start">Build</text>
-              </g>
-
-              <g class="node interactive" data-id="3" data-correct="true" role="button" tabindex="0" aria-label="Route node: Integrate" transform="translate(140, 160)">
-                <circle cx="0" cy="0" r="6" />
-                <circle class="node-pulse" cx="0" cy="0" r="14" />
-                <text x="-15" y="4" text-anchor="end">Integrate</text>
-              </g>
-
-              <g class="node interactive" data-id="4" data-correct="true" role="button" tabindex="0" aria-label="Route node: Support" transform="translate(240, 100)">
-                <circle cx="0" cy="0" r="6" />
-                <circle class="node-pulse" cx="0" cy="0" r="14" />
-                <text x="15" y="4" text-anchor="start">Support</text>
-              </g>
-
-              <g class="node interactive node-destination" data-id="5" data-correct="true" role="button" tabindex="0" aria-label="Route node: Home" transform="translate(175, 40)">
-                <circle cx="0" cy="0" r="8" />
-                <circle class="node-pulse" cx="0" cy="0" r="18" />
-                <text x="0" y="-18">Home</text>
-              </g>
-
-              <!-- Decoy Nodes -->
-              <g class="node interactive decoy" data-id="d1" data-correct="false" data-connected-to="1" role="button" tabindex="0" aria-label="Dead link node" transform="translate(250, 320)">
-                <circle cx="0" cy="0" r="5" />
-                <text x="12" y="4" text-anchor="start">Dead link</text>
-              </g>
-
-              <g class="node interactive decoy" data-id="d2" data-correct="false" data-connected-to="2" role="button" tabindex="0" aria-label="Missing file node" transform="translate(60, 180)">
-                <circle cx="0" cy="0" r="5" />
-                <text x="-12" y="4" text-anchor="end">Missing file</text>
-              </g>
-
-              <g class="node interactive decoy" data-id="d3" data-correct="false" data-connected-to="3" role="button" tabindex="0" aria-label="Old route node" transform="translate(300, 140)">
-                <circle cx="0" cy="0" r="5" />
-                <text x="12" y="4" text-anchor="start">Old route</text>
-              </g>
+            <g class="route-active-lines">
+              <path data-route-segment="1" pathLength="1" d="M14 72 L27 55" />
+              <path data-route-segment="2" pathLength="1" d="M27 55 L47 72" />
+              <path data-route-segment="3" pathLength="1" d="M47 72 L55 45" />
+              <path data-route-segment="4" pathLength="1" d="M55 45 L74 48" />
+              <path data-route-segment="5" pathLength="1" d="M74 48 L88 24" />
             </g>
+            <line class="route-drag-line" data-route-drag-line x1="14" y1="72" x2="14" y2="72" />
           </svg>
-        </div>
-      </div>
 
+          {
+            routeNodes.map((node) => (
+              <button
+                type="button"
+                class:list={[
+                  'route-node',
+                  node.step === 0 && 'is-complete',
+                  node.step === 0 && 'is-start',
+                  node.id === 'home' && 'is-home',
+                  node.decoy && 'is-decoy',
+                ]}
+                data-route-node={node.id}
+                data-route-step={node.step}
+                data-route-decoy={node.decoy ? 'true' : undefined}
+                style={`--node-x: ${node.x}%; --node-y: ${node.y}%;`}
+                aria-label={node.aria}
+                aria-current={node.step === 0 ? 'step' : undefined}
+              >
+                <span class="route-node-dot" aria-hidden="true"></span>
+                <span class="route-node-label">{node.label}</span>
+              </button>
+            ))
+          }
+
+          <button
+            id="route-packet"
+            class="route-packet"
+            type="button"
+            data-route-packet
+            aria-label="Drag packet from 404 to Scope"
+          >
+            <span aria-hidden="true">C</span>
+          </button>
+        </div>
+
+        <div class="route-game-footer">
+          <p id="game-status" class="route-status" aria-live="polite" role="status">
+            Start at 404 and follow the highlighted route.
+          </p>
+        </div>
+      </section>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .route-repair-shell {
-    padding: clamp(2rem, 4vw, 3.5rem);
-    border-radius: 1.5rem;
-  }
-
-  .route-repair-layout {
+  .not-found-section {
+    min-height: calc(100dvh - 5rem);
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 3rem;
+    place-items: center;
+    padding-block: clamp(6rem, 7.5vw, 7rem) clamp(1rem, 1.5vw, 1.5rem);
+  }
+
+  .route-repair-shell {
+    width: min(100%, 44rem);
+    display: flex;
+    justify-content: center;
     align-items: center;
+    padding: clamp(0.75rem, 1.5vw, 1.25rem);
+    border-radius: clamp(1.1rem, 2vw, 1.55rem);
+    margin: 0 auto;
   }
 
-  @media (min-width: 1024px) {
-    .route-repair-layout {
-      grid-template-columns: 1fr 400px;
-      gap: 4rem;
-    }
+
+  .route-game-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.64);
+    border-radius: 1.1rem;
+    background:
+      radial-gradient(circle at 18% 10%, rgba(255, 255, 255, 0.78), transparent 34%),
+      linear-gradient(145deg, rgba(255, 253, 248, 0.64), rgba(236, 245, 246, 0.4));
+    box-shadow:
+      0 22px 58px rgba(38, 45, 44, 0.12),
+      inset 0 1px 0 rgba(255, 255, 255, 0.72);
+    width: 100%;
+    padding: clamp(1rem, 1.8vw, 1.35rem);
   }
 
-  .glass-btn {
-    border: 1px solid rgba(78, 74, 66, 0.15);
-    background: var(--surface-glass);
-  }
-  .glass-btn:hover {
-    background: var(--surface-glass-strong);
-    border-color: rgba(53, 109, 124, 0.22);
+  .route-game-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0.18;
+    background-image:
+      linear-gradient(rgba(53, 109, 124, 0.1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(53, 109, 124, 0.1) 1px, transparent 1px);
+    background-size: 2.2rem 2.2rem;
+    mask-image: radial-gradient(circle at 50% 50%, #000, transparent 76%);
   }
 
-  .route-repair-board {
+  .route-game-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .route-game-kicker {
+    color: var(--wave-deep);
+    font-family: "Geist Sans", ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.76rem;
+    font-weight: 750;
+    letter-spacing: 0.13em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .route-game-header h2 {
+    max-width: 22rem;
+    margin-top: 0.35rem;
+    color: var(--text-primary);
+    font-size: clamp(1.15rem, 1.6vw, 1.4rem);
+    font-weight: 560;
+    letter-spacing: 0;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  .route-game-instruction {
+    max-width: 34rem;
+    margin-top: 0.5rem;
+    color: var(--text-secondary);
+    font-size: clamp(0.82rem, 0.95vw, 0.9rem);
+    line-height: 1.5;
+  }
+
+  .route-reset {
+    flex: 0 0 auto;
+    min-height: 2.35rem;
+    border: 1px solid rgba(78, 74, 66, 0.12);
+    border-radius: 999px;
+    background: rgba(255, 253, 248, 0.62);
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.45rem 0.75rem;
+    transition:
+      background 180ms ease,
+      border-color 180ms ease,
+      color 180ms ease,
+      transform 180ms ease;
+  }
+
+  .route-reset:hover {
+    border-color: rgba(53, 109, 124, 0.24);
+    background: rgba(255, 253, 248, 0.82);
+    color: var(--text-primary);
+    transform: translateY(-1px);
+  }
+
+  .route-map {
+    --packet-x: 12%;
+    --packet-y: 78%;
     position: relative;
     width: 100%;
-    max-width: 375px;
-    margin: 0 auto;
-    aspect-ratio: 350 / 400;
-    border-radius: 1rem;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.1));
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.5), 0 10px 30px -10px rgba(38, 45, 44, 0.1);
+    max-width: 100%;
+    margin: 0.75rem auto 0;
+    aspect-ratio: 10 / 7;
+    border: 1px solid rgba(78, 74, 66, 0.08);
+    border-radius: 0.95rem;
+    background:
+      radial-gradient(circle at 24% 22%, rgba(255, 255, 255, 0.9), transparent 34%),
+      radial-gradient(circle at 78% 82%, rgba(75, 135, 151, 0.13), transparent 40%),
+      rgba(255, 253, 248, 0.34);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.58);
     overflow: hidden;
   }
 
-  .board-background {
+  .route-map::before {
+    content: '';
     position: absolute;
     inset: 0;
-    opacity: 0.15;
-    background-image: radial-gradient(var(--wave-deep) 1px, transparent 1px);
-    background-size: 20px 20px;
-    z-index: 0;
+    opacity: 0.18;
+    background-image:
+      radial-gradient(rgba(53, 109, 124, 0.38) 0.055rem, transparent 0.065rem),
+      radial-gradient(rgba(53, 109, 124, 0.16) 0.045rem, transparent 0.055rem);
+    background-position: 0 0, 0.62rem 0.62rem;
+    background-size: 1.25rem 1.25rem;
   }
 
-  .route-svg {
-    position: relative;
-    z-index: 1;
-    width: 100%;
-    height: 100%;
-    display: block;
-    user-select: none;
+  .route-trace {
+    position: absolute;
+    inset: 0.35rem;
+    width: calc(100% - 0.7rem);
+    height: calc(100% - 0.7rem);
+    overflow: visible;
   }
 
-  /* SVG Styling */
-  .route-lines-base path {
+  .route-future-lines path,
+  .route-decoy-lines path,
+  .route-active-lines path,
+  .route-drag-line {
     fill: none;
-    stroke: var(--line-soft);
-    stroke-width: 2;
     stroke-linecap: round;
-    stroke-dasharray: 4 4;
+    stroke-linejoin: round;
   }
 
-  .route-lines-active path {
-    fill: none;
-    stroke: var(--wave-base);
-    stroke-width: 3;
-    stroke-linecap: round;
-    transition: stroke-dashoffset 0.6s ease-out;
+  .route-future-lines path {
+    stroke: rgba(78, 74, 66, 0.16);
+    stroke-dasharray: 0.7 1.55;
+    stroke-width: 0.86;
+  }
+
+  .route-decoy-lines path {
+    stroke: rgba(78, 74, 66, 0.12);
+    stroke-dasharray: 0.45 1.8;
+    stroke-width: 0.72;
+  }
+
+  .route-active-lines path {
+    stroke: #356d7c;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    stroke-width: 1.45;
+    opacity: 0;
+    transition:
+      opacity 180ms ease,
+      stroke-dashoffset 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .route-active-lines path.is-active {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+
+  .route-drag-line {
+    stroke: rgba(75, 135, 151, 0.62);
+    stroke-dasharray: 0.9 1.2;
+    stroke-width: 1.15;
+    opacity: 0;
+    transition: opacity 140ms ease;
+  }
+
+  .route-map.is-dragging .route-drag-line {
+    opacity: 1;
   }
 
   .route-packet {
-    fill: var(--wave-deep);
-    filter: drop-shadow(0 0 6px var(--wave-base));
-    transition: cx 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), cy 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: absolute;
+    left: var(--packet-x);
+    top: var(--packet-y);
+    z-index: 4;
+    width: 2.2rem;
+    height: 2.2rem;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.84);
+    border-radius: 999px;
+    background:
+      linear-gradient(135deg, rgba(255, 255, 255, 0.24), transparent 42%),
+      linear-gradient(145deg, #10203e, #1e4f86);
+    box-shadow:
+      0 0 0 0.42rem rgba(75, 135, 151, 0.08),
+      0 0.65rem 1.2rem rgba(53, 109, 124, 0.2);
+    color: #f3fbff;
+    cursor: grab;
+    font-family: "Geist Sans", ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.78rem;
+    font-weight: 750;
+    line-height: 1;
+    touch-action: none;
+    transform: translate(-50%, -50%);
+    transition:
+      left 320ms cubic-bezier(0.16, 1, 0.3, 1),
+      top 320ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 220ms ease,
+      transform 180ms ease;
   }
 
-  .node {
+  .route-map.is-dragging .route-packet {
+    cursor: grabbing;
+    box-shadow:
+      0 0 0 0.5rem rgba(75, 135, 151, 0.16),
+      0 0.9rem 1.7rem rgba(53, 109, 124, 0.24);
+    transform: translate(-50%, -50%) scale(1.04);
+    transition: box-shadow 180ms ease, transform 180ms ease;
+  }
+
+  .route-map.is-rejected .route-packet {
+    box-shadow:
+      0 0 0 0.46rem rgba(140, 106, 93, 0.12),
+      0 0.7rem 1.25rem rgba(53, 109, 124, 0.16);
+  }
+
+  .route-map.is-complete .route-packet {
+    box-shadow:
+      0 0 0 0.52rem rgba(75, 135, 151, 0.14),
+      0 0.75rem 1.4rem rgba(53, 109, 124, 0.25);
+  }
+
+  .route-node {
+    position: absolute;
+    left: var(--node-x);
+    top: var(--node-y);
+    z-index: 2;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text-primary);
     cursor: pointer;
-    outline: none;
+    font: inherit;
+    padding: 0;
+    touch-action: manipulation;
+    transform: translate(-50%, -50%);
   }
 
-  .node circle:not(.node-pulse) {
-    fill: var(--surface-ivory);
-    stroke: var(--stone);
-    stroke-width: 2;
-    transition: all 0.3s ease;
+  .route-node-dot {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 0.82rem;
+    height: 0.82rem;
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    border-radius: 999px;
+    background: rgba(53, 109, 124, 0.58);
+    box-shadow: 0 0.45rem 1rem rgba(53, 109, 124, 0.14);
+    transform: translate(-50%, -50%);
+    transition:
+      width 180ms ease,
+      height 180ms ease,
+      background 180ms ease,
+      box-shadow 180ms ease,
+      opacity 180ms ease;
   }
 
-  .node text {
-    font-family: var(--font-system);
-    font-size: 11px;
-    font-weight: 600;
-    fill: var(--stone);
-    text-anchor: middle;
-    transition: fill 0.3s ease;
-    pointer-events: none;
+  .route-node-label {
+    position: absolute;
+    left: 50%;
+    top: calc(50% + 0.8rem);
+    color: rgba(37, 37, 34, 0.64);
+    font-family: "Geist Sans", ui-sans-serif, system-ui, sans-serif;
+    font-size: clamp(0.68rem, 1.65vw, 0.74rem);
+    font-weight: 740;
+    line-height: 1;
+    opacity: 0.45;
+    padding: 0.22rem 0.36rem;
+    white-space: nowrap;
+    transform: translateX(-50%);
+    transition:
+      background 180ms ease,
+      color 180ms ease,
+      opacity 180ms ease,
+      box-shadow 180ms ease;
   }
 
-  /* Interaction States */
-  .node.interactive:hover circle:not(.node-pulse),
-  .node.interactive:focus-visible circle:not(.node-pulse) {
-    stroke: var(--wave-base);
-    stroke-width: 3;
-    transform: scale(1.1);
+  /* Custom node label placements to keep route paths clear */
+  [data-route-node="start"] .route-node-label {
+    top: auto;
+    bottom: calc(50% + 0.75rem);
+    left: 50%;
+    transform: translateX(-50%);
   }
 
-  .node.interactive:focus-visible circle:not(.node-pulse) {
-    stroke: var(--wave-deep);
+  [data-route-node="scope"] .route-node-label {
+    top: 50%;
+    left: calc(50% + 0.75rem);
+    transform: translateY(-50%);
   }
 
-  .node.completed circle:not(.node-pulse) {
-    fill: var(--wave-deep);
-    stroke: var(--wave-deep);
+  [data-route-node="missing-file"] .route-node-label {
+    top: 50%;
+    left: calc(50% + 0.65rem);
+    transform: translateY(-50%);
   }
 
-  .node.completed text {
-    fill: var(--ink);
+  [data-route-node="build"] .route-node-label {
+    top: calc(50% + 0.75rem);
+    left: 50%;
+    transform: translateX(-50%);
   }
 
-  /* Node Pulsing */
-  .node-pulse {
-    fill: var(--wave-base);
-    opacity: 0;
-    pointer-events: none;
+  [data-route-node="integrate"] .route-node-label {
+    top: auto;
+    bottom: calc(50% + 0.75rem);
+    left: 50%;
+    transform: translateX(-50%);
   }
 
-  .node.next-target .node-pulse {
-    animation: pulse 2s infinite cubic-bezier(0.4, 0, 0.2, 1);
+  [data-route-node="support"] .route-node-label {
+    top: 50%;
+    right: calc(50% + 0.75rem);
+    left: auto;
+    transform: translateY(-50%);
   }
 
-  @keyframes pulse {
-    0% { transform: scale(0.5); opacity: 0.6; }
-    70% { transform: scale(1); opacity: 0; }
-    100% { transform: scale(1); opacity: 0; }
+  [data-route-node="dead-link"] .route-node-label {
+    top: calc(50% + 0.75rem);
+    left: 50%;
+    transform: translateX(-50%);
   }
 
-  /* Shake Animation for Wrong Clicks */
-  .route-shake {
-    animation: shake 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+  [data-route-node="home"] .route-node-label {
+    top: auto;
+    bottom: calc(50% + 0.75rem);
+    left: 50%;
+    transform: translateX(-50%);
   }
 
-  @keyframes shake {
-    10%, 90% { transform: translate3d(-2px, 0, 0); }
-    20%, 80% { transform: translate3d(3px, 0, 0); }
-    30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
-    40%, 60% { transform: translate3d(4px, 0, 0); }
+  .route-node.is-decoy .route-node-dot {
+    width: 0.56rem;
+    height: 0.56rem;
+    background: rgba(78, 74, 66, 0.4);
+    box-shadow: none;
+    opacity: 0.6;
   }
 
-  /* Success State */
-  .route-success #return-home-btn {
-    animation: success-btn 2s ease infinite;
+  .route-node.is-decoy .route-node-label {
+    opacity: 0.25;
+    color: rgba(37, 37, 34, 0.5);
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+  }
+
+  .route-node.is-decoy:hover .route-node-label,
+  .route-node.is-decoy:focus-visible .route-node-label {
+    opacity: 0.6;
+    color: rgba(37, 37, 34, 0.7);
+    background: rgba(255, 253, 248, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.58);
+  }
+
+  .route-node.is-current .route-node-dot,
+  .route-node.is-complete .route-node-dot {
+    width: 0.92rem;
+    height: 0.92rem;
     background: var(--wave-deep);
-    color: white;
+    box-shadow:
+      0 0 0 0.32rem rgba(75, 135, 151, 0.14),
+      0 0.5rem 1rem rgba(53, 109, 124, 0.18);
   }
 
-  @keyframes success-btn {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(75, 135, 151, 0); }
-    50% { box-shadow: 0 0 0 8px rgba(75, 135, 151, 0.2); }
+  .route-node.is-next .route-node-dot {
+    width: 1rem;
+    height: 1rem;
+    background: #4b8797;
+    box-shadow:
+      0 0 0 0.48rem rgba(75, 135, 151, 0.12),
+      0 0.55rem 1rem rgba(53, 109, 124, 0.2);
   }
 
-  .node-destination.completed circle:not(.node-pulse) {
-    fill: #2e7d32; /* Success green */
-    stroke: #2e7d32;
-    filter: drop-shadow(0 0 8px rgba(46, 125, 50, 0.4));
+  @keyframes pulse-ring {
+    0% {
+      transform: scale(0.95);
+      opacity: 0.8;
+    }
+    50% {
+      transform: scale(1.15);
+      opacity: 0.4;
+    }
+    100% {
+      transform: scale(0.95);
+      opacity: 0.8;
+    }
   }
 
-  /* Reduced Motion */
+  .route-node.is-next .route-node-dot::after {
+    content: '';
+    position: absolute;
+    inset: -0.58rem;
+    border: 1px solid rgba(75, 135, 151, 0.35);
+    border-radius: 999px;
+    box-shadow: 0 0 0 0.28rem rgba(75, 135, 151, 0.1);
+    animation: pulse-ring 2s infinite ease-in-out;
+  }
+
+  .route-node.is-current .route-node-label,
+  .route-node.is-complete .route-node-label,
+  .route-node.is-next .route-node-label,
+  .route-node:hover .route-node-label,
+  .route-node:focus-visible .route-node-label {
+    border: 1px solid rgba(255, 255, 255, 0.58);
+    border-radius: 999px;
+    background: rgba(255, 253, 248, 0.8);
+    box-shadow: 0 0.45rem 1rem rgba(38, 45, 44, 0.06);
+    color: var(--text-primary);
+    opacity: 1;
+  }
+
+  .route-node.is-next .route-node-label {
+    color: var(--wave-deep);
+  }
+
+  .route-node.is-home.is-complete .route-node-dot {
+    background: #477d73;
+  }
+
+  .route-node.is-error .route-node-dot {
+    background: #8c6a5d;
+    box-shadow: 0 0 0 0.4rem rgba(140, 106, 93, 0.12);
+  }
+
+  .route-node:focus-visible,
+  .route-packet:focus-visible {
+    outline: 2px solid rgba(53, 109, 124, 0.72);
+    outline-offset: 0.22rem;
+  }
+
+  .route-game-footer {
+    display: grid;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 1.8rem;
+    margin-top: 0.6rem;
+  }
+
+  .route-status {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: 560;
+    line-height: 1.45;
+  }
+
+  .route-status.is-success {
+    color: var(--wave-deep);
+  }
+
+  .route-status.is-error {
+    color: #77584f;
+  }
+
+  :global(#main-content:has(.not-found-section) + footer) {
+    margin-top: clamp(1rem, 2vw, 2rem);
+  }
+
+  @media (max-width: 1023px) {
+    .not-found-section {
+      place-items: center;
+      padding-block: 6.5rem 2rem;
+    }
+
+    .route-repair-shell {
+      width: min(100%, 40rem);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .not-found-section {
+      padding-block: 5.5rem 1.5rem;
+    }
+
+    .route-repair-shell {
+      width: 100%;
+      padding: 0.6rem;
+    }
+
+    .route-game-card {
+      padding: 0.75rem;
+    }
+
+    .route-game-header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.6rem;
+    }
+
+    .route-game-instruction {
+      font-size: 0.78rem;
+    }
+
+    .route-packet {
+      width: 1.9rem;
+      height: 1.9rem;
+    }
+
+    .route-game-footer {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    .route-lines-active path,
+    .route-active-lines path,
+    .route-drag-line,
     .route-packet,
-    .node circle:not(.node-pulse) {
+    .route-node,
+    .route-node-dot,
+    .route-node-label,
+    .route-reset {
+      animation: none !important;
       transition: none !important;
-    }
-    .node.next-target .node-pulse {
-      animation: none;
-      opacity: 0.2;
-      transform: scale(1);
-    }
-    .route-shake {
-      animation: none;
-    }
-    .route-success #return-home-btn {
-      animation: none;
     }
   }
 </style>
 
 <script>
-  // Game Logic
   const initRouteRepair = () => {
-    let currentState = 0; // 0 to 5
-    let isComplete = false;
+    const map = document.querySelector('[data-route-map]');
+    const packet = document.querySelector('[data-route-packet]');
+    const nodes = Array.from(document.querySelectorAll('[data-route-node]'));
+    const dragLine = document.querySelector('[data-route-drag-line]');
+    const status = document.getElementById('game-status');
+    const reset = document.getElementById('reset-route-btn');
 
-    const nodes = document.querySelectorAll('.node.interactive');
-    const packet = document.getElementById('packet');
-    const statusText = document.getElementById('game-status');
-    const resetBtn = document.getElementById('reset-route-btn');
-    const shell = document.querySelector('.route-repair-shell');
+    if (
+      !(map instanceof HTMLElement) ||
+      !(packet instanceof HTMLElement) ||
+      !(dragLine instanceof SVGLineElement) ||
+      !status ||
+      !reset
+    ) {
+      return;
+    }
 
-    // Node coordinate map for packet movement
-    const coords: Record<string, { x: string; y: string }> = {
-      '0': { x: '60', y: '350' },
-      '1': { x: '120', y: '280' },
-      '2': { x: '220', y: '230' },
-      '3': { x: '140', y: '160' },
-      '4': { x: '240', y: '100' },
-      '5': { x: '175', y: '40' },
+    if (map.dataset.initialized === 'true') return;
+    map.dataset.initialized = 'true';
+
+    const route = [
+      { id: 'start', label: '404', x: 14, y: 72 },
+      { id: 'scope', label: 'Scope', x: 27, y: 55 },
+      { id: 'build', label: 'Build', x: 47, y: 72 },
+      { id: 'integrate', label: 'Integrate', x: 55, y: 45 },
+      { id: 'support', label: 'Support', x: 74, y: 48 },
+      { id: 'home', label: 'Home', x: 88, y: 24 },
+    ];
+
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const snapRadius = 12;
+    let currentStep = 0;
+    let complete = false;
+    let dragging = false;
+    let activePointerId = 0;
+    let clearErrorTimer = 0;
+    let redirectTimer = 0;
+
+    const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
+
+    const pointFromEvent = (event: PointerEvent) => {
+      const rect = map.getBoundingClientRect();
+      return {
+        x: clamp(((event.clientX - rect.left) / rect.width) * 100, 4, 96),
+        y: clamp(((event.clientY - rect.top) / rect.height) * 100, 4, 96),
+      };
     };
 
-    const updateVisuals = () => {
-      nodes.forEach(node => {
-        const id = node.getAttribute('data-id');
-        const isCorrect = node.getAttribute('data-correct') === 'true';
-        const connectedTo = node.getAttribute('data-connected-to');
+    const setStatus = (message: string, state = '') => {
+      status.textContent = message;
+      status.classList.toggle('is-success', state === 'success');
+      status.classList.toggle('is-error', state === 'error');
+    };
 
-        // Reset classes
-        node.classList.remove('completed', 'next-target', 'route-shake');
+    const setPacketPosition = (x: number, y: number) => {
+      map.style.setProperty('--packet-x', `${x}%`);
+      map.style.setProperty('--packet-y', `${y}%`);
+    };
 
-        if (isCorrect) {
-          const numId = parseInt(id || '0', 10);
-          if (numId <= currentState) {
-            node.classList.add('completed');
-          } else if (numId === currentState + 1) {
-            node.classList.add('next-target');
-          }
+    const setDragLine = (from: { x: number; y: number }, to: { x: number; y: number }) => {
+      dragLine.setAttribute('x1', String(from.x));
+      dragLine.setAttribute('y1', String(from.y));
+      dragLine.setAttribute('x2', String(to.x));
+      dragLine.setAttribute('y2', String(to.y));
+    };
+
+    const nextRoute = () => route[currentStep + 1] ?? null;
+
+    const updatePacketLabel = () => {
+      const current = route[currentStep] ?? route[0];
+      const next = nextRoute();
+      packet.setAttribute(
+        'aria-label',
+        next ? `Drag packet from ${current.label} to ${next.label}` : 'Route restored. Packet is at Home.',
+      );
+    };
+
+    const clearError = () => {
+      window.clearTimeout(clearErrorTimer);
+      map.classList.remove('is-rejected');
+      nodes.forEach((node) => node.classList.remove('is-error'));
+    };
+
+    const syncRoute = () => {
+      const current = route[currentStep] ?? route[0];
+      setPacketPosition(current.x, current.y);
+      setDragLine(current, current);
+
+      nodes.forEach((node) => {
+        if (!(node instanceof HTMLElement)) return;
+
+        const step = Number(node.dataset.routeStep ?? Number.NaN);
+        const isRouteNode = Number.isFinite(step);
+        const isComplete = isRouteNode && step <= currentStep;
+        const isCurrent = isRouteNode && step === currentStep;
+        const isNext = isRouteNode && step === currentStep + 1 && !complete;
+
+        node.classList.toggle('is-complete', isComplete);
+        node.classList.toggle('is-current', isCurrent);
+        node.classList.toggle('is-next', isNext);
+
+        if (isCurrent) {
+          node.setAttribute('aria-current', 'step');
         } else {
-          // Decoys are active if connected to current or previous state
-          if (connectedTo && parseInt(connectedTo, 10) <= currentState) {
-             node.classList.add('next-target');
-          }
+          node.removeAttribute('aria-current');
         }
       });
 
-      // Update paths
-      for (let i = 1; i <= 5; i++) {
-        const path = document.getElementById(`line-${i}`) as SVGPathElement | null;
-        if (path) {
-          if (i <= currentState) {
-            path.style.strokeDashoffset = '0';
-          } else {
-            const dash = path.getAttribute('stroke-dasharray');
-            if (dash) path.style.strokeDashoffset = dash;
-          }
-        }
+      document.querySelectorAll('[data-route-segment]').forEach((segment) => {
+        if (!(segment instanceof SVGPathElement)) return;
+        const step = Number(segment.dataset.routeSegment ?? Number.NaN);
+        segment.classList.toggle('is-active', step <= currentStep);
+      });
+
+      map.classList.toggle('is-complete', complete);
+      updatePacketLabel();
+    };
+
+    const goHomeSoon = () => {
+      window.clearTimeout(redirectTimer);
+      redirectTimer = window.setTimeout(() => {
+        window.location.href = map.dataset.homeHref ?? '/';
+      }, motionQuery.matches ? 750 : 950);
+    };
+
+    const advanceTo = (step: number) => {
+      if (complete || step !== currentStep + 1) {
+        rejectRoute();
+        return;
       }
 
-      // Move packet
-      if (packet && coords[currentState]) {
-        packet.setAttribute('cx', coords[currentState].x);
-        packet.setAttribute('cy', coords[currentState].y);
+      clearError();
+      currentStep = step;
+      complete = currentStep === route.length - 1;
+      setStatus(complete ? 'Route restored. Sending you home...' : 'Handoff connected.', complete ? 'success' : '');
+      syncRoute();
+
+      if (complete) {
+        goHomeSoon();
       }
     };
 
-    const handleNodeClick = (node: Element) => {
-      if (isComplete) return;
-
-      const id = node.getAttribute('data-id');
-      const isCorrect = node.getAttribute('data-correct') === 'true';
-      const connectedTo = node.getAttribute('data-connected-to');
-
-      node.classList.remove('route-shake');
-
-      // Force reflow to restart animation if needed
-      void (node as HTMLElement).offsetWidth;
-
-      if (isCorrect) {
-        const numId = parseInt(id || '0', 10);
-        if (numId === currentState + 1) {
-          // Valid move
-          currentState = numId;
-
-          if (currentState === 5) {
-            isComplete = true;
-            if (statusText) statusText.textContent = 'Route restored. You’re back on a working path.';
-            if (shell) shell.classList.add('route-success');
-          } else {
-            if (statusText) statusText.textContent = `Node ${currentState} connected. Proceed to next node.`;
-          }
-          updateVisuals();
-        } else if (numId > currentState + 1) {
-          // Clicked too far ahead
-          node.classList.add('route-shake');
-          if (statusText) statusText.textContent = 'Broken route. Node not reachable yet.';
-        }
-      } else {
-        // Clicked a decoy
-        if (connectedTo && parseInt(connectedTo, 10) <= currentState) {
-          node.classList.add('route-shake');
-          if (statusText) statusText.textContent = 'Broken route. Try another node.';
-        } else {
-          node.classList.add('route-shake');
-        }
+    const rejectRoute = (node?: Element) => {
+      clearError();
+      if (node instanceof HTMLElement) {
+        node.classList.add('is-error');
       }
+      map.classList.add('is-rejected');
+      setStatus('That route is blocked. Follow the next handoff.', 'error');
+      syncRoute();
+      clearErrorTimer = window.setTimeout(() => {
+        map.classList.remove('is-rejected');
+        if (node instanceof HTMLElement) {
+          node.classList.remove('is-error');
+        }
+      }, motionQuery.matches ? 150 : 520);
     };
 
-    // Event Listeners
-    nodes.forEach(node => {
-      node.addEventListener('click', () => handleNodeClick(node));
-      node.addEventListener('keydown', (e) => {
-        const keyEvent = e as KeyboardEvent;
-        if (keyEvent.key === 'Enter' || keyEvent.key === ' ') {
-          e.preventDefault();
-          handleNodeClick(node);
+    const finishDrag = (point: { x: number; y: number }) => {
+      const next = nextRoute();
+      map.classList.remove('is-dragging');
+
+      if (!next || complete) {
+        syncRoute();
+        return;
+      }
+
+      const distance = Math.hypot(point.x - next.x, point.y - next.y);
+
+      if (distance <= snapRadius) {
+        advanceTo(currentStep + 1);
+        return;
+      }
+
+      const nearestNode = nodes.find((node) => {
+        if (!(node instanceof HTMLElement)) return false;
+        const x = Number.parseFloat(node.style.getPropertyValue('--node-x'));
+        const y = Number.parseFloat(node.style.getPropertyValue('--node-y'));
+        return Number.isFinite(x) && Number.isFinite(y) && Math.hypot(point.x - x, point.y - y) <= snapRadius;
+      });
+
+      rejectRoute(nearestNode);
+    };
+
+    packet.addEventListener('pointerdown', (event) => {
+      if (complete) return;
+      event.preventDefault();
+      clearError();
+      dragging = true;
+      activePointerId = event.pointerId;
+      packet.setPointerCapture(event.pointerId);
+      const current = route[currentStep] ?? route[0];
+      const point = pointFromEvent(event);
+      setDragLine(current, point);
+      setPacketPosition(point.x, point.y);
+      map.classList.add('is-dragging');
+      setStatus('Drag the packet to the highlighted handoff.');
+    });
+
+    packet.addEventListener('pointermove', (event) => {
+      if (!dragging || event.pointerId !== activePointerId) return;
+      const current = route[currentStep] ?? route[0];
+      const point = pointFromEvent(event);
+      setPacketPosition(point.x, point.y);
+      setDragLine(current, point);
+    });
+
+    const endPointerDrag = (event: PointerEvent) => {
+      if (!dragging || event.pointerId !== activePointerId) return;
+      dragging = false;
+      if (packet.hasPointerCapture(event.pointerId)) {
+        packet.releasePointerCapture(event.pointerId);
+      }
+      finishDrag(pointFromEvent(event));
+    };
+
+    packet.addEventListener('pointerup', endPointerDrag);
+    packet.addEventListener('pointercancel', (event) => {
+      if (!dragging || event.pointerId !== activePointerId) return;
+      dragging = false;
+      if (packet.hasPointerCapture(event.pointerId)) {
+        packet.releasePointerCapture(event.pointerId);
+      }
+      map.classList.remove('is-dragging');
+      syncRoute();
+    });
+
+    nodes.forEach((node) => {
+      node.addEventListener('click', () => {
+        if (!(node instanceof HTMLElement) || complete) return;
+
+        if (node.dataset.routeDecoy === 'true') {
+          rejectRoute(node);
+          return;
+        }
+
+        const step = Number(node.dataset.routeStep ?? Number.NaN);
+        if (!Number.isFinite(step)) return;
+
+        if (step === currentStep + 1) {
+          advanceTo(step);
+        } else if (step !== currentStep) {
+          rejectRoute(node);
         }
       });
     });
 
-    if (resetBtn) {
-      resetBtn.addEventListener('click', () => {
-        currentState = 0;
-        isComplete = false;
-        if (statusText) statusText.textContent = 'Connect 404 to Home.';
-        if (shell) shell.classList.remove('route-success');
-        updateVisuals();
-      });
-    }
+    reset.addEventListener('click', () => {
+      currentStep = 0;
+      complete = false;
+      dragging = false;
+      window.clearTimeout(redirectTimer);
+      clearError();
+      map.classList.remove('is-dragging');
+      setStatus('Start at 404 and follow the highlighted route.');
+      syncRoute();
+    });
 
-    // Initial setup
-    updateVisuals();
+    syncRoute();
   };
 
-  // Run on page load and astro page transitions
   initRouteRepair();
   document.addEventListener('astro:page-load', initRouteRepair);
 </script>
