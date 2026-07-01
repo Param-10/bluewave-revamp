@@ -6,9 +6,10 @@
 - Professional first, expressive second.
 
 ## Color system
-- Base: deep navy slate for trust and contrast.
-- Accent: restrained cyan-blue for technology signal.
-- Support: warm neutrals for readability and hierarchy.
+- Base: Light mode warm neutrals (Ivory background) for clarity and premium character.
+- Text: Ink/Charcoal for high contrast and readability.
+- Accent: Restrained cyan/teal/wave-deep for technology signal.
+- Support: Subtle glass card overlays and soft borders.
 - Usage rules:
   - high contrast for body text and controls,
   - gradients only in hero/highlight zones,

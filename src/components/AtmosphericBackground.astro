@@ -157,7 +157,18 @@
     };
 
     const resetParticles = () => {
-      particles = Array.from({ length: particleTarget() }, createParticle);
+      const targetLength = particleTarget();
+      if (particles.length > targetLength) {
+        particles.length = targetLength;
+      } else {
+        while (particles.length < targetLength) {
+          particles.push(createParticle());
+        }
+      }
+      particles.forEach((p) => {
+        p.x = Math.min(p.x, width);
+        p.y = Math.min(p.y, height);
+      });
     };
 
     const resizeCanvas = () => {

@@ -1,9 +1,96 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import CTASection from '../components/CTASection.astro';
 import PageHeader from '../components/PageHeader.astro';
-import SectionHeading from '../components/SectionHeading.astro';
-import { processPillars, technicalCapabilityGroups, testingMethods } from '../data/company';
+
+const processFlowSteps = [
+  {
+    label: 'Plan',
+    summary: 'Define scope, operating context, constraints, and ownership before implementation expands.',
+  },
+  {
+    label: 'Build',
+    summary: 'Implement in focused cycles so progress can be reviewed and adjusted without losing direction.',
+  },
+  {
+    label: 'Test',
+    summary: 'Check functionality, boundaries, regressions, performance, and release readiness before handoff.',
+  },
+  {
+    label: 'Stabilize',
+    summary: 'Maintain configuration, backups, updates, and troubleshooting paths for supportable operation.',
+  },
+  {
+    label: 'Transfer',
+    summary: 'Protect intellectual property, document decisions, and close the work with clear handoff material.',
+  },
+];
+
+const workControls = [
+  {
+    title: 'Documentation',
+    summary: 'Requirements, changes, clarifications, and implementation notes stay visible.',
+  },
+  {
+    title: 'Testing',
+    summary: 'Functional, regression, performance, boundary, and release checks support quality.',
+  },
+  {
+    title: 'Configuration',
+    summary: 'Versioning and backups support rollback, maintenance, and continuity planning.',
+  },
+  {
+    title: 'Protection',
+    summary: 'Client data, source code, and intellectual property are treated as protected project assets.',
+  },
+];
+
+const testingCoverage = [
+  {
+    title: 'Functional checks',
+    methods: ['Functionality testing', 'Boundary testing', 'Forced error testing'],
+  },
+  {
+    title: 'Code and behavior checks',
+    methods: ['White-box testing', 'Black-box testing', 'Regression testing'],
+  },
+  {
+    title: 'Readiness checks',
+    methods: ['Performance testing', 'Volume testing', 'Security testing', 'Release acceptance testing'],
+  },
+];
+
+const technicalContextGroups = [
+  {
+    title: 'Platforms',
+    marker: 'OS',
+    items: ['Windows', 'Linux', 'Unix'],
+  },
+  {
+    title: 'Servers and middleware',
+    marker: 'SRV',
+    items: ['Microsoft IIS', 'Apache', 'Tomcat', 'CORBA', 'Microsoft Transaction Server', 'Message Queuing', 'SOAP'],
+  },
+  {
+    title: 'Databases',
+    marker: 'DB',
+    items: ['Oracle', 'Microsoft SQL Server', 'Microsoft Access'],
+  },
+  {
+    title: 'Languages and scripting',
+    marker: '</>',
+    items: ['C', 'C++', 'Java', 'C#', 'Pro*C', 'HTML', 'DHTML', 'XML', 'XSL', 'ASP', 'JSP', 'CGI/Perl', 'JavaScript', 'VBScript'],
+  },
+  {
+    title: 'Development tools',
+    marker: 'DEV',
+    items: ['Visual Basic', 'Visual C++', 'VB.NET', 'ASP.NET', 'Developer 2000', 'PowerBuilder'],
+  },
+  {
+    title: 'Component technologies',
+    marker: 'COM',
+    items: ['ActiveX', 'COM/DCOM', 'MFC'],
+  },
+];
 ---
 
 <BaseLayout
@@ -11,55 +98,104 @@ import { processPillars, technicalCapabilityGroups, testingMethods } from '../da
   description="CoEfficient process framework including iterative delivery, documentation, testing, configuration management, and IPR protection."
 >
   <PageHeader
-    eyebrow="Process and best practices"
-    title="Structured delivery with documentation, quality, and control disciplines."
-    intro="This page consolidates source material previously spread across legacy best-practice and software-practice pages."
+    eyebrow="Process"
+    title="How we keep software work visible, tested, and transferable."
+    intro="We keep planning, implementation, testing, documentation, and handoff visible so scope, changes, and responsibilities stay clear throughout the engagement."
   />
 
-  <section class="container mt-14 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-    {
-      processPillars.map((pillar, index) => (
-        <article class="glass-card" data-liquid-glass>
-          <span class="index-token">{String(index + 1).padStart(2, '0')}</span>
-          <h2 class="card-title mt-5">{pillar.title}</h2>
-          <p class="mt-3 text-base leading-relaxed text-stone">{pillar.summary}</p>
-        </article>
-      ))
-    }
-  </section>
+  <section class="container process-flow-section" aria-labelledby="process-flow-title">
+    <div class="process-flow-panel liquid-panel" data-liquid-glass>
+      <div class="process-panel-copy">
+        <p class="section-kicker">Process flow</p>
+        <h2 id="process-flow-title">From scope to support, every step has a clear job.</h2>
+        <p>
+          The process is kept compact on purpose: align the work, build in focused cycles, test the edges, stabilize operation, then transfer with clear context.
+        </p>
+      </div>
 
-  <section class="container section-space grid gap-5 lg:grid-cols-[0.9fr_1.1fr]">
-    <article class="liquid-panel" data-liquid-glass>
-      <p class="section-kicker">Iterative model</p>
-      <h2 class="panel-title mt-4">Planning, implementation, review, and feedback stay visible.</h2>
-      <p class="body-large mt-5">
-        Legacy source language frames delivery around iterative planning, implementation, review, and feedback cycles designed to maintain client visibility and accommodate change.
-      </p>
-    </article>
-
-    <article class="glass-card" data-liquid-glass>
-      <p class="section-kicker">Testing methods</p>
-      <ul class="mt-7 flex flex-wrap gap-2.5 text-sm">
-        {testingMethods.map((method) => <li class="tech-chip">{method}</li>)}
-      </ul>
-    </article>
-  </section>
-
-  <section class="split-band section-space">
-    <div class="container">
-      <SectionHeading
-        eyebrow="Technical resume snapshot"
-        title="Capability groups referenced in source material."
-        intro="Legacy capability categories are preserved here in a cleaner matrix format for quick review."
-      />
-
-      <div class="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+      <ol class="process-flow-list" aria-label="CoEfficient process flow">
         {
-          technicalCapabilityGroups.map((group) => (
-            <article class="glass-card" data-liquid-glass>
-              <p class="font-system text-xs font-semibold uppercase tracking-[0.1em] text-wave-deep">Category</p>
-              <h3 class="card-title mt-3">{group.title}</h3>
-              <ul class="mt-5 flex flex-wrap gap-2 text-sm text-stone">
+          processFlowSteps.map((step, index) => (
+            <li class="process-flow-step">
+              <span class="process-step-index">{String(index + 1).padStart(2, '0')}</span>
+              <div>
+                <h3>{step.label}</h3>
+                <p>{step.summary}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="container process-controls-section" aria-labelledby="process-controls-title">
+    <div class="process-controls-panel liquid-panel" data-liquid-glass>
+      <div class="process-panel-copy">
+        <p class="section-kicker">Controls inside the work</p>
+        <h2 id="process-controls-title">Planning and implementation stay anchored.</h2>
+        <p>
+          Each phase is structured so requirements, changes, decisions, and support expectations do not get lost while implementation moves forward.
+        </p>
+      </div>
+
+      <div class="process-control-list">
+        {
+          workControls.map((control) => (
+            <article class="process-control-row">
+              <h3>{control.title}</h3>
+              <p>{control.summary}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="container process-testing-section" aria-labelledby="testing-coverage-title">
+    <div class="process-testing-panel liquid-panel" data-liquid-glass>
+      <div class="process-panel-copy">
+        <p class="section-kicker">Testing coverage</p>
+        <h2 id="testing-coverage-title">Testing is selected around risk and readiness.</h2>
+        <p>
+          The checks below show the kinds of testing that can be included based on the system, release risk, and support expectations.
+        </p>
+      </div>
+
+      <div class="testing-group-grid">
+        {
+          testingCoverage.map((group) => (
+            <article class="testing-group">
+              <h3>{group.title}</h3>
+              <ul>
+                {group.methods.map((method) => <li class="tech-chip">{method}</li>)}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="split-band process-technical-section" aria-labelledby="technical-context-title">
+    <div class="container">
+      <div class="process-section-heading">
+        <p class="section-kicker">Technical context</p>
+        <h2 id="technical-context-title">Technical context for scoping and support.</h2>
+        <p>
+          These categories summarize environments, databases, languages, and tools from CoEfficient’s technical background. They help frame project fit, integration needs, and support expectations.
+        </p>
+      </div>
+
+      <div class="technical-context-grid">
+        {
+          technicalContextGroups.map((group) => (
+            <article class="technical-context-card" data-liquid-glass>
+              <div class="technical-context-card-top">
+                <span class="technical-context-marker" aria-hidden="true">{group.marker}</span>
+                <h3>{group.title}</h3>
+              </div>
+              <ul>
                 {group.items.map((item) => (
                   <li class="tech-chip">{item}</li>
                 ))}
@@ -71,12 +207,339 @@ import { processPillars, technicalCapabilityGroups, testingMethods } from '../da
     </div>
   </section>
 
-  <CTASection
-    title="Need a delivery model aligned to your governance needs?"
-    text="Discuss how process controls, quality checkpoints, and integration planning can be mapped to your program."
-    primaryHref="/contact/"
-    primaryLabel="Contact CoEfficient"
-    secondaryHref="/services/"
-    secondaryLabel="Return to services"
-  />
 </BaseLayout>
+
+<style>
+  .process-flow-section {
+    margin-top: clamp(3rem, 6vw, 4.8rem);
+  }
+
+  .process-controls-section,
+  .process-testing-section {
+    margin-top: clamp(1.1rem, 2vw, 1.6rem);
+  }
+
+  .process-flow-panel,
+  .process-controls-panel,
+  .process-testing-panel {
+    display: grid;
+    gap: clamp(1.25rem, 3vw, 2.4rem);
+    padding: clamp(1.25rem, 3vw, 2.2rem);
+  }
+
+  .process-flow-panel {
+    grid-template-columns: minmax(0, 0.56fr) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .process-controls-panel,
+  .process-testing-panel {
+    grid-template-columns: minmax(0, 0.52fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .process-panel-copy {
+    display: grid;
+    align-content: center;
+    gap: 0.85rem;
+    max-width: 31rem;
+  }
+
+  .process-panel-copy h2,
+  .process-section-heading h2 {
+    color: var(--text-primary);
+    font-size: clamp(1.7rem, 3vw, 2.5rem);
+    font-weight: 560;
+    letter-spacing: 0;
+    line-height: 1.06;
+    text-wrap: balance;
+  }
+
+  .process-panel-copy p:not(.section-kicker),
+  .process-section-heading p:not(.section-kicker),
+  .process-flow-step p,
+  .process-control-row p,
+  .testing-group p {
+    color: var(--text-secondary);
+    font-size: clamp(0.98rem, 1.05vw, 1.08rem);
+    line-height: 1.65;
+  }
+
+  .process-flow-list {
+    position: relative;
+    display: grid;
+    gap: 0.75rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .process-flow-list::before {
+    content: '';
+    position: absolute;
+    top: 1.45rem;
+    bottom: 1.45rem;
+    left: 1.2rem;
+    width: 1px;
+    background: linear-gradient(180deg, rgba(75, 135, 151, 0.32), rgba(75, 135, 151, 0.08));
+  }
+
+  .process-flow-step {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.9rem;
+    align-items: start;
+    border: 1px solid rgba(255, 255, 255, 0.58);
+    border-radius: 1rem;
+    background:
+      radial-gradient(circle at 12% 0%, rgba(255, 255, 255, 0.78), transparent 34%),
+      linear-gradient(140deg, rgba(255, 253, 248, 0.52), rgba(236, 245, 246, 0.26));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72);
+    padding: 0.95rem 1rem;
+  }
+
+  .process-step-index {
+    display: inline-grid;
+    width: 2.4rem;
+    height: 2.4rem;
+    place-items: center;
+    border-radius: 999px;
+    color: var(--wave-deep);
+    background: rgba(255, 253, 248, 0.72);
+    box-shadow:
+      0 0 0 5px rgba(75, 135, 151, 0.08),
+      inset 0 0 0 1px rgba(75, 135, 151, 0.18);
+    font-size: 0.78rem;
+    font-weight: 720;
+    line-height: 1;
+  }
+
+  .process-flow-step h3,
+  .process-control-row h3,
+  .testing-group h3,
+  .technical-context-card h3 {
+    color: var(--text-primary);
+    font-size: clamp(1.05rem, 1.28vw, 1.28rem);
+    font-weight: 650;
+    letter-spacing: 0;
+    line-height: 1.15;
+  }
+
+  .process-flow-step p {
+    margin-top: 0.35rem;
+  }
+
+  .process-control-list {
+    display: grid;
+    gap: 0.8rem;
+  }
+
+  .process-control-row {
+    display: grid;
+    grid-template-columns: minmax(8rem, 0.34fr) minmax(0, 1fr);
+    gap: 1rem;
+    align-items: start;
+    border-bottom: 1px solid rgba(75, 135, 151, 0.16);
+    padding: 0.15rem 0 0.85rem;
+  }
+
+  .process-control-row:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .process-testing-panel {
+    align-items: stretch;
+  }
+
+  .testing-group-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .testing-group {
+    display: grid;
+    align-content: start;
+    gap: 0.95rem;
+    min-height: 12rem;
+    border: 1px solid rgba(255, 255, 255, 0.58);
+    border-radius: 1rem;
+    background:
+      radial-gradient(circle at 12% 0%, rgba(255, 255, 255, 0.75), transparent 36%),
+      linear-gradient(145deg, rgba(255, 253, 248, 0.45), rgba(236, 245, 246, 0.25));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    padding: 1rem;
+  }
+
+  .testing-group ul,
+  .technical-context-card ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .process-technical-section {
+    margin-top: clamp(1.2rem, 2.5vw, 2.2rem);
+    padding-top: clamp(1.8rem, 3.5vw, 2.8rem);
+    padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .process-section-heading {
+    max-width: 52rem;
+  }
+
+  .process-section-heading p:not(.section-kicker) {
+    max-width: 45rem;
+    margin-top: 1rem;
+  }
+
+  .technical-context-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: clamp(0.8rem, 1.4vw, 1rem);
+    align-items: stretch;
+    margin-top: clamp(1.6rem, 3vw, 2.25rem);
+  }
+
+  .technical-context-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    grid-column: span 4;
+    display: flex;
+    min-height: clamp(8.25rem, 9vw, 10.5rem);
+    flex-direction: column;
+    gap: 1rem;
+    border: 1px solid rgba(78, 74, 66, 0.12);
+    border-radius: 1rem;
+    background:
+      radial-gradient(circle at var(--glass-x, 50%) var(--glass-y, 50%), rgba(255, 255, 255, 0.66), transparent 30%),
+      linear-gradient(135deg, var(--surface-glass-strong), rgba(255, 253, 248, 0.28));
+    box-shadow:
+      0 20px 52px rgba(38, 45, 44, 0.09),
+      inset 0 1px 0 rgba(255, 255, 255, 0.78);
+    padding: clamp(0.95rem, 1.45vw, 1.2rem);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+  }
+
+  .technical-context-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background:
+      linear-gradient(137deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.16) 30%, transparent 54%),
+      linear-gradient(310deg, rgba(75, 135, 151, 0.12), transparent 42%);
+    pointer-events: none;
+  }
+
+  .technical-context-card-top {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+  }
+
+  .technical-context-marker {
+    display: inline-grid;
+    width: 2.35rem;
+    height: 2.35rem;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1px solid rgba(75, 135, 151, 0.2);
+    border-radius: 0.82rem;
+    color: var(--wave-deep);
+    background:
+      radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.88), transparent 46%),
+      linear-gradient(145deg, rgba(236, 245, 246, 0.78), rgba(255, 253, 248, 0.48));
+    box-shadow:
+      0 10px 24px rgba(75, 135, 151, 0.12),
+      inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    font-family: var(--font-system);
+    font-size: 0.7rem;
+    font-weight: 780;
+    letter-spacing: 0.02em;
+  }
+
+  .technical-context-card ul {
+    align-content: flex-start;
+  }
+
+  .technical-context-card .tech-chip {
+    max-width: 100%;
+    padding: 0.38rem 0.64rem;
+    font-size: 0.72rem;
+    overflow-wrap: anywhere;
+  }
+
+  .technical-context-card:nth-child(2),
+  .technical-context-card:nth-child(4),
+  .technical-context-card:nth-child(5) {
+    grid-column: span 8;
+  }
+
+  @media (max-width: 1024px) {
+    .process-flow-panel,
+    .process-controls-panel,
+    .process-testing-panel {
+      grid-template-columns: 1fr;
+    }
+
+    .process-panel-copy {
+      max-width: 44rem;
+    }
+
+    .testing-group-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .technical-context-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .technical-context-card,
+    .technical-context-card:nth-child(2),
+    .technical-context-card:nth-child(4),
+    .technical-context-card:nth-child(5) {
+      grid-column: span 1;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .process-flow-section {
+      margin-top: 2.25rem;
+    }
+
+    .process-flow-panel,
+    .process-controls-panel,
+    .process-testing-panel {
+      padding: 1rem;
+    }
+
+    .process-flow-step,
+    .process-control-row {
+      grid-template-columns: 1fr;
+      gap: 0.55rem;
+    }
+
+    .process-flow-list::before {
+      display: none;
+    }
+
+    .testing-group-grid,
+    .technical-context-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .testing-group,
+    .technical-context-card {
+      min-height: unset;
+    }
+  }
+</style>

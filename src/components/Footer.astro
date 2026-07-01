@@ -24,7 +24,7 @@ const year = new Date().getFullYear();
           <button 
             class="copy-btn inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-xs font-semibold border border-line-soft bg-surface-glass hover:bg-surface-glass-strong transition-all duration-200 text-stone hover:text-ink flex-shrink-0"
             data-copy={contacts.sales}
-            aria-label="Copy email address"
+            aria-label={`Copy Sales email address (${contacts.sales})`}
           >
             <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
@@ -38,7 +38,7 @@ const year = new Date().getFullYear();
           <button 
             class="copy-btn inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-xs font-semibold border border-line-soft bg-surface-glass hover:bg-surface-glass-strong transition-all duration-200 text-stone hover:text-ink flex-shrink-0"
             data-copy={contacts.careers}
-            aria-label="Copy email address"
+            aria-label={`Copy Careers email address (${contacts.careers})`}
           >
             <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
@@ -52,7 +52,7 @@ const year = new Date().getFullYear();
           <button 
             class="copy-btn inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-xs font-semibold border border-line-soft bg-surface-glass hover:bg-surface-glass-strong transition-all duration-200 text-stone hover:text-ink flex-shrink-0"
             data-copy={contacts.info}
-            aria-label="Copy email address"
+            aria-label={`Copy General email address (${contacts.info})`}
           >
             <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>

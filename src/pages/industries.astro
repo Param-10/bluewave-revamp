@@ -21,17 +21,22 @@ const { hero, clusters, context, cta } = industryPageContent;
             <div class="industry-cluster-copy">
               <h2>{cluster.title}</h2>
               <p>{cluster.summary}</p>
+              <div class="mt-4 flex flex-wrap gap-1.5" aria-label="Covered industries">
+                {cluster.industries.map((ind) => (
+                  <span class="tech-chip !text-xs !py-0.5 !px-2 bg-wave/5 border border-wave/10 text-wave-deep">{ind}</span>
+                ))}
+              </div>
             </div>
 
             <div class="industry-cluster-meta">
-              <div class="industry-consideration-row" aria-label={`${cluster.title} delivery considerations`}>
+              <ul class="industry-consideration-row" aria-label={`${cluster.title} delivery considerations`}>
                 {cluster.considerations.map((consideration) => (
-                  <span>
-                    <span class="status-dot !h-1.5 !w-1.5" />
+                  <li>
+                    <span class="status-dot !h-1.5 !w-1.5" aria-hidden="true" />
                     {consideration}
-                  </span>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           </article>
         ))
@@ -111,7 +116,7 @@ const { hero, clusters, context, cta } = industryPageContent;
     gap: 0.75rem 1rem;
   }
 
-  .industry-consideration-row span {
+  .industry-consideration-row li {
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;

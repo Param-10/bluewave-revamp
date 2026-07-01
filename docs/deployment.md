@@ -4,7 +4,7 @@
 - Host: Vercel
 - Production URL: `https://bluewave-revamp.vercel.app/`
 - Output: static Astro build in `dist/`
-- GitHub Pages deployment is not used for this project.
+- GitHub Pages deployment is not actively used, but fallback configuration exists in `astro.config.mjs` to support build testing or repository preview.
 
 ## Build behavior
 - Vercel installs dependencies and runs the configured Astro build.

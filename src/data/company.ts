@@ -161,7 +161,7 @@ export const homepageContent = {
   cta: {
     title: 'Planning a software build, integration effort, or support transition?',
     text:
-      'Talk to CoEfficient about the scope, systems, and operating support needed to move from plan to production.',
+      'Talk to us about the scope, systems, and operating support needed to move from plan to production.',
     primaryHref: '/contact/',
     primaryLabel: 'Contact CoEfficient',
     secondaryHref: '/services/',
@@ -173,51 +173,51 @@ export const services: Service[] = [
   {
     title: 'Application Development',
     summary:
-      'Custom software engineering focused on real business outcomes, from first concept through ongoing delivery.',
+      'Custom software engineering for business applications, distributed systems, modernization, and product delivery.',
     details: [
-      'Distributed and enterprise application development',
-      'Legacy modernization and enhancement',
-      'Roadmaps that align technical choices with business goals',
+      'Enterprise application development',
+      'Modernization and enhancement',
+      'Business-aligned technical roadmaps',
     ],
   },
   {
     title: 'Mobile App Development',
     summary:
-      'Dedicated Android and iOS engineering for native and hybrid experiences that support real-world workflows.',
+      'Native and hybrid mobile application work for teams that need reliable Android, iOS, and connected workflow support.',
     details: [
-      'Native Android and iOS application development',
+      'Android and iOS applications',
       'Hybrid app development',
-      'SMS gateway and payment integration capabilities',
+      'SMS gateway and payment integration',
     ],
   },
   {
     title: 'Web Experience and Maintenance',
     summary:
-      'Website planning, redesign, and maintenance services built for clarity, performance, and long-term relevance.',
+      'Website planning, redesign, build, and release support for teams that need stable customer-facing web channels.',
     details: [
-      'New web design and build delivery',
-      'Website redesign and modernization',
-      'Content, layout, and release maintenance support',
+      'Web design and build',
+      'Website modernization',
+      'Content and release maintenance',
     ],
   },
   {
     title: 'Integration and Maintenance',
     summary:
-      'Practical integration of existing systems with dependable maintenance for continuity and performance.',
+      'Practical integration and maintenance for existing systems that need to communicate, evolve, and stay supportable.',
     details: [
-      'Cross-system integration architecture',
-      'Application updates and capability extensions',
+      'Cross-system integration',
+      'Application updates',
       'Troubleshooting and stability-focused support',
     ],
   },
   {
     title: 'BPO and Customer Operations',
     summary:
-      'Customer support and back-office operations designed to improve responsiveness and service quality.',
+      'Customer support and back-office operations designed to improve responsiveness, handoff clarity, and service quality.',
     details: [
-      'Customer support and technical helpdesk operations',
-      'Telemarketing, lead qualification, and customer analytics support',
-      'Email/chat support and back-office process assistance',
+      'Technical helpdesk support',
+      'Email/chat and back-office assistance',
+      'Lead qualification and customer analytics support',
     ],
   },
 ];
@@ -365,7 +365,7 @@ export const processPillars: ProcessPillar[] = [
   {
     title: 'IP Protection',
     summary:
-      'Source material emphasizes client IPR protection during delivery and transfer after project completion.',
+      'We protect client intellectual property throughout delivery and support clean closeout and transfer after project completion.',
   },
 ];
 

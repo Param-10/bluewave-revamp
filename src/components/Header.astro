@@ -53,7 +53,7 @@ const currentPath = stripBase(Astro.url.pathname);
       aria-expanded="false"
       aria-label="Toggle navigation"
     >
-      <svg class="h-4 w-4 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <svg class="h-4 w-4 text-current" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
         <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"></path>
       </svg>
     </button>
@@ -99,9 +99,20 @@ const currentPath = stripBase(Astro.url.pathname);
   const dockItems = dockNav ? Array.from(dockNav.querySelectorAll('[data-dock-item]')) : [];
 
   if (toggle instanceof HTMLButtonElement && mobileNav instanceof HTMLElement) {
+    const clearScrollLock = () => {
+      document.body.style.removeProperty('overflow');
+    };
+
     const closeMobileMenu = () => {
       toggle.setAttribute('aria-expanded', 'false');
       mobileNav.hidden = true;
+      clearScrollLock();
+    };
+
+    const openMobileMenu = () => {
+      toggle.setAttribute('aria-expanded', 'true');
+      mobileNav.hidden = false;
+      document.body.style.overflow = 'hidden';
     };
 
     const getFocusableElements = () => {
@@ -114,8 +125,15 @@ const currentPath = stripBase(Astro.url.pathname);
 
     toggle.addEventListener('click', () => {
       const isOpen = toggle.getAttribute('aria-expanded') === 'true';
-      toggle.setAttribute('aria-expanded', String(!isOpen));
-      mobileNav.hidden = isOpen;
+      if (isOpen) closeMobileMenu();
+      else openMobileMenu();
+    });
+
+    mobileNav.addEventListener('click', (event) => {
+      const target = event.target;
+      if (target instanceof Element && target.closest('a[href]')) {
+        closeMobileMenu();
+      }
     });
 
     document.addEventListener('keydown', (event) => {
@@ -164,6 +182,17 @@ const currentPath = stripBase(Astro.url.pathname);
         closeMobileMenu();
       }
     });
+
+    const desktopQuery = window.matchMedia('(min-width: 1024px)');
+    const handleDesktopChange = () => {
+      if (desktopQuery.matches) {
+        closeMobileMenu();
+      }
+    };
+
+    desktopQuery.addEventListener('change', handleDesktopChange);
+    window.addEventListener('pagehide', clearScrollLock);
+    handleDesktopChange();
   }
 
   if (dockNav instanceof HTMLElement && dockItems.length > 0) {

@@ -1,45 +1,44 @@
 # QA Checklist
 
-## Responsiveness
-- [x] Verify layout at 360px, 768px, 1024px, and 1440px widths.
-- [x] Confirm hero, navigation, and cards do not overflow on mobile.
-- [x] Confirm mobile menu opens/closes and remains keyboard accessible.
-
-## Accessibility
-- [x] Validate heading hierarchy is logical on each page.
-- [x] Confirm visible focus states for links/buttons.
-- [x] Confirm keyboard navigation across header and mobile menu.
-- [x] Confirm color contrast is sufficient for text and controls.
-- [x] Confirm reduced-motion preference is respected.
-
-## SEO and metadata
-- [x] Confirm each page has unique title and meta description.
-- [x] Confirm canonical links render per route.
-- [x] Confirm Open Graph metadata is present.
-- [x] Confirm `robots.txt` and `sitemap.xml` are published.
-
-## Content quality
-- [x] Confirm migrated content matches legitimate source meaning.
-- [x] Confirm no spam/injected legacy links remain.
-- [x] Confirm no unverified facts or fabricated claims appear.
-- [x] Confirm contact emails are correct and clickable.
-
-## Link and route integrity
-- [x] Check all internal navigation links.
-- [x] Check CTA links on every page.
-- [x] Check 404 page behavior.
-
-## Performance discipline
-- [x] Ensure no unnecessary client-side libraries were introduced.
-- [x] Confirm static build output is generated cleanly.
-- [x] Confirm images/assets are optimized and appropriately sized.
-
-## Pre-launch final checks
+## Automated checks
 - [x] `npm run build` passes locally.
-- [x] GitHub Actions workflow is green on `main`.
-- [x] Production Pages URL renders all primary routes correctly.
+- [x] `npx astro check` passes with 0 errors, 0 warnings, and 0 hints.
+- [x] `git diff --check` passes.
 
-## Security review note (2026-04-07)
+## Local responsive checks
+- [ ] 360px
+- [ ] 375px
+- [ ] 768px
+- [ ] 1024px
+- [ ] 1440px
+
+## Accessibility checks
+- [ ] Heading hierarchy reviewed on every route
+- [ ] Keyboard navigation reviewed across header, mobile menu, CTAs, and 404 game
+- [ ] Focus states visible
+- [ ] Reduced-motion mode reviewed
+- [ ] Color contrast spot-checked
+
+## Route checks
+- [ ] `/`
+- [ ] `/services/`
+- [ ] `/products/`
+- [ ] `/industries/`
+- [ ] `/about/`
+- [ ] `/careers/`
+- [ ] `/contact/`
+- [ ] `/process/`
+- [ ] `/404`
+
+## Production checks
+- [ ] Production Vercel URL renders all primary routes
+- [ ] Custom domain, robots.txt, and sitemap.xml verified after deployment
+
+## Security note
+Last observed npm audit note from 2026-04-07:
+
 - `npm audit --omit=dev`: reports 3 vulnerabilities (Astro/Vite/esbuild chain), including 1 high advisory in current Astro major.
 - `npm audit`: reports additional dev-only advisories from language tooling.
 - Remediation path is Astro major upgrade (`npm audit fix --force`), which requires planned migration and regression testing.
+
+Rerun `npm audit` before launch because advisories may change.
