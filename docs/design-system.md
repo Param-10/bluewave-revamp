@@ -16,8 +16,8 @@
   - no oversaturated or novelty color usage.
 
 ## Typography
-- Primary display font: high-contrast modern serif/sans pairing for premium character.
-- Body font: highly legible sans for long-form reading.
+- Primary display and body font: DM Sans for a clear, restrained corporate voice.
+- Supporting system/UI font: Geist Sans where a compact interface treatment is useful.
 - Hierarchy:
   - H1 large and confident,
   - H2/H3 compact with disciplined spacing,

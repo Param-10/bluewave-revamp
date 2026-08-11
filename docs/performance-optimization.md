@@ -2,7 +2,7 @@
 
 ## Summary
 
-This pass optimized the current liquid-glass atmosphere and interaction layer without changing homepage content, navigation layout, footer layout, routes, or dependencies.
+The original pass optimized the liquid-glass atmosphere and interaction layer without changing homepage content, navigation layout, footer layout, or routes. The later August 2026 public-launch hardening updated build dependencies and moved Lenis/GSAP from public CDN delivery into the local application bundle.
 
 Touched runtime areas:
 
@@ -80,4 +80,4 @@ Runtime results:
 - No horizontal overflow was detected on desktop, laptop, or mobile.
 - No console warnings or errors were captured by browser automation.
 
-Note: npm emitted a local warning that npm `11.4.0` prefers Node `^20.17.0 || >=22.9.0`; the current Node runtime is `20.15.0`. The build and Astro check still passed.
+Current build requirement: Node.js 22.12 or newer. The August 2026 verification used Node.js 24.14 and completed with a clean build, clean Astro diagnostics, and a clean dependency audit.

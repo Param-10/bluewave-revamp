@@ -11,13 +11,23 @@ interface Props {
 }
 
 const { title, text, primaryHref, primaryLabel, secondaryHref, secondaryLabel } = Astro.props;
+const titleLines = title.split(/<br\s*\/?>/i);
 ---
 
 <section class="container my-14 sm:my-16 lg:my-20">
   <div class="liquid-cta" data-liquid-glass>
     <div class="max-w-3xl">
       <p class="section-kicker">Next step</p>
-      <h2 class="section-title mt-4 max-w-none" style="text-wrap: wrap;" set:html={title} />
+      <h2 class="section-title mt-4 max-w-none" style="text-wrap: wrap;">
+        {
+          titleLines.map((line, index) => (
+            <>
+              {index > 0 && <br />}
+              {line}
+            </>
+          ))
+        }
+      </h2>
       <p class="body-large mt-5">{text}</p>
       <div class="mt-8 flex flex-wrap gap-3 items-center">
         <div class="flex flex-wrap gap-2 items-center">
@@ -27,7 +37,7 @@ const { title, text, primaryHref, primaryLabel, secondaryHref, secondaryLabel } 
           {
             primaryHref.startsWith('mailto:') && (
               <button 
-                class="copy-btn btn btn-secondary flex items-center gap-1.5 px-3 py-1.5 h-[2.9rem] flex-shrink-0"
+                class="copy-btn btn btn-secondary flex h-[2.9rem] shrink-0 items-center gap-1.5 px-3 py-1.5"
                 data-copy={primaryHref.replace('mailto:', '').split('?')[0]}
                 aria-label={`Copy email address (${primaryHref.replace('mailto:', '').split('?')[0]})`}
               >
@@ -53,7 +63,7 @@ const { title, text, primaryHref, primaryLabel, secondaryHref, secondaryLabel } 
                 {
                   secondaryHref.startsWith('mailto:') && (
                     <button 
-                      class="copy-btn btn btn-secondary flex items-center gap-1.5 px-3 py-1.5 h-[2.9rem] flex-shrink-0"
+                      class="copy-btn btn btn-secondary flex h-[2.9rem] shrink-0 items-center gap-1.5 px-3 py-1.5"
                       data-copy={secondaryHref.replace('mailto:', '').split('?')[0]}
                       aria-label={`Copy email address (${secondaryHref.replace('mailto:', '').split('?')[0]})`}
                     >

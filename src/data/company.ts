@@ -36,7 +36,8 @@ export const siteMeta = {
   foundedYear: '2013',
   city: 'Mumbai, India',
   website: 'https://coefficientindia.com/',
-  deploymentUrl: 'https://bluewave-revamp.vercel.app/',
+  deploymentUrl: 'https://coefficientindia.com/',
+  vercelAlias: 'https://bluewave-revamp.vercel.app/',
 };
 
 export const navItems: NavItem[] = [

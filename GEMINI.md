@@ -3,7 +3,8 @@
 Instruction and behavior rules for the AI coding assistant (Gemini/Antigravity) on this repository.
 
 ## Project Context
-* **Main Website Reference:** `https://coefficientindia.com/`
+* **Canonical Production Website:** `https://coefficientindia.com/`
+* **Legacy Content Reference:** `docs/content-inventory.md` and the documented migration source files.
 * **Project Scope:** Maintaining and extending a static, premium redesign of the CoEfficient company website (rebuilt using Astro + TypeScript + Tailwind CSS).
 
 ## Core Behavior Rules
@@ -28,4 +29,6 @@ Instruction and behavior rules for the AI coding assistant (Gemini/Antigravity) 
 ## Technical Boundaries
 * **Stack:** Astro + TypeScript + Tailwind CSS.
 * **Architecture:** Must remain fully static (no backend, no database, no authentication).
-* **Base Path:** Dynamic base path support (configured in `astro.config.mjs`) is set up to handle Vercel builds (base: `/`) and local/GitHub Pages builds (base: `/bluewave-revamp/`).
+* **Runtime:** Node.js 22.12 or newer.
+* **Base Path:** The site uses `/` for local preview and static production hosting. GitHub Pages deployment is not supported.
+* **Hosting Security:** Preserve `vercel.json` for Vercel deployments and document equivalent host-level configuration when another static server is used.

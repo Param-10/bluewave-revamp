@@ -1,57 +1,31 @@
-# BlueWave / CoEfficient Website Revamp
+# CoEfficient Website
 
-A static, premium redesign of the CoEfficient company website built for Vercel static hosting.
+![CoEfficient website homepage](docs/assets/homepage-preview.png)
 
-## Project overview
-- Rebuilt from scratch with Astro + TypeScript + Tailwind CSS.
-- Legacy public content migrated from `https://coefficientindia.com/`.
-- Spam/injected legacy artifacts removed.
-- Architecture designed for maintainability with centralized content data.
+**Live website:** [coefficientindia.com](https://coefficientindia.com/)
 
-## Stack
-- Astro
-- TypeScript
-- Tailwind CSS
-- Minimal client-side JavaScript for navigation, visual atmosphere, and focused interaction enhancements
-- Lenis + GSAP progressive scrolling and reveal enhancement loaded from pinned CDN bundles
-- Vercel static deployment
+A premium, fully static corporate website for CoEfficient Software Systems Pvt Ltd. The experience presents the company’s services, products, industries, process, careers, and contact information through a restrained visual system built for clarity and trust.
 
-## Local setup
-1. Install dependencies:
-   ```bash
-   npm install
-   ```
-2. Start development server:
-   ```bash
-   npm run dev
-   ```
-3. Open local app:
-   - default Astro dev URL: `http://localhost:4321/`
+## Design
 
-## Development commands
-- Start dev server: `npm run dev`
-- Build static output: `npm run build`
-- Preview production build: `npm run preview`
+- Atmospheric background with layered gradients, subtle canvas particles, and geometric texture
+- Translucent glass surfaces, floating navigation, and responsive layouts
+- DM Sans and Geist Sans typography with a soft neutral and blue palette
+- Purposeful motion with reduced-motion support
+- Clear page hierarchy, focused calls to action, and accessible keyboard interactions
 
-## Build output
-- Static output directory: `dist/`
+## Technology
 
-## Deployment notes
-- Primary deployment: `https://bluewave-revamp.vercel.app/`
-- Vercel builds use the root base path `/`.
-- GitHub Pages deployment is not used; there is no GitHub Pages Actions workflow.
-- `public/robots.txt` and `public/sitemap.xml` should point at the Vercel URL unless the production host changes.
+- Astro 7 and TypeScript
+- Tailwind CSS 4
+- Lenis and GSAP for progressive motion
+- Locally bundled fonts and production assets
+- Static HTML output suitable for direct deployment to standard web hosting or Vercel
 
-## Documentation index
-- Content inventory: `docs/content-inventory.md`
-- Information architecture: `docs/information-architecture.md`
-- Design system: `docs/design-system.md`
-- Content strategy: `docs/content-strategy.md`
-- Project architecture: `docs/architecture.md`
-- Deployment guide: `docs/deployment.md`
-- QA checklist: `docs/qa-checklist.md`
+## Pages
 
-## Content governance summary
-- Use current public site as factual source unless content is spam, corrupted, duplicated, or irrelevant.
-- Do not add unverified claims, clients, awards, metrics, or case studies.
-- Keep unresolved factual questions as TODO items in docs only.
+Home · Services · Products · Industries · Process · About · Careers · Contact
+
+## Quality
+
+The website includes responsive behavior, semantic HTML, unique page metadata, Open Graph tags, Organization and WebSite JSON-LD, canonical URLs, sitemap and robots files, and AI-readable site indexes. It has no backend, authentication, analytics SDK, or customer-data storage.

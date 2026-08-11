@@ -1,37 +1,16 @@
-type LenisInstance = {
-  raf: (time: number) => void;
-  scrollTo: (target: number | string | HTMLElement, options?: Record<string, unknown>) => void;
-  resize: () => void;
+import Lenis from 'lenis';
+import { gsap } from 'gsap';
+
+type ScrollState = {
   destroy: () => void;
-};
-
-type LenisConstructor = new (options?: Record<string, unknown>) => LenisInstance;
-
-type GsapInstance = {
-  set: (target: unknown, vars: Record<string, unknown>) => void;
-  to: (target: unknown, vars: Record<string, unknown>) => unknown;
-  ticker: {
-    add: (callback: (time: number) => void) => void;
-    remove: (callback: (time: number) => void) => void;
-    lagSmoothing: (threshold: number) => void;
-  };
-};
-
-type ScrollWindow = Window & {
-  Lenis?: LenisConstructor;
-  gsap?: GsapInstance;
-  __coefficientScroll?: {
-    destroy: () => void;
-    lenis: LenisInstance;
-  };
+  lenis: Lenis;
 };
 
 const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 const finePointerQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
+let currentScroll: ScrollState | undefined;
 
 const easeOutExpo = (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t));
-
-const getScrollWindow = () => window as ScrollWindow;
 
 const getRevealTargets = () =>
   Array.from(
@@ -40,35 +19,20 @@ const getRevealTargets = () =>
     )
   ).filter((target): target is HTMLElement => target instanceof HTMLElement);
 
-const clearInlineMotion = (gsap: GsapInstance | undefined) => {
-  const targets = getRevealTargets();
-  if (gsap) {
-    gsap.set(targets, { clearProps: 'all' });
-  }
+const clearInlineMotion = () => {
+  gsap.set(getRevealTargets(), { clearProps: 'all' });
 };
 
 const destroyScrollExperience = () => {
-  const scrollWindow = getScrollWindow();
-  const current = scrollWindow.__coefficientScroll;
-
-  current?.destroy();
-  scrollWindow.__coefficientScroll = undefined;
+  currentScroll?.destroy();
+  currentScroll = undefined;
 
   document.documentElement.classList.remove('scroll-enhanced');
-  clearInlineMotion(scrollWindow.gsap);
+  clearInlineMotion();
 };
 
 const initScrollExperience = () => {
-  const scrollWindow = getScrollWindow();
-  const Lenis = scrollWindow.Lenis;
-  const gsap = scrollWindow.gsap;
-
-  if (
-    reduceMotionQuery.matches ||
-    scrollWindow.__coefficientScroll ||
-    typeof Lenis !== 'function' ||
-    !gsap
-  ) {
+  if (reduceMotionQuery.matches || currentScroll) {
     return;
   }
 
@@ -168,7 +132,7 @@ const initScrollExperience = () => {
   window.addEventListener('pageshow', scheduleResize, { passive: true, signal: events.signal });
   window.addEventListener('resize', scheduleResize, { passive: true, signal: events.signal });
 
-  scrollWindow.__coefficientScroll = {
+  currentScroll = {
     lenis,
     destroy: () => {
       events.abort();
@@ -182,30 +146,16 @@ const initScrollExperience = () => {
   };
 };
 
-const initWhenReady = (attempt = 0) => {
-  const scrollWindow = getScrollWindow();
-  const enginesReady = scrollWindow.Lenis && scrollWindow.gsap;
-
-  if (enginesReady) {
-    initScrollExperience();
-    return;
-  }
-
-  if (attempt < 40) {
-    window.setTimeout(() => initWhenReady(attempt + 1), 50);
-  }
-};
-
-if (document.readyState === 'complete') {
-  initWhenReady();
+if (document.readyState === 'loading') {
+  window.addEventListener('DOMContentLoaded', initScrollExperience, { once: true, passive: true });
 } else {
-  window.addEventListener('load', () => initWhenReady(), { once: true, passive: true });
+  initScrollExperience();
 }
 
 reduceMotionQuery.addEventListener('change', (event) => {
   if (event.matches) {
     destroyScrollExperience();
   } else {
-    initWhenReady();
+    initScrollExperience();
   }
 });

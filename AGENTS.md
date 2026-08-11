@@ -7,6 +7,7 @@ Maintain and extend a premium static company website for CoEfficient with high v
 
 ## Required stack and boundaries
 - Use Astro + TypeScript + Tailwind CSS.
+- Use Node.js 22.12 or newer; Astro 7 does not support the repository's former Node 20 runtime.
 - Keep the site static (no backend/CMS/auth/dashboard features).
 - Keep client-side JavaScript minimal and purposeful.
 - Preserve Vercel static hosting compatibility.
@@ -25,7 +26,7 @@ Maintain and extend a premium static company website for CoEfficient with high v
 - Ensure all new sections are responsive across mobile/tablet/desktop.
 
 ## Content rules
-- Treat `https://coefficientindia.com/` and documented migration files as source of truth.
+- Treat `docs/content-inventory.md` and the documented migration files as the source of truth for legacy content. `https://coefficientindia.com/` is now the canonical production target, so do not assume its current contents are the original migration source.
 - Remove spam/injected/irrelevant legacy artifacts.
 - Do not invent new facts (clients, awards, metrics, offices, case studies).
 - If uncertain, put TODO markers in documentation files, not in live UI copy.
@@ -40,12 +41,15 @@ Maintain and extend a premium static company website for CoEfficient with high v
 - Maintain `public/llms.txt` and `public/llms-full.txt` as a machine-readable directory and copy index for AI search engines (GEO/AEO).
 
 ## Deployment rules
-- Primary deployment is Vercel at `https://bluewave-revamp.vercel.app/`.
+- Primary production domain is `https://coefficientindia.com/`.
+- Keep the static output deployable to the company's web server as well as Vercel.
+- Preserve `https://bluewave-revamp.vercel.app/` as a deployment alias, not the canonical public URL.
 - Do not add a GitHub Pages deployment workflow unless explicitly requested.
-- Keep production base path behavior intact for Vercel: `/` when `process.env.VERCEL === '1'`.
+- Keep the production base path at `/`.
+- Preserve the security headers and canonical `www` redirect in `vercel.json`.
 - Update `public/sitemap.xml` and `public/robots.txt` when routes change.
 
 ## Change management
 - Prefer small, reviewable edits with clear intent.
 - Update docs when IA, content model, or deployment behavior changes.
-- Run `npm run build` before finalizing significant edits.
+- Run `npm run check`, `npm run build`, and `npm audit` before finalizing significant public-site edits.

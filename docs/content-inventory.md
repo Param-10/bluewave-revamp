@@ -1,10 +1,12 @@
 # Content Inventory: coefficientindia.com
 
 ## Scope and method
-- Crawl date: April 6, 2026
-- Source of truth: `https://coefficientindia.com/` and all legitimate linked company pages discovered from primary navigation and sitemap.
+- Legacy crawl date: April 6, 2026
+- Historical source: the former site at `https://coefficientindia.com/` and its legitimate linked company pages discovered from primary navigation and sitemap before the redesign cutover.
 - Extraction method: direct HTML fetch and text extraction from live pages.
 - Migration rule used: preserve legitimate company information, rewrite for clarity, remove spam/corrupt/noise content.
+
+`https://coefficientindia.com/` is now the canonical target for this repository. Use this inventory, not the post-cutover live redesign, when checking what came from the legacy site.
 
 ## Pages discovered
 
