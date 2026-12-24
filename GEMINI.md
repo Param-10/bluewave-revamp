@@ -29,6 +29,6 @@ Instruction and behavior rules for the AI coding assistant (Gemini/Antigravity) 
 ## Technical Boundaries
 * **Stack:** Astro + TypeScript + Tailwind CSS.
 * **Architecture:** Must remain fully static (no backend, no database, no authentication).
-* **Runtime:** Node.js 22.12 or newer.
+* **Runtime:** Node.js 22.23.4 or newer.
 * **Base Path:** The site uses `/` for local preview and static production hosting. GitHub Pages deployment is not supported.
 * **Hosting Security:** Preserve `vercel.json` for Vercel deployments and document equivalent host-level configuration when another static server is used.

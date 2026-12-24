@@ -7,7 +7,7 @@ Maintain and extend a premium static company website for CoEfficient with high v
 
 ## Required stack and boundaries
 - Use Astro + TypeScript + Tailwind CSS.
-- Use Node.js 22.12 or newer; Astro 7 does not support the repository's former Node 20 runtime.
+- Use Node.js 22.23.4 or newer; Astro 7 does not support the repository's former Node 20 runtime.
 - Keep the site static (no backend/CMS/auth/dashboard features).
 - Keep client-side JavaScript minimal and purposeful.
 - Preserve Vercel static hosting compatibility.
