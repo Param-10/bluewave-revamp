@@ -80,4 +80,4 @@ Runtime results:
 - No horizontal overflow was detected on desktop, laptop, or mobile.
 - No console warnings or errors were captured by browser automation.
 
-Current build requirement: Node.js 22.12 or newer. The August 2026 verification used Node.js 24.14 and completed with a clean build, clean Astro diagnostics, and a clean dependency audit.
+Current build requirement: Node.js 22.23.4 or newer. The August 2026 verification used Node.js 24.14 and completed with a clean build, clean Astro diagnostics, and a clean dependency audit.

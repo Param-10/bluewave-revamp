@@ -58,7 +58,7 @@
 - Output directory: `dist/`.
 - Canonical origin: `https://coefficientindia.com/`.
 - Local and production base path: `/`.
-- Required build runtime: Node.js 22.12 or newer.
+- Required build runtime: Node.js 22.23.4 or newer.
 
 ## Security boundary
 

@@ -7,7 +7,7 @@
 - Vercel deployment alias: `https://bluewave-revamp.vercel.app/`
 - Build output: static files in `dist/`
 - Base path: `/`
-- Required runtime: Node.js 22.12 or newer
+- Required runtime: Node.js 22.23.4 or newer
 
 GitHub Pages is not part of the deployment model.
 
